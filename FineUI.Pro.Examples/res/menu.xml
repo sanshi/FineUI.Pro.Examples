@@ -2166,6 +2166,7 @@
 			</TreeNode>
 			<TreeNode Text="基本用法" NavigateUrl="~/block/basic.aspx">
 			</TreeNode>
+			<TreeNode Text="按容器宽度响应" NavigateUrl="~/block/responsive_to_container.aspx"></TreeNode>
 			<TreeNode Text="响应式表单" NavigateUrl="~/block/form.aspx">
 			</TreeNode>
 			<TreeNode Text="响应式表格" NavigateUrl="~/block/grid_responsive.aspx">
@@ -2192,6 +2193,16 @@
 				<TreeNode Text="嵌套（复杂排列）" NavigateUrl="~/block/nesting_complex.aspx">
 				</TreeNode>
 			</TreeNode>
+		</TreeNode>
+		<TreeNode Text="AutoColumn 自动列布局">
+			<TreeNode Text="基本用法" NavigateUrl="~/autocolumn/basic.aspx"></TreeNode>
+			<TreeNode Text="面板自动排列" NavigateUrl="~/autocolumn/panels.aspx"></TreeNode>
+			<TreeNode Text="跨列" NavigateUrl="~/autocolumn/span.aspx"></TreeNode>
+			<TreeNode Text="跨全部列（整行）" NavigateUrl="~/autocolumn/span_all.aspx"></TreeNode>
+			<TreeNode Text="主动换行" NavigateUrl="~/autocolumn/break_after.aspx"></TreeNode>
+			<TreeNode Text="窄容器标签置顶" NavigateUrl="~/autocolumn/label_top.aspx"></TreeNode>
+			<TreeNode Text="响应式表单" NavigateUrl="~/autocolumn/form.aspx"></TreeNode>
+			<TreeNode Text="响应式表格" NavigateUrl="~/autocolumn/grid_responsive.aspx"></TreeNode>
 		</TreeNode>
 		<TreeNode Text="Box 盒布局">
 			<TreeNode Text="HBox" NavigateUrl="~/layout/hbox.aspx">

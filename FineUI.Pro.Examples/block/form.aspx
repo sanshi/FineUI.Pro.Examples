@@ -14,11 +14,22 @@
         }
 
     </style>
+<link href="../res/css/layout-preview.css" rel="stylesheet" />
+<meta name="sourcefiles" content="/res/css/layout-preview.css;/res/js/layout-preview.js" />
 </head>
 <body class="f-body-darkerbg">
     <form id="_form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
-        <f:Panel ID="PanelExample1" IsFluid="true" runat="server" Layout="Block" BlockConfigSpace="20px" ShowBorder="false" ShowHeader="false">
+<div class="layout-preview" data-layout-preview data-layout-targets="<%= FineUI.Pro.ControlUtil.FindControl("PanelExample1").ClientID %>">
+<div class="layout-preview-tools">
+    <button type="button" class="marginr" data-layout-width="1100">宽容器</button>
+    <button type="button" class="marginr" data-layout-width="800">中容器</button>
+    <button type="button" class="marginr" data-layout-width="350">窄容器</button>
+    <button type="button" data-layout-width="fit">恢复自适应</button>
+    <output data-layout-width-result aria-live="polite"></output>
+</div>
+        <f:Panel ID="PanelExample1" IsFluid="true" runat="server"
+            Layout="Block" BlockConfigSpace="20px" ShowBorder="false" ShowHeader="false">
             <Items>
                 <f:Panel ID="PanelExample2" BlockMD="6" Layout="Block" BlockConfigSpace="20px" runat="server" ShowBorder="false" ShowHeader="false">
                     <Items>
@@ -115,61 +126,25 @@
                 </f:Panel>
             </Items>
         </f:Panel>
-    </form>
-    <template id="example-description">
-        <section aria-label="页面描述">
-            <p>演示在 <code>Block</code> 布局中组织响应式表单，让字段按可用宽度分列或层叠。</p>
-            <h3><i class="f-icon f-iconfont f-iconfont-layout" aria-hidden="true"></i>调整宽度与分别验证</h3>
-            <ul>
-                <li>在<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("PanelExample1").ClientID %>'
-                        title="第 1 个面板">第 1 个面板</strong>填写一个文本字段，再缩小和放大浏览器。<br />结果：字段随各自的块宽度重新排列，已经填写的值继续保留。</li>
-                <li>点击<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("btnSubmitForm1").ClientID %>'
-                        title="第 1 个按钮（验证此表单并提交）">第 1 个按钮（验证此表单并提交）</strong>。<br />结果：只验证按钮对应的表单区域；必填字段不完整时显示错误，验证通过后才执行本页后台处理。</li>
-            </ul>
-            <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
-            <ul class="example-description-properties">
-                <li><code>Layout</code>（本页各面板，如<strong class="example-control-reference"
-                        data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("PanelExample1").ClientID %>' title="第 1 个面板">第 1
-                        个面板</strong>）：初始为<code>Block</code>，表单区域使用 <code>Block</code> 布局。</li>
-                <li><code>BlockMD</code>（<strong class="example-control-reference"
-                        data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("PanelExample2").ClientID %>' title="第 2 个面板">第 2 个面板</strong>、<strong
-                        class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Panel1").ClientID %>' title="表单 1">表单
-                        1</strong>、<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Label1").ClientID %>'
-                        title="标签">标签</strong>、<strong class="example-control-reference"
-                        data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("CheckBox1").ClientID %>' title="复选框">复选框</strong>、<strong
-                        class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("DropDownList1").ClientID %>'
-                        title="下拉列表">下拉列表</strong>、<strong class="example-control-reference"
-                        data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("TextBox1").ClientID %>' title="文本框">文本框</strong>、<strong
-                        class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("btnSubmitForm1").ClientID %>'
-                        title="第 1 个按钮（验证此表单并提交）">第 1 个按钮（验证此表单并提交）</strong>、<strong class="example-control-reference"
-                        data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Panel2").ClientID %>' title="表单 2">表单 2</strong>、<strong
-                        class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("DatePicker1").ClientID %>'
-                        title="日期">日期</strong>、<strong class="example-control-reference"
-                        data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("TimePicker1").ClientID %>' title="时间">时间</strong>、<strong
-                        class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("cbxAtSchool").ClientID %>'
-                        title="是否在读">是否在读</strong>、<strong class="example-control-reference"
-                        data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("CheckBoxList1").ClientID %>' title="复选框列表">复选框列表</strong>、<strong
-                        class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("RadioButtonList2").ClientID %>'
-                        title="单选框列表">单选框列表</strong>、<strong class="example-control-reference"
-                        data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Panel3").ClientID %>' title="表单 3">表单 3</strong>、<strong
-                        class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Label3").ClientID %>'
-                        title="电话">电话</strong>、<strong class="example-control-reference"
-                        data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Label16").ClientID %>' title="申请人">申请人</strong>、<strong
-                        class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Label4").ClientID %>'
-                        title="编号">编号</strong>、<strong class="example-control-reference"
-                        data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("TextBox2").ClientID %>' title="电子邮箱">电子邮箱</strong>、<strong
-                        class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("DropDownList3").ClientID %>'
-                        title="审批人">审批人</strong>、<strong class="example-control-reference"
-                        data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("NumberBox1").ClientID %>' title="申请数量">申请数量</strong>、<strong
-                        class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("TextArea1").ClientID %>'
-                        title="描述">描述</strong>、<strong class="example-control-reference"
-                        data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("PanelExample6").ClientID %>' title="第 6 个面板">第 6
-                        个面板</strong>）：各组分别设为<code>6</code>、<code>12</code>，对应字段在桌面宽度下占指定块数，较窄时按小屏规则排列。</li>
-                <li><code>ValidateForms</code>（<strong class="example-control-reference"
-                        data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("btnSubmitForm1").ClientID %>' title="第 1 个按钮（验证此表单并提交）">第 1
-                        个按钮（验证此表单并提交）</strong>）：初始为<code>Panel1</code>，按钮只验证绑定的表单区域。</li>
-            </ul>
-        </section>
-    </template>
+    </div>
+</form>
+<script src="../res/js/layout-preview.js"></script>
+<template id="example-description">
+<section aria-label="页面描述">
+    <p>演示在 <code>Block</code> 布局中组织响应式表单，让字段按可用宽度分列或层叠。</p>
+    <h3><i class="f-icon f-iconfont f-iconfont-layout" aria-hidden="true"></i>调整宽度与分别验证</h3>
+<p>点击宽容器、中容器、窄容器或恢复自适应，直接调整示例容器宽度并查看实际正文宽度，已填写的内容保持不变。本页 Block 仍按浏览器视口选择档位；需要按容器切换档位时，参考按容器宽度响应示例。</p>
+    <ul>
+        <li>在<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("PanelExample1").ClientID %>' title="第 1 个面板">第 1 个面板</strong>填写一个文本字段，再缩小和放大浏览器。<br />结果：字段随各自的块宽度重新排列，已经填写的值继续保留。</li>
+        <li>点击<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("btnSubmitForm1").ClientID %>' title="第 1 个按钮（验证此表单并提交）">第 1 个按钮（验证此表单并提交）</strong>。<br />结果：只验证按钮对应的表单区域；必填字段不完整时显示错误，验证通过后才执行本页后台处理。</li>
+    </ul>
+    <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+    <ul class="example-description-properties">
+        <li><code>Layout</code>（本页各面板，如<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("PanelExample1").ClientID %>' title="第 1 个面板">第 1 个面板</strong>）：初始为<code>Block</code>，表单区域使用 <code>Block</code> 布局。</li>
+        <li><code>BlockMD</code>（<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("PanelExample2").ClientID %>' title="第 2 个面板">第 2 个面板</strong>、<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Panel1").ClientID %>' title="表单 1">表单 1</strong>、<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Label1").ClientID %>' title="标签">标签</strong>、<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("CheckBox1").ClientID %>' title="复选框">复选框</strong>、<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("DropDownList1").ClientID %>' title="下拉列表">下拉列表</strong>、<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("TextBox1").ClientID %>' title="文本框">文本框</strong>、<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("btnSubmitForm1").ClientID %>' title="第 1 个按钮（验证此表单并提交）">第 1 个按钮（验证此表单并提交）</strong>、<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Panel2").ClientID %>' title="表单 2">表单 2</strong>、<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("DatePicker1").ClientID %>' title="日期">日期</strong>、<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("TimePicker1").ClientID %>' title="时间">时间</strong>、<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("cbxAtSchool").ClientID %>' title="是否在读">是否在读</strong>、<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("CheckBoxList1").ClientID %>' title="复选框列表">复选框列表</strong>、<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("RadioButtonList2").ClientID %>' title="单选框列表">单选框列表</strong>、<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Panel3").ClientID %>' title="表单 3">表单 3</strong>、<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Label3").ClientID %>' title="电话">电话</strong>、<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Label16").ClientID %>' title="申请人">申请人</strong>、<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Label4").ClientID %>' title="编号">编号</strong>、<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("TextBox2").ClientID %>' title="电子邮箱">电子邮箱</strong>、<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("DropDownList3").ClientID %>' title="审批人">审批人</strong>、<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("NumberBox1").ClientID %>' title="申请数量">申请数量</strong>、<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("TextArea1").ClientID %>' title="描述">描述</strong>、<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("PanelExample6").ClientID %>' title="第 6 个面板">第 6 个面板</strong>）：各组分别设为<code>6</code>、<code>12</code>，对应字段在桌面宽度下占指定块数，较窄时按小屏规则排列。</li>
+        <li><code>ValidateForms</code>（<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("btnSubmitForm1").ClientID %>' title="第 1 个按钮（验证此表单并提交）">第 1 个按钮（验证此表单并提交）</strong>）：初始为<code>Panel1</code>，按钮只验证绑定的表单区域。</li>
+    </ul>
+</section>
+</template>
 </body>
 </html>

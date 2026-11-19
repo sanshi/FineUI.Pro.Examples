@@ -10893,4 +10893,35 @@
       <DependentUpon>layout.aspx</DependentUpon>
     </Compile>
   </ItemGroup>
+  <ItemGroup>
+    <Content Include="block\responsive_to_container.aspx" />
+    <Compile Include="block\responsive_to_container.aspx.cs"><DependentUpon>responsive_to_container.aspx</DependentUpon></Compile>
+    <Compile Include="block\responsive_to_container.aspx.designer.cs"><DependentUpon>responsive_to_container.aspx</DependentUpon></Compile>
+    <Content Include="autocolumn\basic.aspx" />
+    <Compile Include="autocolumn\basic.aspx.cs"><DependentUpon>basic.aspx</DependentUpon></Compile>
+    <Compile Include="autocolumn\basic.aspx.designer.cs"><DependentUpon>basic.aspx</DependentUpon></Compile>
+    <Content Include="autocolumn\panels.aspx" />
+    <Compile Include="autocolumn\panels.aspx.cs"><DependentUpon>panels.aspx</DependentUpon></Compile>
+    <Compile Include="autocolumn\panels.aspx.designer.cs"><DependentUpon>panels.aspx</DependentUpon></Compile>
+    <Content Include="autocolumn\span.aspx" />
+    <Compile Include="autocolumn\span.aspx.cs"><DependentUpon>span.aspx</DependentUpon></Compile>
+    <Compile Include="autocolumn\span.aspx.designer.cs"><DependentUpon>span.aspx</DependentUpon></Compile>
+    <Content Include="autocolumn\span_all.aspx" />
+    <Compile Include="autocolumn\span_all.aspx.cs"><DependentUpon>span_all.aspx</DependentUpon></Compile>
+    <Compile Include="autocolumn\span_all.aspx.designer.cs"><DependentUpon>span_all.aspx</DependentUpon></Compile>
+    <Content Include="autocolumn\break_after.aspx" />
+    <Compile Include="autocolumn\break_after.aspx.cs"><DependentUpon>break_after.aspx</DependentUpon></Compile>
+    <Compile Include="autocolumn\break_after.aspx.designer.cs"><DependentUpon>break_after.aspx</DependentUpon></Compile>
+    <Content Include="autocolumn\label_top.aspx" />
+    <Compile Include="autocolumn\label_top.aspx.cs"><DependentUpon>label_top.aspx</DependentUpon></Compile>
+    <Compile Include="autocolumn\label_top.aspx.designer.cs"><DependentUpon>label_top.aspx</DependentUpon></Compile>
+    <Content Include="autocolumn\form.aspx" />
+    <Compile Include="autocolumn\form.aspx.cs"><DependentUpon>form.aspx</DependentUpon></Compile>
+    <Compile Include="autocolumn\form.aspx.designer.cs"><DependentUpon>form.aspx</DependentUpon></Compile>
+    <Content Include="autocolumn\grid_responsive.aspx" />
+    <Compile Include="autocolumn\grid_responsive.aspx.cs"><DependentUpon>grid_responsive.aspx</DependentUpon></Compile>
+    <Compile Include="autocolumn\grid_responsive.aspx.designer.cs"><DependentUpon>grid_responsive.aspx</DependentUpon></Compile>
+    <Content Include="res\css\layout-preview.css" />
+    <Content Include="res\js\layout-preview.js" />
+  </ItemGroup>
 </Project>
