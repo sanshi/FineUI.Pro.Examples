@@ -10923,5 +10923,34 @@
     <Compile Include="autocolumn\grid_responsive.aspx.designer.cs"><DependentUpon>grid_responsive.aspx</DependentUpon></Compile>
     <Content Include="res\css\layout-preview.css" />
     <Content Include="res\js\layout-preview.js" />
+    <Compile Include="Code\DataUrlCustomers.cs" />
+    <Compile Include="DropDownList\DataUrlData.ashx.cs" />
+    <Compile Include="DropDownList\dataurl.aspx.cs" />
+    <Compile Include="DropDownList\dataurl.aspx.designer.cs" />
+    <Compile Include="DropDownList\dataurlpaging.aspx.cs" />
+    <Compile Include="DropDownList\dataurlpaging.aspx.designer.cs" />
+    <Compile Include="DropDownList\dataurlselection.aspx.cs" />
+    <Compile Include="DropDownList\dataurlselection.aspx.designer.cs" />
+    <Compile Include="DropDownList\dataurlmulti.aspx.cs" />
+    <Compile Include="DropDownList\dataurlmulti.aspx.designer.cs" />
+    <Content Include="DropDownList\DataUrlData.ashx" />
+    <Content Include="DropDownList\dataurl.aspx" />
+    <Content Include="DropDownList\dataurlpaging.aspx" />
+    <Content Include="DropDownList\dataurlselection.aspx" />
+    <Content Include="DropDownList\dataurlmulti.aspx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DropDownList\dataurlsearch.aspx.cs" />
+    <Compile Include="DropDownList\dataurlsearch.aspx.designer.cs" />
+    <Content Include="DropDownList\dataurlsearch.aspx" />
+    <Compile Include="DropDownList\dataurlevents.aspx.cs" />
+    <Compile Include="DropDownList\dataurlevents.aspx.designer.cs" />
+    <Content Include="DropDownList\dataurlevents.aspx" />
+    <Compile Include="DropDownList\dataurlsource.aspx.cs" />
+    <Compile Include="DropDownList\dataurlsource.aspx.designer.cs" />
+    <Content Include="DropDownList\dataurlsource.aspx" />
+    <Compile Include="DropDownList\dataurlstatus.aspx.cs" />
+    <Compile Include="DropDownList\dataurlstatus.aspx.designer.cs" />
+    <Content Include="DropDownList\dataurlstatus.aspx" />
   </ItemGroup>
 </Project>
