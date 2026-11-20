@@ -37,11 +37,11 @@
         <br />
 
     </form>
-    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>">
+    </script>
     <script>
         var Grid1ClientID = '<%= Grid1.ClientID %>';
         var labResultClientID = '<%= labResult.ClientID %>';
-
 
         // 缓存的行数据
         var cachedRows = {};
@@ -62,8 +62,7 @@
             result.push('<th>专业</th>');
             result.push('</tr>');
 
-
-            $.each(selectedRowIds, function(index, item) {
+            (selectedRowIds || []).forEach(function(item, index) {
                 var rowId = item,
                     rowData = cachedRows[rowId];
 
@@ -85,7 +84,7 @@
 
         // 缓存当前页选中行的数据
         function cacheCurrentPage() {
-            $.each(F(Grid1ClientID).getSelectedRows(true), function(index, item) {
+            (F(Grid1ClientID).getSelectedRows(true) || []).forEach(function(item, index) {
                 var rowId = item.id;
                 if (!cachedRows[rowId]) {
                     cachedRows[rowId] = item;

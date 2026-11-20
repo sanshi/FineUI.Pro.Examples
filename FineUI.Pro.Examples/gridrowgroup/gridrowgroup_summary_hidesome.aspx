@@ -42,7 +42,8 @@
         <br />
     </form>
 
-    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>">
+    </script>
 
     <script>
         var Grid1ClientID = '<%= Grid1.ClientID %>';
@@ -50,11 +51,11 @@
         // 计算分组中的行数（排除分组合计）
         function linesInRowGroup(rowGroup) {
             var lines = 0;
-            $.each(F(Grid1ClientID).data, function(index, rowData) {
+            (F(Grid1ClientID).data || []).some(function(rowData, index) {
                 if (rowData.isRowGroup && rowData.rowGroup === rowGroup) {
                     // 最后一行是分组合计
                     lines = rowData.children.length - 1;
-                    return false; // break
+                    return true; // break
                 }
             });
             return lines;

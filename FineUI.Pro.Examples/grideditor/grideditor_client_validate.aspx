@@ -133,7 +133,6 @@
             });
         }
 
-
         function renderGender(value) {
             return value == 1 ? '男' : '女';
         }
@@ -143,13 +142,13 @@
             var valid = true,
                 modifiedData = grid1.getModifiedData();
 
-            $.each(modifiedData, function(index, rowData) {
+            (modifiedData || []).some(function(rowData, index) {
 
                 // rowData.id: 行ID
                 // rowData.status: 行状态（newadded, modified, deleted）
                 // rowData.values: 行中修改单元格对象，比如 { "Name": "刘国2", "Gender": 0, "EntranceYear": 2003 }
                 if (rowData.status === 'deleted') {
-                    return true; // continue
+                    return false; // continue
                 }
 
                 var name = rowData.values['Name'];
@@ -165,16 +164,12 @@
 
                     valid = false;
 
-                    return false; // break
+                    return true; // break
                 }
             });
 
-
             return valid;
         }
-
-
-
 
         function onValidateClick(event) {
             // 自定义校验：返回 false 取消后续的确认框与服务端回发

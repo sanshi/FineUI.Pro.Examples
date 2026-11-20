@@ -58,7 +58,6 @@
     </form>
     <script type="application/json" id="provinceCityData">
         <%= FineUI.Pro.Examples.ProvinceCityCountyData.ProvinceCityJson %>
-
     </script>
     <script>
         // 省市数据作为 JSON 放在页面中，列表保存编码，渲染时再查显示名称。
@@ -93,7 +92,6 @@
             return value == 1 ? '男' : '女';
         }
 
-
         function onGridBeforeEdit(event, value, params) {
             var grid = F(gridClientID);
 
@@ -114,7 +112,6 @@
             }
         }
 
-
         function onGridAfterEdit(event, value, params) {
             var grid = F(gridClientID);
 
@@ -123,7 +120,7 @@
                 if (shidata) {
                     var shi = grid.getCellValue(params.rowId, 'Shi');
                     // 如果结束编辑时，市 不属于 当前 省，则清空 市
-                    if ($.inArray(shi, shidata) < 0) {
+                    if ((shidata || []).indexOf(shi) < 0) {
                         // 对象中的键是列 ID，可用同一种写法更新一个或多个单元格。
                         // API：https://fineui.com/js/api/FineUI.Grid.html#updateCellValue
                         grid.updateCellValue(params.rowId, {

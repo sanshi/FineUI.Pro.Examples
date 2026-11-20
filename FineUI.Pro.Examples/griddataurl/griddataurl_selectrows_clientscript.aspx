@@ -37,7 +37,8 @@
         <br />
         <br /><br />
     </form>
-    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>">
+    </script>
     <script>
         var grid1ClientID = '<%= Grid1.ClientID %>';
         var labResultClientID = '<%= labResult.ClientID %>';
@@ -45,7 +46,7 @@
         function onButton1Click(event) {
 
             var result = '<table class="result"><tr><th>ID</th><th>姓名</th><th>性别</th><th>所学专业</th></tr>';
-            $.each(F(grid1ClientID).getSelectedRows(true), function(index, item) {
+            (F(grid1ClientID).getSelectedRows(true) || []).forEach(function(item, index) {
 
                 var values = item.values;
 

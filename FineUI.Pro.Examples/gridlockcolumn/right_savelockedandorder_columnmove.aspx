@@ -45,7 +45,8 @@
         <br />
     </form>
 
-    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>">
+    </script>
     <script>
         var labResultClientID = '<%= labResult.ClientID %>';
 
@@ -57,7 +58,7 @@
             var lockedLeftColumns = [];
             var lockedRightColumns = [];
 
-            $.each(grid.columns, function(index, column) {
+            (grid.columns || []).forEach(function(column, index) {
                 if (column.locked) {
                     if (column.lockedPosition === 'left') {
                         lockedLeftColumns.push(column.text || column.columnId);
@@ -89,7 +90,6 @@
                 configedColumns: configedColumns
             });
         }
-
 
         function onGridColumnLock(event, columnId) {
             saveToDB(this);

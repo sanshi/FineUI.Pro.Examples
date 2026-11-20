@@ -34,11 +34,11 @@
         <br />
 
     </form>
-    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>">
+    </script>
     <script>
         var Grid1ClientID = '<%= Grid1.ClientID %>';
         var labResultClientID = '<%= labResult.ClientID %>';
-
 
         // 缓存的行数据
         var cachedRows = {};
@@ -50,7 +50,7 @@
                 F(labResultClientID).setText('尚未选中行');
             } else {
                 var result = [];
-                $.each(selectedRowIds, function(index, item) {
+                (selectedRowIds || []).forEach(function(item, index) {
                     var rowId = item,
                         rowData = cachedRows[rowId];
 
@@ -68,7 +68,7 @@
             // 数据库分页，并且启用了跨页保持选中行，注意如下区别：
             // getSelectedRows()：返回所有分页选中行标识符数组，例如：['104', '108', '113']
             // getSelectedRows(true)：返回当前页选中行数据数组，例如：[{"id":"113","text":"曹飞","values":{"Name":"曹飞","Gender":1,"EntranceYear":2008,"Major":"信息工程"}}]
-            $.each(F(Grid1ClientID).getSelectedRows(true), function(index, item) {
+            (F(Grid1ClientID).getSelectedRows(true) || []).forEach(function(item, index) {
                 var rowId = item.id;
                 if (!cachedRows[rowId]) {
                     cachedRows[rowId] = item;

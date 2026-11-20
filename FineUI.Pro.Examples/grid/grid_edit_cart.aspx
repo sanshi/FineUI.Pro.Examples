@@ -52,7 +52,8 @@
             </Items>
         </f:Panel>
     </form>
-    <script src="<%= PageContext.ResolveUrl("~/res/js/grid-extra.js") %>"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/js/grid-extra.js") %>">
+    </script>
     <script>
         function renderInput1(value, params) {
             params.grid = this;
@@ -99,7 +100,7 @@
             var selectedRows = grid.getSelectedRows();
 
             var total = 0;
-            $.each(selectedRows, function(index, rowId) {
+            (selectedRows || []).forEach(function(rowId, index) {
                 var rowEl = grid.getRowEl(rowId);
                 total += getRowNumber(rowEl) * getRowPrice(rowEl);
             });
@@ -162,7 +163,6 @@
                 event.stopPropagation();
             });
         }
-
 
         // 页面第一次加载完成后调用的函数
         F.ready(function() {

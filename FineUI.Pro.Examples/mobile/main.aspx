@@ -201,7 +201,6 @@
     </form>
     <script type="application/json" id="mobile-menu-data">
         <%= MenuDataJson %>
-
     </script>
     <script>
         var MENUSOURCE = JSON.parse(document.getElementById('mobile-menu-data').textContent);
@@ -218,8 +217,6 @@
         var toolbar3ClientID = '<%= Toolbar3.ClientID %>';
 
         var window1ClientID = '<%= Window1.ClientID %>';
-
-
 
         // 从二级菜单返回
         function onBacktoPanel1Click(event) {
@@ -246,7 +243,6 @@
                 parent && parent.$('body').scrollTop(0);
             }
         }
-
 
         // 显示主题设置窗体
         function onThemeSelectClick(event) {
@@ -275,14 +271,12 @@
             }
 
             var subMenus = [];
-            $.each(children, function(index, menu) {
+            (children || []).forEach(function(menu, index) {
                 // fields: ['text', 'href', 'hrefTarget', 'arrow', 'level']
                 subMenus.push([menu.text, menu.navigateUrl, '_self', true, level ? (level + '-' + index) : index]);
             });
             return subMenus;
         }
-
-
 
         function checkHashChange() {
             // 根据HASH值在顶层菜单和二级菜单之间切换
@@ -324,8 +318,6 @@
             }
         }
 
-
-
         F.ready(function() {
 
             var dataList1 = F(dataList1ClientID);
@@ -350,19 +342,15 @@
             dataList1.fields = ['text', 'href', 'hrefTarget', 'arrow', 'level'];
             dataList1.loadData(getMenuData(''));
 
-
-
             // 页面第一次加载时，转到二级菜单不需要动画效果
             F.noAnimation(function() {
                 checkHashChange();
             });
 
-
             // hashchange驱动页面变化
             $(window).on('hashchange', function(event) {
                 checkHashChange();
             });
-
 
             // 选中某个主题
             $('#themecontainer li').on('click', function(event) {

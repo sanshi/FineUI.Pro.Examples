@@ -30,7 +30,8 @@
             </Listeners>
         </f:Grid>
     </form>
-    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>">
+    </script>
     <script>
         var grid1 = '<%= Grid1.ClientID %>';
 
@@ -84,7 +85,7 @@
                             var total = 0;
 
                             var kemuList = ['yuwen', 'shuxue', 'yingwen', 'wuli', 'huaxue'];
-                            $.each(kemuList, function(index, item) {
+                            (kemuList || []).forEach(function(item, index) {
                                 total += params.rowData.values[item];
                             });
 
@@ -102,7 +103,6 @@
 
             }
         }
-
 
         function onRowExpanderCollapse(event, rowId) {
             rowExpandersDoLayout();

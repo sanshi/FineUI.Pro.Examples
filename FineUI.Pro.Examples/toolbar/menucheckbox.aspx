@@ -51,7 +51,7 @@
         function onGetSiteMenuChecked(event) {
             var result = [];
             var checkedItems = F(btnSiteMenuClientID).menu.getCheckedItems();
-            $.each(checkedItems, function(index, item) {
+            (checkedItems || []).forEach(function(item, index) {
                 result.push(item.getText());
             });
 

@@ -34,7 +34,8 @@
         <br />
     </form>
 
-    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>">
+    </script>
     <script>
         function onRefreshClick(event) {
             window.location.reload();
@@ -48,7 +49,7 @@
 
             // 锁定列数组
             var lockedColumnIds = [];
-            $.each(grid.columns, function(index, item) {
+            (grid.columns || []).forEach(function(item, index) {
                 if (item.locked) {
                     lockedColumnIds.push(item.columnId);
                 }
@@ -60,7 +61,6 @@
                 lockedColumnIds: lockedColumnIds
             });
         }
-
 
         function onGridColumnLock(event, columnId) {
             saveToDB(this);

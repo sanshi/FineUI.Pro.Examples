@@ -62,9 +62,9 @@
     </form>
     <script type="application/json" id="defaultColumnConfig">
         <%= DefaultColumnConfigJson %>
-
     </script>
-    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>">
+    </script>
     <script>
         window.GRID_COLUMNCONFIG_DEFAULT = JSON.parse(document.getElementById('defaultColumnConfig').textContent);
 
@@ -90,10 +90,9 @@
                 };
             });
 
-
             // 更新主表格
             var newcolumns = [];
-            $.each(configedColumns, function(index, item) {
+            (configedColumns || []).forEach(function(item, index) {
                 var originalColumn = grid.getColumn(item.ColumnID);
                 originalColumn.hidden = item.Hidden;
                 originalColumn.text = item.HeaderText;
@@ -103,13 +102,11 @@
             grid.columns = newcolumns;
             grid.loadData();
 
-
             // 保存到数据库
             F.customEvent('GridConfig_Change', {
                 configedColumns: configedColumns
             });
         }
-
 
         // 点击[列配置]按钮
         function onColumnConfigClick(event) {
@@ -135,7 +132,6 @@
             F(wndClientID).show();
         }
 
-
         // 切换列配置[显示]列
         function toggleGridConfigHidden(rowId) {
             var gridConfig = F(gridConfigClientID);
@@ -150,7 +146,6 @@
             gridConfig.updateCellValue(rowData, {
                 Hidden: toggledShow
             }, true);
-
 
             updateMainGridColumnConfig();
         }

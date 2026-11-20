@@ -4,6 +4,11 @@
 <!DOCTYPE html>
 <html>
 <head runat="server">
+    <%-- 第三方插件需要完整 jQuery，在 FineUI 运行时之前加载。 --%>
+    <asp:PlaceHolder runat="server">
+        <script src="<%= PageContext.ResolveUrl("~/res/third-party/jquery/jquery.min.js") %>">
+        </script>
+    </asp:PlaceHolder>
     <title></title>
     <%-- 将资源表达式放在独立容器内，保持 head 可追加控件，确保 FineUI 能插入公共脚本和样式。 --%>
     <asp:PlaceHolder runat="server">
@@ -27,7 +32,8 @@
         参考：http://jqueryui.com/autocomplete/#custom-data
     </form>
 
-    <script src="<%= PageContext.ResolveUrl("~/res/third-party/jqueryuiautocomplete/jquery-ui.js") %>" type="text/javascript"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/third-party/jqueryuiautocomplete/jquery-ui.js") %>" type="text/javascript">
+    </script>
     <script type="text/javascript">
         var textbox1ID = '<%= TextBox1.ClientID %>';
         var textbox2ID = '<%= TextBox2.ClientID %>';

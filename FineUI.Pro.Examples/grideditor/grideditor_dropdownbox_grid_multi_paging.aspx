@@ -74,7 +74,6 @@
     </form>
     <script type="application/json" id="hobbyData">
         <%= HobbyDataJson %>
-
     </script>
     <script>
         // 完整列表包含其它分页中的爱好，编辑和显示时都从这里查名称。
@@ -84,9 +83,7 @@
             return value == 1 ? '男' : '女';
         }
 
-
         var grid2ClientID = '<%= Grid2.ClientID %>';
-
 
         function getTextByHobbies(value) {
             var hobbies = value.split(',');
@@ -96,8 +93,8 @@
             //    return grid2.getRowData(hobby).text;
             //}).join(', ');
             var result = [];
-            $.each(window.hobbyTable, function(index, hobby) {
-                if ($.inArray(hobby.Code, hobbies) >= 0) {
+            (window.hobbyTable || []).forEach(function(hobby, index) {
+                if ((hobbies || []).indexOf(hobby.Code) >= 0) {
                     result.push(hobby.Name);
                 }
             });
@@ -112,7 +109,6 @@
 
             return getTextByHobbies(value).join(', ');
         }
-
 
         // 自定义编辑器设置函数（从单元格进入Editor）
         function editSetterHobby(editor, val, columnId, rowId) {

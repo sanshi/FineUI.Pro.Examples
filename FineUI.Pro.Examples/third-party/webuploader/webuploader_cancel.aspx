@@ -3,6 +3,11 @@
 <!DOCTYPE html>
 <html>
 <head runat="server">
+    <%-- 第三方插件需要完整 jQuery，在 FineUI 运行时之前加载。 --%>
+    <asp:PlaceHolder runat="server">
+        <script src="<%= PageContext.ResolveUrl("~/res/third-party/jquery/jquery.min.js") %>">
+        </script>
+    </asp:PlaceHolder>
     <title></title>
     <meta name="sourcefiles" content="~/third-party/webuploader/fileupload.ashx;~/common/Download.ashx" />
     <style>
@@ -49,7 +54,8 @@
         <br />
         注：由于第三方组件WebUploader限制，本示例支持的浏览器版本为：Chrome、Firefox、Safari、IE10+ 。
     </form>
-    <script src="<%= PageContext.ResolveUrl("~/res/third-party/webuploader/webuploader.nolog.js") %>" type="text/javascript"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/third-party/webuploader/webuploader.nolog.js") %>" type="text/javascript">
+    </script>
     <script type="text/javascript">
         // 选中行数只有浏览器知道，所以在这里拼；<b> 是我们自己写的可信 HTML，用 F.rawHtml 原样输出。
         // 客户端已经拿着选中行的标识，用自定义回发直接送到服务端，不必让服务端再从回发状态里反推。
@@ -128,7 +134,7 @@
             // 当一批文件添加进队列以后触发
             uploader.on('filesQueued', function(files) {
                 var records = [];
-                $.each(files, function(index, file) {
+                (files || []).forEach(function(file, index) {
                     records.push({
                         id: file.id,
                         values: {
@@ -193,7 +199,6 @@
                 F.customEvent('Grid1_Rebind');
             });
 
-
             uploader.on('error', function(type, arg, file) {
                 if (type === 'F_EXCEED_SIZE') {
                     F.alert('文件[' + file.name + ']大小超出限制值（' + F.format.fileSize(arg) + '）');
@@ -205,8 +210,6 @@
                         '文件[' + arg.name + ']是空文件，无法上传。');
                 }
             });
-
-
 
             // 表格中的 取消上传 按钮
             grid1.el.on('click', 'a.thecanceluploadbutton', function(event) {
@@ -221,10 +224,6 @@
                 uploader.cancelFile(rowData.id);
                 grid1.deleteRow(rowData.id);
             });
-
-
-
-
 
         });
 

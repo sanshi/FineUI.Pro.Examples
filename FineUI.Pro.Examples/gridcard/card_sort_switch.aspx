@@ -68,7 +68,8 @@
             </Listeners>
         </f:Grid>
     </form>
-    <script src="<%= PageContext.ResolveUrl("~/res/js/gridcard.js") %>"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/js/gridcard.js") %>">
+    </script>
     <script>
         var Grid1ClientID = '<%= Grid1.ClientID %>';
         var btnDisplayTypeClientID = '<%= btnDisplayType.ClientID %>';
@@ -79,7 +80,7 @@
         function onGrid1Sorting(event, sortField, sortDirection) {
             var menu = F(btnSortClientID).menu;
 
-            $.each(menu.items, function(index, item) {
+            (menu.items || []).forEach(function(item, index) {
                 if (item.group === 'MenuColumnName' && item.getAttr('data-tag') === sortField) {
                     item.setChecked(true);
                 } else if (item.group === 'MenuSortDirection' && item.getAttr('data-tag') === sortDirection) {

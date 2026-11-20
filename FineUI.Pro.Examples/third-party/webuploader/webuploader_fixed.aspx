@@ -3,6 +3,11 @@
 <!DOCTYPE html>
 <html>
 <head runat="server">
+    <%-- 第三方插件需要完整 jQuery，在 FineUI 运行时之前加载。 --%>
+    <asp:PlaceHolder runat="server">
+        <script src="<%= PageContext.ResolveUrl("~/res/third-party/jquery/jquery.min.js") %>">
+        </script>
+    </asp:PlaceHolder>
     <title></title>
     <meta name="sourcefiles" content="~/third-party/webuploader/fileupload.ashx;~/common/Download.ashx" />
     <style>
@@ -44,7 +49,8 @@
         <br />
         注：由于第三方组件WebUploader限制，本示例支持的浏览器版本为：Chrome、Firefox、Safari、IE10+ 。
     </form>
-    <script src="<%= PageContext.ResolveUrl("~/res/third-party/webuploader/webuploader.nolog.js") %>" type="text/javascript"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/third-party/webuploader/webuploader.nolog.js") %>" type="text/javascript">
+    </script>
     <script type="text/javascript">
         var BASE_URL = '<%= PageContext.ResolveUrl("~/") %>';
         var SERVER_URL = BASE_URL + 'third-party/webuploader/fileupload.ashx?handler=Process';
@@ -63,7 +69,6 @@
             if (value === 'uploading') {
                 return '';
             }
-
 
             var html = '<a href="#" class="theuploadbutton">上传</a>';
 
@@ -126,7 +131,6 @@
                 });
             }
 
-
             var uploader = WebUploader.create(uploaderOptions);
 
             // 添加到上传队列
@@ -145,7 +149,6 @@
                     'FileActions': 'uploading'
                 }, true);
             });
-
 
             uploader.on('uploadProgress', function(file, percentage) {
                 var cellEl = grid1.getCellEl(file.gridRowId, 'FileStatus').find('.f-grid-cell-text');

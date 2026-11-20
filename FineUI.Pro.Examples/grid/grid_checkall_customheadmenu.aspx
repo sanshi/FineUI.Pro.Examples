@@ -50,7 +50,8 @@
             </Items>
         </f:Menu>
     </form>
-    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>">
+    </script>
     <script>
         var menu1ClientID = '<%= Menu1.ClientID %>';
         var grid1ClientID = '<%= Grid1.ClientID %>';
@@ -60,7 +61,7 @@
                 rows = [];
             var currentSelectedRows = grid1.getSelectedRows();
             grid1.resolveRow(function(rowData) {
-                if ($.inArray(rowData.id, currentSelectedRows) < 0) {
+                if ((currentSelectedRows || []).indexOf(rowData.id) < 0) {
                     rows.push(rowData.id);
                 }
             });
@@ -115,7 +116,6 @@
             });
             grid1.selectRows(rows);
         }
-
 
         F.ready(function() {
 

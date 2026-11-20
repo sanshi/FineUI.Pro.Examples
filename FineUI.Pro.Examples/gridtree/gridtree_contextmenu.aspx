@@ -37,7 +37,8 @@
         <br />
     </form>
 
-    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>">
+    </script>
     <script>
         var gridID = '<%= Grid1.ClientID %>';
         var menuID = '<%= Menu1.ClientID %>';
@@ -54,7 +55,7 @@
         // 设置所有菜单项的禁用状态
         function setMenuItemsDisabled(disabled) {
             var menu = F(menuID);
-            $.each(menu.items, function(index, item) {
+            (menu.items || []).forEach(function(item, index) {
                 item.setDisabled(disabled);
             });
         }

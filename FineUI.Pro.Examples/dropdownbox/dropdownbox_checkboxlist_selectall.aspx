@@ -59,7 +59,7 @@
 
         function onSelectAllClick(event) {
             var checkBoxList1 = F(checkBoxList1ClientID);
-            $.each(checkBoxList1.items, function(index, item) {
+            (checkBoxList1.items || []).forEach(function(item, index) {
                 item.setValue(true);
             });
 
@@ -67,10 +67,9 @@
             F(dropDownBox1ClientID).syncToBox();
         }
 
-
         function onClearAllClick(event) {
             var checkBoxList1 = F(checkBoxList1ClientID);
-            $.each(checkBoxList1.items, function(index, item) {
+            (checkBoxList1.items || []).forEach(function(item, index) {
                 item.setValue(false);
             });
 

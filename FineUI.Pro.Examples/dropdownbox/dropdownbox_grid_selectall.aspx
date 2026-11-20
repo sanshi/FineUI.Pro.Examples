@@ -52,16 +52,16 @@
         <f:Label runat="server" ID="labResult">
         </f:Label>
     </form>
-    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>">
+    </script>
     <script>
         var gridClientID = '<%= Grid1.ClientID %>';
         var dropDownBoxClientID = '<%= DropDownBox1.ClientID %>';
 
-
         function getRowIdsByMajor(majorName) {
             var grid = F(gridClientID),
                 rows = [];
-            $.each(grid.data, function(index, rowData) {
+            (grid.data || []).forEach(function(rowData, index) {
                 if (rowData.values['Major'] == majorName) {
                     rows.push(rowData.id);
                 }

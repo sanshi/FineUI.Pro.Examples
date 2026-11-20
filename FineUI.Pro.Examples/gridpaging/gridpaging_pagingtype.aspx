@@ -60,13 +60,12 @@
         var bgPagingTypeClientID = '<%= bgPagingType.ClientID %>';
         var ddlMaxPagingNumberButtonClientID = '<%= ddlMaxPagingNumberButton.ClientID %>';
 
-
         function getPressedPaingType() {
             var pressedPaingType = '';
-            $.each(F(bgPagingTypeClientID).items, function(index, item) {
+            (F(bgPagingTypeClientID).items || []).some(function(item, index) {
                 if (item.isPressed()) {
                     pressedPaingType = item.getText();
-                    return false; // break
+                    return true; // break
                 }
             });
             return pressedPaingType;

@@ -3,6 +3,11 @@
 <!DOCTYPE html>
 <html>
 <head runat="server">
+    <%-- 第三方插件需要完整 jQuery，在 FineUI 运行时之前加载。 --%>
+    <asp:PlaceHolder runat="server">
+        <script src="<%= PageContext.ResolveUrl("~/res/third-party/jquery/jquery.min.js") %>">
+        </script>
+    </asp:PlaceHolder>
     <title></title>
     <meta name="sourcefiles" content="~/third-party/webuploader/fileupload.ashx;~/common/Download.ashx" />
     <style>
@@ -82,7 +87,8 @@
         }
 
     </script>
-    <script src="<%= PageContext.ResolveUrl("~/res/third-party/webuploader/webuploader.nolog.js") %>" type="text/javascript"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/third-party/webuploader/webuploader.nolog.js") %>" type="text/javascript">
+    </script>
     <script type="text/javascript">
         var BASE_URL = '<%= PageContext.ResolveUrl("~/") %>';
         var SERVER_URL = BASE_URL + 'third-party/webuploader/fileupload.ashx?handler=Process';
@@ -125,7 +131,6 @@
                 });
             }
 
-
             var uploader = WebUploader.create(uploaderOptions);
 
             //// 添加到上传队列
@@ -140,7 +145,7 @@
             // 当一批文件添加进队列以后触发
             uploader.on('filesQueued', function(files) {
                 var records = [];
-                $.each(files, function(index, file) {
+                (files || []).forEach(function(file, index) {
                     records.push({
                         id: file.id,
                         values: {
@@ -184,14 +189,12 @@
                 uploader.removeFile(file, true);
             });
 
-
             // 所有文件上传成功
             uploader.on('uploadFinished', function() {
                 if (success) {
                     success.call(uploader);
                 }
             });
-
 
             uploader.on('error', function(type, arg, file) {
                 if (type === 'F_EXCEED_SIZE') {
@@ -206,7 +209,6 @@
             });
         }
 
-
         var btnSelectFiles1ClientID = '<%= btnSelectFiles.ClientID %>';
         var grid1ClientID = '<%= Grid1.ClientID %>';
 
@@ -220,7 +222,6 @@
             }, 10, function() {
                 F.customEvent('Grid1_Rebind');
             });
-
 
             initUploader(grid2ClientID, btnSelectFiles2ClientID, 'webuploader.webuploader_multi.2', {
                 title: 'Images',

@@ -52,7 +52,8 @@
             </Listeners>
         </f:Grid>
     </form>
-    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>">
+    </script>
     <script>
         var grid1 = '<%= Grid1.ClientID %>';
 
@@ -68,13 +69,17 @@
 
                 var dataUrl = './grid_rowexpander_grid_data.ashx?id=' + rowId + '&name=' + encodeURIComponent(rowData.values['Name']); // 这里可传递行中任意数据（rowData）
 
-                // 直接调用 jQuery 的 ajax 函数
-                $.ajax({
-                    dataType: 'json',
-                    cache: false,
-                    url: dataUrl,
-                    method: 'GET',
-                    success: function(data) {
+                // 使用 fetch 读取展开行的成绩明细
+                fetch(dataUrl, {
+                        cache: 'no-store'
+                    })
+                    .then(function(response) {
+                        if (!response.ok) {
+                            throw new Error('读取数据失败：' + response.status);
+                        }
+                        return response.json();
+                    })
+                    .then(function(data) {
                         // data: [["入学",62,72,47,55,55],["期中",69,71,70,45,53],["期末",40,55,64,64,79]]
                         var html = [];
                         html.push(
@@ -116,8 +121,11 @@
                         tplEl.html(html.join(''));
 
                         rowExpandersDoLayout();
-                    }
-                });
+                    })
+                    .catch(function() {
+                        tplEl.text('读取明细失败，请稍后重试。');
+                        rowExpandersDoLayout();
+                    });
 
             }
         }
@@ -151,7 +159,7 @@
             </ul>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>rowexpanderexpand / $.ajax</code>（<strong>明细加载脚本</strong>，作用于<strong class="example-control-reference"
+                <li><code>rowexpanderexpand / fetch</code>（<strong>明细加载脚本</strong>，作用于<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>'
                         title="表格（嵌套表格仅用于数据展示，不适合复杂的逻辑处理）">表格（嵌套表格仅用于数据展示，不适合复杂的逻辑处理）</strong>）：只在尚未创建明细时按行参数加载数据；明细用于展示，不适合复杂嵌套业务编辑。</li>
                 <li><code>doLayout</code>（<strong>父表及展开明细</strong>，作用于<strong class="example-control-reference"

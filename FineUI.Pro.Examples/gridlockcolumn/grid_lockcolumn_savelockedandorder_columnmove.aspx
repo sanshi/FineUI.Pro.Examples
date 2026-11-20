@@ -45,7 +45,8 @@
         <br />
     </form>
 
-    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>">
+    </script>
     <script>
         var labResultClientID = '<%= labResult.ClientID %>';
 
@@ -56,7 +57,7 @@
         function showLockedTips(grid) {
             var lockedLeftColumns = [];
 
-            $.each(grid.columns, function(index, column) {
+            (grid.columns || []).forEach(function(column, index) {
                 if (column.locked) {
                     lockedLeftColumns.push(column.text || column.columnId);
                 }
@@ -65,7 +66,6 @@
             // 显示锁定列提示信息
             F(labResultClientID).setValue('左侧锁定列：' + lockedLeftColumns.join(', '));
         }
-
 
         function saveToDB(grid) {
             // 显示锁定列提示信息
@@ -79,13 +79,11 @@
                 };
             });
 
-
             // 保存到数据库
             F.customEvent('Grid1_ColumnLockUnlock', {
                 configedColumns: configedColumns
             });
         }
-
 
         function onGridColumnLock(event, columnId) {
             saveToDB(this);
@@ -98,7 +96,6 @@
         function onGridColumnMove(event, targetColumnId, sourceColumnId, operation) {
             saveToDB(this);
         }
-
 
         function onGridDataLoad(event) {
             // 显示锁定列提示信息

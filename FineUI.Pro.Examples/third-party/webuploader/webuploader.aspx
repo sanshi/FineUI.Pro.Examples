@@ -3,6 +3,11 @@
 <!DOCTYPE html>
 <html>
 <head runat="server">
+    <%-- 第三方插件需要完整 jQuery，在 FineUI 运行时之前加载。 --%>
+    <asp:PlaceHolder runat="server">
+        <script src="<%= PageContext.ResolveUrl("~/res/third-party/jquery/jquery.min.js") %>">
+        </script>
+    </asp:PlaceHolder>
     <title></title>
     <meta name="sourcefiles" content="~/third-party/webuploader/fileupload.ashx;~/common/Download.ashx" />
     <style>
@@ -50,7 +55,8 @@
         <br />
         注：由于第三方组件WebUploader限制，本示例支持的浏览器版本为：Chrome、Firefox、Safari、IE10+ 。
     </form>
-    <script src="<%= PageContext.ResolveUrl("~/res/third-party/webuploader/webuploader.nolog.js") %>" type="text/javascript"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/third-party/webuploader/webuploader.nolog.js") %>" type="text/javascript">
+    </script>
     <script type="text/javascript">
         // 选中行数只有浏览器知道，所以在这里拼；<b> 是我们自己写的可信 HTML，用 F.rawHtml 原样输出。
         // 客户端已经拿着选中行的标识，用自定义回发直接送到服务端，不必让服务端再从回发状态里反推。
@@ -126,11 +132,10 @@
             //    }, true);
             //});
 
-
             // 当一批文件添加进队列以后触发
             uploader.on('filesQueued', function(files) {
                 var records = [];
-                $.each(files, function(index, file) {
+                (files || []).forEach(function(file, index) {
                     records.push({
                         id: file.id,
                         values: {
@@ -143,7 +148,6 @@
                 });
                 grid1.addNewRecords(records, true);
             });
-
 
             uploader.on('uploadProgress', function(file, percentage) {
                 var cellEl = grid1.getCellEl(file.id, 'FileStatus').find('.f-grid-cell-text');
@@ -176,7 +180,6 @@
                 uploader.removeFile(file, true);
             });
 
-
             // 当开始上传流程时触发
             uploader.on('startUpload', function() {
                 // 禁用删除按钮
@@ -196,7 +199,6 @@
             uploader.on('uploadBeforeSend', function(obj, data, headers) {
                 data.param1 = new Date().getTime();
             });
-
 
             uploader.on('error', function(type, arg, file) {
                 if (type === 'F_EXCEED_SIZE') {

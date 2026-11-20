@@ -3,6 +3,11 @@
 <!DOCTYPE html>
 <html>
 <head runat="server">
+    <%-- 第三方插件需要完整 jQuery，在 FineUI 运行时之前加载。 --%>
+    <asp:PlaceHolder runat="server">
+        <script src="<%= PageContext.ResolveUrl("~/res/third-party/jquery/jquery.min.js") %>">
+        </script>
+    </asp:PlaceHolder>
     <title></title>
     <meta name="sourcefiles" content="~/third-party/webuploader/fileupload.ashx;~/common/Download.ashx" />
     <style>
@@ -81,7 +86,8 @@
         <br />
         注：由于第三方组件WebUploader限制，本示例支持的浏览器版本为：Chrome、Firefox、Safari、IE10+ 。
     </form>
-    <script src="<%= PageContext.ResolveUrl("~/res/third-party/webuploader/webuploader.nolog.js") %>" type="text/javascript"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/third-party/webuploader/webuploader.nolog.js") %>" type="text/javascript">
+    </script>
     <script type="text/javascript">
         var BASE_URL = '<%= PageContext.ResolveUrl("~/") %>';
         var SERVER_URL = BASE_URL + 'third-party/webuploader/fileupload.ashx?handler=Process';
@@ -124,7 +130,6 @@
                 });
             }
 
-
             var uploader = WebUploader.create(uploaderOptions);
 
             //// 添加到上传队列
@@ -139,7 +144,7 @@
             // 当一批文件添加进队列以后触发
             uploader.on('filesQueued', function(files) {
                 var records = [];
-                $.each(files, function(index, file) {
+                (files || []).forEach(function(file, index) {
                     records.push({
                         id: file.id,
                         values: {
@@ -183,14 +188,12 @@
                 uploader.removeFile(file, true);
             });
 
-
             // 所有文件上传成功
             uploader.on('uploadFinished', function() {
                 if (success) {
                     success.call(uploader);
                 }
             });
-
 
             uploader.on('error', function(type, arg, file) {
                 if (type === 'F_EXCEED_SIZE') {
@@ -204,7 +207,6 @@
                 }
             });
         }
-
 
         // 如果初始化 WebUploader 时按钮处于隐藏状态，则点击上传按钮无效。这里是做了一个补救措施
         function onTabStripChange(event, tab) {
@@ -222,7 +224,6 @@
             });
         }
 
-
         var btnSelectFiles1ClientID = '<%= btnSelectFiles.ClientID %>';
         var grid1ClientID = '<%= Grid1.ClientID %>';
 
@@ -234,7 +235,6 @@
             initUploader(grid1ClientID, btnSelectFiles1ClientID, 'webuploader.webuploader_tabs.1', undefined, 10, function() {
                 F.customEvent('Grid1_Rebind');
             });
-
 
             initUploader(grid2ClientID, btnSelectFiles2ClientID, 'webuploader.webuploader_tabs.2', {
                 title: 'Images',

@@ -35,7 +35,8 @@
         </f:Button>
     </form>
 
-    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>">
+    </script>
 
     <script>
         var grid1ClientID = '<%= Grid1.ClientID %>';
@@ -52,7 +53,7 @@
 
             var feeSum = 0,
                 donateSum = 0;
-            $.each(selectedRows, function(index, data) {
+            (selectedRows || []).forEach(function(data, index) {
                 feeSum += data.values['Fee'];
                 donateSum += data.values['ExtraFee'];
             });

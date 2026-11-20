@@ -54,7 +54,6 @@
             window.location.reload();
         }
 
-
         var gridLeftClientID = '<%= Grid1.ClientID %>';
         var gridRightClientID = '<%= Grid2.ClientID %>';
 
@@ -69,7 +68,7 @@
 
             // 添加到右侧
             var rowDatas = [];
-            $.each(rowIds, function(index, item) {
+            (rowIds || []).forEach(function(item, index) {
                 rowDatas.push(gridLeft.getRowData(item));
             });
             gridRight.addNewRecords(rowDatas, true);
@@ -107,7 +106,7 @@
 
             // 添加到左侧
             var rowDatas = [];
-            $.each(rowIds, function(index, item) {
+            (rowIds || []).forEach(function(item, index) {
                 rowDatas.push(gridRight.getRowData(item));
             });
             gridLeft.addNewRecords(rowDatas, true);

@@ -4,6 +4,11 @@
 <!DOCTYPE html>
 <html>
 <head runat="server">
+    <%-- 第三方插件需要完整 jQuery，在 FineUI 运行时之前加载。 --%>
+    <asp:PlaceHolder runat="server">
+        <script src="<%= PageContext.ResolveUrl("~/res/third-party/jquery/jquery.min.js") %>">
+        </script>
+    </asp:PlaceHolder>
     <title></title>
     <meta name="sourcefiles" content="~/third-party/autocomplete/search.ashx" />
     <%-- 将资源表达式放在独立容器内，保持 head 可追加控件，确保 FineUI 能插入公共脚本和样式。 --%>
@@ -25,7 +30,8 @@
         参考：http://jqueryui.com/autocomplete/#remote-with-cache
     </form>
 
-    <script src="<%= PageContext.ResolveUrl("~/res/third-party/jqueryuiautocomplete/jquery-ui.js") %>" type="text/javascript"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/third-party/jqueryuiautocomplete/jquery-ui.js") %>" type="text/javascript">
+    </script>
     <script type="text/javascript">
         var textbox1ID = '<%= TextBox1.ClientID %>';
 
@@ -42,10 +48,20 @@
                         return;
                     }
 
-                    $.getJSON("search.ashx", request, function(data, status, xhr) {
-                        cache[term] = data;
-                        response(data);
-                    });
+                    fetch("search.ashx" + '?' + new URLSearchParams(request).toString())
+                        .then(function(response) {
+                            if (!response.ok) {
+                                throw new Error('读取数据失败：' + response.status);
+                            }
+                            return response.json();
+                        })
+                        .then(function(data, status, xhr) {
+                            cache[term] = data;
+                            response(data);
+                        })
+                        .catch(function() {
+                            response([]);
+                        });
                 }
             });
 

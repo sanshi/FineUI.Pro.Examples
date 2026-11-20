@@ -47,8 +47,10 @@
         </f:TabStrip>
         <div class="f-widget-content" id="emptycontent"></div>
     </form>
-    <script src="<%= PageContext.ResolveUrl("~/res/third-party/echarts/echarts.min.js") %>"></script>
-    <script src="<%= PageContext.ResolveUrl("~/res/third-party/openlayers/ol.js") %>"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/third-party/echarts/echarts.min.js") %>">
+    </script>
+    <script src="<%= PageContext.ResolveUrl("~/res/third-party/openlayers/ol.js") %>">
+    </script>
     <script type="text/javascript">
         var TabStrip1ClientID = '<%= TabStrip1.ClientID %>';
 
@@ -62,7 +64,7 @@
         function randomColors() {
             var colors = ['#c23531', '#2f4554', '#61a0a8', '#d48265', '#91c7ae', '#749f83', '#ca8622', '#bda29a', '#6e7074', '#546570', '#c4ccd3'];
             var randomIndex = Math.random() * colors.length;
-            return $.merge(colors.slice(randomIndex), colors.slice(0, randomIndex));
+            return colors.slice(randomIndex).concat(colors.slice(0, randomIndex));
         }
 
         // 更新选项卡中的图表
@@ -151,7 +153,6 @@
                     zoom: 4
                 })
             });
-
 
             // 选项卡切换或者窗体大小改变时，更新当前选项卡内的图表
             F(TabStrip1ClientID).on('tabchange', function(event, tab) {
