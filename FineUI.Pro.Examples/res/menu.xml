@@ -1161,12 +1161,12 @@
 			<TreeNode Text="自定义表头过滤菜单" NavigateUrl="~/grid/grid_customheadmenu.aspx">
 			</TreeNode>
 		</TreeNode>
-		<TreeNode Text="导出与下载">
-			<TreeNode Text="导出文件（ASP.NET的GridView控件）" NavigateUrl="~/grid/grid_excel_aspnet.aspx">
+		<TreeNode Text="导出与下载（HTML）">
+			<TreeNode Text="下载 HTML 表格（ASP.NET的GridView控件）" NavigateUrl="~/grid/grid_excel_aspnet.aspx">
 			</TreeNode>
-			<TreeNode Text="导出文件（选择需要导出的列）" NavigateUrl="~/grid/grid_excel_selectcolumns.aspx">
+			<TreeNode Text="下载 HTML 表格（选择需要导出的列）" NavigateUrl="~/grid/grid_excel_selectcolumns.aspx">
 			</TreeNode>
-			<TreeNode Text="导出文件（多表头）" NavigateUrl="~/grid/grid_excel_groupfield.aspx">
+			<TreeNode Text="下载 HTML 表格（多表头）" NavigateUrl="~/grid/grid_excel_groupfield.aspx">
 			</TreeNode>
 			<TreeNode Text="导出文件（行内下载）" NavigateUrl="~/grid/grid_excel_rowcommand_download.aspx">
 			</TreeNode>
@@ -1747,11 +1747,11 @@
 			<TreeNode Text="模板列：数据绑定与服务端函数" NavigateUrl="~/grid-server-render/template_field.aspx"></TreeNode>
 			<TreeNode Text="动态创建的模板列" NavigateUrl="~/grid/grid_dynamic_columns2.aspx">
 			</TreeNode>
-			<TreeNode Text="导出文件（动态创建的模版列）" NavigateUrl="~/grid/grid_excel_dynamic_columns.aspx">
+			<TreeNode Text="下载 HTML 表格（动态创建的模版列）" NavigateUrl="~/grid/grid_excel_dynamic_columns.aspx">
 			</TreeNode>
-			<TreeNode Text="导出文件（RenderControl，重新渲染模板列）" NavigateUrl="~/grid/grid_excel.aspx">
+			<TreeNode Text="下载 HTML 表格（RenderControl，重新渲染模板列）" NavigateUrl="~/grid/grid_excel.aspx">
 			</TreeNode>
-			<TreeNode Text="导出文件（FindControl，查找模板列中控件）" NavigateUrl="~/grid/grid_excel_findcontrol.aspx">
+			<TreeNode Text="下载 HTML 表格（FindControl，查找模板列中控件）" NavigateUrl="~/grid/grid_excel_findcontrol.aspx">
 			</TreeNode>
 			<TreeNode Text="行预绑定事件" NavigateUrl="~/grid/grid_prerowdatabound.aspx">
 			</TreeNode>

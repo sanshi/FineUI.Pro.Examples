@@ -1,4 +1,8 @@
 using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+using System.Text.RegularExpressions;
 using System.Web;
 
 namespace FineUI.Pro.Examples
@@ -9,6 +13,40 @@ namespace FineUI.Pro.Examples
     /// </summary>
     public static class GridExportUtil
     {
+        public static void WriteHtmlAttachment(System.Web.UI.Page page, string table)
+        {
+            // 只把示例站自带的分组 PNG 写进文件，例如 /res/images/16/1.png。
+            // 浏览器打开下载文件时不需要再访问示例站。
+            var sources = new Dictionary<string, string>(StringComparer.Ordinal);
+            table = Regex.Replace(table, @"(<img\b[^>]*?\bsrc="")([^""]+)("")", match =>
+            {
+                Match icon = Regex.Match(match.Groups[2].Value,
+                    @"(?:^|/)res/images/16/([0-9]+\.png)(?:[?#].*)?$", RegexOptions.IgnoreCase);
+                if (!icon.Success)
+                {
+                    return match.Value;
+                }
+
+                string fileName = icon.Groups[1].Value;
+                if (!sources.TryGetValue(fileName, out string source))
+                {
+                    string path = page.Server.MapPath("~/res/images/16/" + fileName);
+                    source = "data:image/png;base64," + Convert.ToBase64String(File.ReadAllBytes(path));
+                    sources.Add(fileName, source);
+                }
+
+                return match.Groups[1].Value + source + match.Groups[3].Value;
+            }, RegexOptions.IgnoreCase);
+
+            page.Response.ClearContent();
+            page.Response.AddHeader("Content-Disposition", "attachment; filename=myexcel.html");
+            page.Response.ContentType = "text/html";
+            page.Response.ContentEncoding = Encoding.UTF8;
+            page.Response.Write("<!DOCTYPE html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\">"
+                + "<title>学生表格</title></head><body>" + table + "</body></html>");
+            page.Response.End();
+        }
+
         public static string GetCellHtml(GridRow row, GridColumn column, System.Web.UI.Page page)
         {
             object value = row.Values[column.ColumnIndex];

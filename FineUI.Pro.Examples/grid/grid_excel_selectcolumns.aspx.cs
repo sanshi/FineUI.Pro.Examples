@@ -35,18 +35,12 @@ namespace FineUI.Pro.Examples.data
 
         protected void Window1_Close(object sender, WindowCloseEventArgs e)
         {
-            Response.ClearContent();
-            Response.AddHeader("content-disposition", "attachment; filename=MyExcelFile.xls");
-            Response.ContentType = "application/vnd.ms-excel";
-            Response.ContentEncoding = System.Text.Encoding.UTF8;
-            Response.Write(GetGridTableHtml(Grid1, e.CloseArgument.Split('#')));
-            Response.End();
+            GridExportUtil.WriteHtmlAttachment(this, GetGridTableHtml(Grid1, e.CloseArgument.Split('#')));
         }
 
         private string GetGridTableHtml(Grid grid, string[] columns)
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("<meta http-equiv=\"Content-Type\" content=\"application/vnd.ms-excel;charset=utf-8\"/>");
             sb.Append("<table cellspacing=\"0\" rules=\"all\" border=\"1\" style=\"border-collapse:collapse;\">");
 
             List<GridColumn> exportColumns = new List<GridColumn>();

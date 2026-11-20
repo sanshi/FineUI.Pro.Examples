@@ -32,24 +32,24 @@
         </asp:GridView>
         <br />
         <br />
-        <asp:Button ID="Button2" runat="server" Text="导出为Excel文件" OnClick="Button2_Click"></asp:Button>
+        <asp:Button ID="Button2" runat="server" Text="下载 HTML 表格" OnClick="Button2_Click"></asp:Button>
         <br />
         <br />
         <br />
     </form>
     <template id="example-description">
         <section aria-label="页面描述">
-            <p>把原生 ASP.NET GridView 输出为可供 Excel 打开的表格文件。</p>
+            <p>把原生 ASP.NET GridView 输出为可用浏览器打开的 HTML 文件。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>导出原生 GridView</h3>
             <ul>
-                <li>点击<strong class="example-control-reference" data-example-control="Button2" title="导出为Excel文件">导出为Excel文件</strong>。<br />结果：页面普通提交，后台将
-                    GridView 渲染的 HTML 写入附件响应，浏览器下载 myexcel.xls；文件内容是 HTML 表格，不是原生 XLSX 工作簿。</li>
+                <li>点击<strong class="example-control-reference" data-example-control="Button2" title="下载 HTML 表格">下载 HTML 表格</strong>。<br />结果：页面普通提交，后台将
+                    GridView 渲染的 HTML 写入附件响应，浏览器下载 <code>myexcel.html</code>，可用浏览器打开。</li>
             </ul>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
                 <li><code>RenderControl / ContentType</code>（<strong class="example-control-reference" data-example-control="GridView1"
                         title="ASP.NET GridView">ASP.NET GridView</strong>）：把 <strong class="example-control-reference" data-example-control="GridView1"
-                        title="ASP.NET GridView">ASP.NET GridView</strong>的渲染结果作为附件返回，并指定 Excel 对应的响应类型。</li>
+                        title="ASP.NET GridView">ASP.NET GridView</strong>的渲染结果作为附件返回，并指定 HTML 响应类型。</li>
             </ul>
         </section>
     </template>

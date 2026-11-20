@@ -45,17 +45,12 @@ namespace FineUI.Pro.Examples.data
 
             ResolveGridView(GridView1);
 
-            Response.ClearContent();
-            Response.AddHeader("content-disposition", "attachment; filename=MyExcelFile.xls");
-            Response.ContentType = "application/vnd.ms-excel";
-            Response.ContentEncoding = System.Text.Encoding.UTF8;
-
-            StringWriter sw = new StringWriter();
-            HtmlTextWriter htw = new HtmlTextWriter(sw);
-            GridView1.RenderControl(htw);
-            
-            Response.Write(sw.ToString());
-            Response.End();
+            using (var text = new StringWriter())
+            using (var writer = new HtmlTextWriter(text))
+            {
+                GridView1.RenderControl(writer);
+                GridExportUtil.WriteHtmlAttachment(this, text.ToString());
+            }
         }
 
         

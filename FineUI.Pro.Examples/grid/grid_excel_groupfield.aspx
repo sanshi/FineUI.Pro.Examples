@@ -33,7 +33,7 @@
         <br />
         <f:Button ID="Button2" CssClass="marginr" runat="server" Text="重新绑定表格" OnClick="Button2_Click">
         </f:Button>
-        <f:Button ID="Button1" EnableAjax="false" DisableControlBeforePostBack="false" runat="server" Text="导出为Excel文件" OnClick="Button1_Click">
+        <f:Button ID="Button1" EnableAjax="false" DisableControlBeforePostBack="false" runat="server" Text="下载 HTML 表格" OnClick="Button1_Click">
         </f:Button>
         <br />
         <br />
@@ -46,7 +46,7 @@
             <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>导出分组表头与行数据</h3>
             <ul>
                 <li>点击<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Button1").ClientID %>'
-                        title="导出为Excel文件">导出为Excel文件</strong>。<br />结果：后台读取表格列和数据，以附件返回 myexcel.xls；多层标题按分组生成对应合并单元格，数据仍对应叶子列。本页生成的是 HTML 表格文件，不是原生 XLSX 工作簿。
+                        title="下载 HTML 表格">下载 HTML 表格</strong>。<br />结果：后台读取表格列和数据，以附件返回 <code>myexcel.html</code>；多层标题按分组生成对应合并单元格，数据仍对应叶子列。
                 </li>
             </ul>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>

@@ -50,7 +50,7 @@
                 <li>点击<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("btnSelectColumns").ClientID %>'
                         title="选择需要导出的列（注意Window控件的EnableAjax属性）">选择需要导出的列（注意Window控件的EnableAjax属性）</strong>，在窗体中取消<strong>姓名</strong>列的勾选。<br />结果：列选择保留在窗体内，主表的<strong>姓名</strong>列仍显示；这里选择的是导出字段。
                 </li>
-                <li>点击选择窗体中的导出入口。<br />结果：关闭参数带回选中的列标题，父页关闭事件通过普通回发生成 MyExcelFile.xls；文件中不再包含取消的<strong>姓名</strong>列。</li>
+                <li>点击选择窗体中的导出入口。<br />结果：关闭参数带回选中的列标题，父页关闭事件通过普通回发生成 <code>myexcel.html</code>；文件中不再包含取消的<strong>姓名</strong>列。</li>
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
