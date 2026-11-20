@@ -17,6 +17,7 @@
                 </f:TextBox>
             </Items>
         </f:SimpleForm>
+        <br />
         <f:Button ID="btnRegister" runat="server" Text="注册" OnClick="btnRegister_Click" ValidateForms="SimpleForm1" ValidateTarget="Top" MarginTop="5px">
         </f:Button>
 

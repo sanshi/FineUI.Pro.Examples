@@ -60,7 +60,7 @@
                         </f:Label>
                     </Items>
                 </f:Panel>
-                <f:Button ID="Button1" Text="提交表单" ValidateForms="Form1" ValidateMessageBox="true" OnClick="Button1_Click" runat="server">
+                <f:Button ID="Button1" Text="提交表单" MarginTop="10px" ValidateForms="Form1" ValidateMessageBox="true" OnClick="Button1_Click" runat="server">
                 </f:Button>
             </Items>
         </f:Form>

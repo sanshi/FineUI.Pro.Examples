@@ -30,6 +30,7 @@
                 </f:FormRow>
             </Rows>
         </f:Form>
+        <br />
         <f:Button runat="server" Text="验证此表单并提交" CssClass="marginr" ValidateForms="Form1" ID="btnSubmitForm1" OnClick="btnSubmitForm1_Click" MarginTop="5px">
         </f:Button>
         <br />
@@ -74,6 +75,7 @@
                 </f:FormRow>
             </Rows>
         </f:Form>
+        <br />
         <f:Button ID="btnSubmitForm2" Text="验证此表单并提交" CssClass="marginr" runat="server" OnClick="btnSubmitForm2_Click" ValidateForms="Form2" MarginTop="5px">
         </f:Button>
         <br />

@@ -23,6 +23,7 @@
                 <f:Listener Event="dataload" Handler="onRowOrderChanged" />
             </Listeners>
         </f:Grid>
+        <br />
         <f:Button ID="btnSaveToDB" runat="server" Text="保存数据" CssClass="marginr" ClickHandler="onSaveToDBClick" />
         <f:Button ID="btnRefresh" runat="server" Text="刷新本页面（请先点击保存按钮）" ClickHandler="onRefreshClick" />
 

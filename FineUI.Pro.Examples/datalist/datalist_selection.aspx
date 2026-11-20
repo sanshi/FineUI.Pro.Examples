@@ -46,6 +46,7 @@
                 </f:Panel>
             </Items>
         </f:Panel>
+        <br />
         <f:Button ID="btnRead" runat="server" Text="读取当前选择" OnClick="btnRead_Click" CssClass="marginr" />
         <f:Button ID="btnAssign" runat="server" Text="后台赋值" OnClick="btnAssign_Click" CssClass="marginr" />
         <f:Button ID="btnClear" runat="server" Text="清空选择" OnClick="btnClear_Click" />

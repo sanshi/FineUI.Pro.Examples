@@ -15,6 +15,7 @@
                 </f:Tab>
             </Tabs>
         </f:TabStrip>
+        <br />
         <f:Button ID="btnOpenPages" Text="在新的选项卡中打开新页面" runat="server">
             <Menu runat="server">
                 <f:MenuButton ID="Button1" runat="server" Text="打开DeepSeek官网（tab1_iframe）" OnClick="Button1_Click"></f:MenuButton>

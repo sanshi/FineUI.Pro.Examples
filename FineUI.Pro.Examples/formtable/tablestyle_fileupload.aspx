@@ -29,6 +29,7 @@
                 </f:SimpleForm>
             </Items>
         </f:SimpleForm>
+        <br />
         <f:Button ID="btnSubmit" runat="server" OnClick="btnSubmit_Click" ValidateForms="SimpleForm1" Text="提交" MarginTop="5px">
         </f:Button>
         <br />
