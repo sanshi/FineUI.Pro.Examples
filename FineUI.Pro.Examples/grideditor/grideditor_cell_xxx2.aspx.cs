@@ -24,33 +24,8 @@ namespace FineUI.Pro.Examples.grideditor
 
         private void BindGrid()
         {
-            //DataTable table = GetSourceData();
-
-            //Grid1.DataSource = table;
-            //Grid1.DataBind();
-
-            var DemoList = new List<DemoClass>();
-            if (DemoList.Count < 10)
-            {
-                for (int i = 0; i < 10 - DemoList.Count; i++)
-                {
-                    var m = new DemoClass();
-                    DemoList.Add(m);
-                }
-            }
-
-            Grid1.DataSource = DemoList;
+            Grid1.DataSource = GetSourceData();
             Grid1.DataBind();
-        }
-
-        public class DemoClass
-        {
-            public string Name { get; set; }
-            public int Gender { get; set; }
-            public int EntranceYear { get; set; }
-            public DateTime NEntranceDateame { get; set; }
-            public bool AtSchool { get; set; }
-            public string Major { get; set; }
         }
 
         #endregion
@@ -132,7 +107,7 @@ namespace FineUI.Pro.Examples.grideditor
 
         #region Data
 
-        private static readonly string KEY_FOR_DATASOURCE_SESSION = "datatable_for_grid_editor_cell_selectfromwindow";
+        private static readonly string KEY_FOR_DATASOURCE_SESSION = "datatable_for_grideditor_cell_xxx2";
 
         // 模拟在服务器端保存数据
         // 特别注意：在真实的开发环境中，不要在Session放置大量数据，否则会严重影响服务器性能
@@ -140,7 +115,16 @@ namespace FineUI.Pro.Examples.grideditor
         {
             if (Session[KEY_FOR_DATASOURCE_SESSION] == null)
             {
-                Session[KEY_FOR_DATASOURCE_SESSION] = DataSourceUtil.GetEmptyDataTable();
+                // 空白行也需要稳定的标识。窗体回填第 1 行后，保存沿用编号 1 更新同一条记录。
+                DataTable table = DataSourceUtil.GetEmptyDataTable();
+                for (int id = 1; id <= 10; id++)
+                {
+                    DataRow row = table.NewRow();
+                    row["Id"] = id;
+                    row["AtSchool"] = false;
+                    table.Rows.Add(row);
+                }
+                Session[KEY_FOR_DATASOURCE_SESSION] = table;
             }
             return (DataTable)Session[KEY_FOR_DATASOURCE_SESSION];
         }
@@ -152,7 +136,8 @@ namespace FineUI.Pro.Examples.grideditor
             string[] selectedCell = Grid1.SelectedCell;
             if (selectedCell != null)
             {
-                PageContext.RegisterStartupScript(Window1.GetShowReference("grid_editor_cell_selectfromwindow_iframe.aspx?rowid=" + selectedCell[0]));
+                string url = "grideditor_selectfromwindow_iframe.aspx?rowid=" + HttpUtility.UrlEncode(selectedCell[0]);
+                PageContext.RegisterStartupScript(Window1.GetShowReference(url));
             }
         }
 

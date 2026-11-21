@@ -11,7 +11,8 @@
         <%-- 在 PageManager 级别开启“窄屏自动简洁分页” --%>
         <f:PageManager ID="PageManager1" runat="server" GridPagerAutoSimpleMode="true" />
         <f:Grid DataIDField="Id" ID="Grid1" IsFluid="true" Title="表格" EnableCollapse="false" PageSize="10" ShowBorder="true" ShowHeader="true"
-            AllowPaging="true" IsDatabasePaging="true" ShowPageSizeSelector="true" runat="server" OnPageIndexChanged="Grid1_PageIndexChanged">
+            AllowPaging="true" IsDatabasePaging="true" ShowPageSizeSelector="true" runat="server"
+            OnPageIndexChanged="Grid1_PageIndexChanged" OnPageSizeChanged="Grid1_PageSizeChanged">
             <Columns>
                 <f:RowNumberField EnablePagingNumber="true" Width="60px" />
                 <f:RenderField Width="150px" DataField="Id" HeaderText="ID" />

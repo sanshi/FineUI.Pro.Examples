@@ -5,7 +5,7 @@
 <head runat="server">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title></title>
-    <meta name="sourcefiles" content="~/grid/grid_editor_cell_selectfromwindow_iframe.aspx" />
+    <meta name="sourcefiles" content="~/grideditor/grideditor_selectfromwindow_iframe.aspx" />
     <%-- 将资源表达式放在独立容器内，保持 head 可追加控件，确保 FineUI 能插入公共脚本和样式。 --%>
     <asp:PlaceHolder runat="server">
 

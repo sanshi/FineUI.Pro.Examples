@@ -67,6 +67,12 @@ namespace FineUI.Pro.Examples.gridpaging
             BindGrid();
         }
 
+        protected void Grid1_PageSizeChanged(object sender, EventArgs e)
+        {
+            // 页大小改变后重新读取首页。例如每页改为 20 条时，返回编号 1000 至 1019。
+            BindGrid();
+        }
+
         #endregion
 
     }
