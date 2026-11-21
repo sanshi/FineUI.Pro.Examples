@@ -58,6 +58,7 @@
     </form>
     <script type="application/json" id="provinceCityData">
         <%= FineUI.Pro.Examples.ProvinceCityCountyData.ProvinceCityJson %>
+
     </script>
     <script>
         // 省市数据作为 JSON 放在页面中，列表保存编码，渲染时再查显示名称。

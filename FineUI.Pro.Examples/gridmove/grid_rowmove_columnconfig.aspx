@@ -62,6 +62,7 @@
     </form>
     <script type="application/json" id="defaultColumnConfig">
         <%= DefaultColumnConfigJson %>
+
     </script>
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>">
     </script>

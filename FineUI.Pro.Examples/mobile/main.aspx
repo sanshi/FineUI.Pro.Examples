@@ -201,6 +201,7 @@
     </form>
     <script type="application/json" id="mobile-menu-data">
         <%= MenuDataJson %>
+
     </script>
     <script>
         var MENUSOURCE = JSON.parse(document.getElementById('mobile-menu-data').textContent);
