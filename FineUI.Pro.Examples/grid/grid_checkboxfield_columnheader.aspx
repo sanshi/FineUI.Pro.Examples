@@ -56,9 +56,9 @@
                 var checked = cnode.hasClass('f-checked');
                 // 同步本列的图标和开关文字，查询时提交界面上的当前状态。
                 var columnId = cnode.closest('.f-grid-colheader').attr('data-columnid');
-                var rowIDs = grid1.getRowEls().map(function() {
-                    return grid1.getRowData($(this)).id;
-                }).get();
+                const rowIDs = Array.from(grid1.getRowEls(), function(row) {
+                    return grid1.getRowData($(row)).id;
+                });
                 setGridCheckColumns(grid1, rowIDs, [columnId], checked);
 
             });

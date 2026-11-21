@@ -70,7 +70,7 @@
                 return split(term).pop();
             }
 
-            $('#' + textbox1ID + ' input').bind("keydown", function(event) {
+            $('#' + textbox1ID + ' input').on("keydown", function(event) {
                 // 通过 Tab 选择一项时，不会使当前文本框失去焦点
                 if (event.keyCode === $.ui.keyCode.TAB &&
                     $(this).data("autocomplete").menu.active) {

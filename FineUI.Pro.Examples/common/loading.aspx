@@ -26,7 +26,7 @@
             cursor: pointer;
         }
 
-        ul.loading li.hover,
+        ul.loading li:hover,
         ul.loading li.active {
             border-width: 3px;
             padding: 8px 3px;
@@ -48,11 +48,7 @@
     <script>
         F.ready(function() {
             // 选择主题窗口
-            $('ul.loading li').hover(function() {
-                $(this).addClass('hover');
-            }, function() {
-                $(this).removeClass('hover');
-            }).click(function() {
+            $('ul.loading li').click(function() {
                 var loadingNumber = $(this).find('.title').text();
 
                 // 禁用页面加载动画（CSS） + 启用GIF加载动画

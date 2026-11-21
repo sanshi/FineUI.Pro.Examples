@@ -106,7 +106,10 @@
                             inputIndex = 0;
                         }
                         //row.parent().find('.f-grid-row:first').find(inputselector).eq(inputIndex).select();
-                        row.prevAll(':last').find(inputselector).eq(inputIndex).select();
+                        var firstRow = row[0].parentElement.firstElementChild;
+                        if (firstRow !== row[0]) {
+                            $(firstRow).find(inputselector).eq(inputIndex).select();
+                        }
                     }
                 }
             });

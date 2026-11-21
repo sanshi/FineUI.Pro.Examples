@@ -25,7 +25,7 @@
             cursor: pointer;
         }
 
-        ul.main li.f-state-hover,
+        ul.main li:hover,
         ul.main li.f-state-active {
             border-style: solid;
             border-width: 3px;
@@ -50,7 +50,7 @@
             box-shadow: 2px 2px 5px 0 rgba(0, 0, 0, 0.2);
         }
 
-        ul.main li.f-state-hover>.f-widget-content,
+        ul.main li:hover>.f-widget-content,
         ul.main li.f-state-active>.f-widget-content {
             box-shadow: none;
         }
@@ -68,11 +68,7 @@
     <script>
         F.ready(function() {
             // 选择主题窗口
-            $('ul.main li').hover(function() {
-                $(this).addClass('f-state-hover');
-            }, function() {
-                $(this).removeClass('f-state-hover');
-            }).click(function() {
+            $('ul.main li').click(function() {
                 var loadingNumber = $(this).find('.title').text();
 
                 F.removeCookie('Loading');

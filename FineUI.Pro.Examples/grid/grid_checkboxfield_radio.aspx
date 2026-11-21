@@ -60,9 +60,9 @@
                     return;
                 }
                 var currentRowId = rowData.id;
-                var otherRowIDs = grid.getRowEls().map(function() {
-                    return grid.getRowData($(this)).id;
-                }).get().filter(function(rowId) {
+                const otherRowIDs = Array.from(grid.getRowEls(), function(row) {
+                    return grid.getRowData($(row)).id;
+                }).filter(function(rowId) {
                     return rowId !== currentRowId;
                 });
                 setGridCheckColumns(grid, otherRowIDs, [columnId], false);

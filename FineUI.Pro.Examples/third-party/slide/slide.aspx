@@ -147,14 +147,15 @@
             $('#slides').width(totWidth);
 
             /* Change the cotnainer div's width to the exact width of all the slides combined */
-            $('#menu ul li a').click(function(e, keepScroll) {
+            const thumbnailLinks = Array.from(document.querySelectorAll('#menu ul li.menuItem a'));
+            $(thumbnailLinks).click(function(e, keepScroll) {
 
                 /* On a thumbnail click */
 
                 $('li.menuItem').removeClass('act').addClass('inact');
                 $(this).parent().addClass('act');
 
-                var pos = $(this).parent().prevAll('.menuItem').length;
+                const pos = thumbnailLinks.indexOf(this);
 
                 moveToSlide(pos);
 
@@ -181,7 +182,7 @@
             function autoAdvance() {
                 if (current == -1) return false;
 
-                $('#menu ul li a').eq(current % $('#menu ul li a').length).trigger('click', [
+                $(thumbnailLinks[current % thumbnailLinks.length]).trigger('click', [
                     true
                 ]); // [true] will be passed as the keepScroll parameter of the click function on line 28
                 current++;

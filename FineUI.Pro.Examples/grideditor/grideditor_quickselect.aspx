@@ -238,14 +238,9 @@
 
 
             // 关闭弹出表格
-            $(document).mousedown(function(event) {
-                var target = $(event.target);
-
-                var closestTable = target.closest('.f-grid');
-                if (closestTable.length && closestTable.attr('id') === grid2ClientID) {
-                    // 点击在Grid2表格内部，不做处理
-                } else {
-                    // 隐藏表格
+            document.addEventListener('mousedown', function(event) {
+                const closestTable = event.target.closest?.('.f-grid');
+                if (closestTable?.id !== grid2ClientID) {
                     F(grid2ClientID).hide();
                 }
             });
