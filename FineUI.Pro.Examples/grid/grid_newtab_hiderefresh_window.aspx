@@ -4,11 +4,6 @@
 <!DOCTYPE html>
 <html>
 <head runat="server">
-    <%-- 第三方插件需要完整 jQuery，在 FineUI 运行时之前加载。 --%>
-    <asp:PlaceHolder runat="server">
-        <script src="<%= PageContext.ResolveUrl("~/res/third-party/jquery/jquery.min.js") %>">
-        </script>
-    </asp:PlaceHolder>
     <title></title>
 </head>
 <body>
@@ -55,7 +50,7 @@
                 </f:FormRow>
                 <f:FormRow>
                     <Items>
-                        <f:HtmlEditor ID="HtmlEditor1" Editor="UMEditor" BasePath="~/res/third-party/umeditor/" Label="详细描述" Height="200px" runat="server">
+                        <f:HtmlEditor ID="HtmlEditor1" Label="详细描述" Height="200px" runat="server">
                         </f:HtmlEditor>
                     </Items>
                 </f:FormRow>
