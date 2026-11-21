@@ -68,7 +68,7 @@
 
             Promise.all(imageWaits).then(function() {
                 imagePanel.off('remove', finishImageWaits);
-                if (F.ui[imagePanel.id] === imagePanel) {
+                if (F(panelClientID) === imagePanel) {
                     imagePanel.doLayout();
                 }
             });
