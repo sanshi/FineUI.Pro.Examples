@@ -94,6 +94,39 @@
             // 以下脚本来自：http://tutorialzine.com/2009/10/beautiful-apple-gallery-slideshow/
             var totWidth = 0;
             var positions = new Array();
+            const slides = document.getElementById('slides');
+            let slideAnimation;
+
+            function moveToSlide(position) {
+                // 例如移到 -650px 时又选第二张，先固定 -650px，再从这里移到 -920px。
+                const currentLeft = getComputedStyle(slides).marginLeft;
+                slides.style.marginLeft = currentLeft;
+                if (slideAnimation) {
+                    slideAnimation.onfinish = null;
+                    slideAnimation.cancel();
+                }
+
+                const targetLeft = `${-positions[position]}px`;
+                const animation = slides.animate(
+                    [{
+                        marginLeft: currentLeft
+                    }, {
+                        marginLeft: targetLeft
+                    }], {
+                        duration: 450,
+                        easing: 'ease-in-out',
+                        fill: 'forwards'
+                    }
+                );
+                slideAnimation = animation;
+                animation.onfinish = function() {
+                    if (slideAnimation === animation) {
+                        slides.style.marginLeft = targetLeft;
+                        slideAnimation = undefined;
+                        animation.cancel();
+                    }
+                };
+            }
 
             $('#slides .slide').each(function(i) {
 
@@ -123,10 +156,7 @@
 
                 var pos = $(this).parent().prevAll('.menuItem').length;
 
-                $('#slides').stop().animate({
-                    marginLeft: -positions[pos] + 'px'
-                }, 450);
-                /* Start the sliding animation */
+                moveToSlide(pos);
 
                 e.preventDefault();
                 /* Prevent the default action of the link */
