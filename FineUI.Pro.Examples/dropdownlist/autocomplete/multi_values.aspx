@@ -1,0 +1,63 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="multi_values.aspx.cs" Inherits="FineUI.Pro.Examples.dropdownlist.autocomplete.multi_values" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title></title>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <f:PageManager ID="PageManager1" runat="server" />
+        <f:SimpleForm ID="SimpleForm1" IsFluid="true" runat="server" LabelWidth="60px" BodyPadding="10px" EnableCollapse="false" Title="简单表单">
+            <Items>
+                <f:DropDownList ID="ddlLanguage" runat="server" Label="编程语言" EnableEdit="true" ForceSelection="false" AutoSelectFirstItem="false"
+                    EnableMultiSelect="true" MultiSelectMode="Tags" EmptyText="输入字母 a 试试，可以输入多个值">
+                    <f:ListItem Text="ActionScript" Value="ActionScript" />
+                    <f:ListItem Text="AppleScript" Value="AppleScript" />
+                    <f:ListItem Text="Asp" Value="Asp" />
+                    <f:ListItem Text="BASIC" Value="BASIC" />
+                    <f:ListItem Text="C" Value="C" />
+                    <f:ListItem Text="C++" Value="C++" />
+                    <f:ListItem Text="Clojure" Value="Clojure" />
+                    <f:ListItem Text="COBOL" Value="COBOL" />
+                    <f:ListItem Text="ColdFusion" Value="ColdFusion" />
+                    <f:ListItem Text="Erlang" Value="Erlang" />
+                    <f:ListItem Text="Fortran" Value="Fortran" />
+                    <f:ListItem Text="Groovy" Value="Groovy" />
+                    <f:ListItem Text="Haskell" Value="Haskell" />
+                    <f:ListItem Text="Java" Value="Java" />
+                    <f:ListItem Text="JavaScript" Value="JavaScript" />
+                    <f:ListItem Text="Lisp" Value="Lisp" />
+                    <f:ListItem Text="Perl" Value="Perl" />
+                    <f:ListItem Text="PHP" Value="PHP" />
+                    <f:ListItem Text="Python" Value="Python" />
+                    <f:ListItem Text="Ruby" Value="Ruby" />
+                    <f:ListItem Text="Scala" Value="Scala" />
+                    <f:ListItem Text="Scheme" Value="Scheme" />
+                </f:DropDownList>
+            </Items>
+        </f:SimpleForm>
+
+    </form>
+
+    <template id="example-description">
+        <section aria-label="页面描述">
+            <p>将本地编程语言和手写文字显示为可分别移除的标签。</p>
+            <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>输入并选择语言</h3>
+            <ol>
+                <li>在<strong class="example-control-reference" data-example-control="<%= ddlLanguage.ClientID %>" title="编程语言">编程语言</strong>输入 <code>act</code>
+                    并选择 <code>ActionScript</code>。<br />结果：出现第一个标签。</li>
+                <li>输入 <code>py</code> 并选择 <code>Python</code>，两个标签同时保留。</li>
+                <li>填写 <code>自定义语言</code> 并离开输入框，文字成为独立标签；关闭任一标签只移除该项。</li>
+            </ol>
+            <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+            <ul class="example-description-properties">
+                <li><code>MultiSelectMode</code>（<strong class="example-control-reference" data-example-control="<%= ddlLanguage.ClientID %>"
+                        title="编程语言">编程语言</strong>）：初始为 <code>Tags</code>，每个已选值显示为可移除的标签。</li>
+                <li><code>ForceSelection</code>（<strong class="example-control-reference" data-example-control="<%= ddlLanguage.ClientID %>"
+                        title="编程语言">编程语言</strong>）：初始为 <code>false</code>，允许保留列表外的文字。</li>
+            </ul>
+        </section>
+    </template>
+</body>
+</html>

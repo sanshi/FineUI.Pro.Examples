@@ -1,0 +1,85 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="custom_display.aspx.cs"
+    Inherits="FineUI.Pro.Examples.dropdownlist.autocomplete.custom_display" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title></title>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <f:PageManager ID="PageManager1" runat="server" />
+        <f:SimpleForm ID="SimpleForm1" IsFluid="true" runat="server" LabelWidth="60px" BodyPadding="10px" EnableCollapse="false" Title="简单表单">
+            <Items>
+                <f:DropDownList ID="ddlProject" runat="server" Label="标题" EnableEdit="true" ForceSelection="false" AutoSelectFirstItem="false"
+                    EmptyText="输入字母 j 试试">
+                </f:DropDownList>
+                <f:TextBox ID="TextBox2" Label="值" runat="server">
+                </f:TextBox>
+                <f:TextBox ID="TextBox3" Label="描述" runat="server">
+                </f:TextBox>
+            </Items>
+        </f:SimpleForm>
+
+    </form>
+    <script>
+        F.ready(function() {
+            const field = F('<%= ddlProject.ClientID %>');
+            const projects = [{
+                    value: 'jquery',
+                    text: 'jQuery',
+                    description: 'the write less, do more, JavaScript library'
+                },
+                {
+                    value: 'jquery-ui',
+                    text: 'jQuery UI',
+                    description: 'the official user interface library for jQuery'
+                },
+                {
+                    value: 'sizzlejs',
+                    text: 'Sizzle JS',
+                    description: 'a pure-JavaScript CSS selector engine'
+                }
+            ];
+            field.loadData(projects.map(project => ({
+                value: project.value,
+                text: project.text,
+                enabled: true,
+                display: '<strong>' + F.htmlEncode(project.text) + '</strong><br>' + F.htmlEncode(project.description),
+                attrs: {
+                    'data-description': project.description
+                }
+            })));
+            field.on('select', function(event, value) {
+                const selected = field.data.find(item => item.value === value);
+                F('<%= TextBox2.ClientID %>').setValue(selected.value);
+                F('<%= TextBox3.ClientID %>').setValue(selected.attrs['data-description']);
+            });
+        });
+
+    </script>
+
+    <template id="example-description">
+        <section aria-label="页面描述">
+            <p>候选项目分两行显示标题和说明，选中后分别回填项目编码和描述。</p>
+            <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>选择项目并回填</h3>
+            <ol>
+                <li>在<strong class="example-control-reference" data-example-control="<%= ddlProject.ClientID %>" title="标题">标题</strong>输入
+                    <code>j</code>。<br />结果：候选分行显示项目名称和描述。
+                </li>
+                <li>选择 <code>jQuery</code>，<strong class="example-control-reference" data-example-control="<%= TextBox2.ClientID %>" title="值">值</strong>显示
+                    <code>jquery</code>，<strong class="example-control-reference" data-example-control="<%= TextBox3.ClientID %>"
+                        title="描述">描述</strong>显示对应的项目说明。
+                </li>
+            </ol>
+            <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+            <ul class="example-description-properties">
+                <li><code>display</code>（<strong class="example-control-reference" data-example-control="<%= ddlProject.ClientID %>"
+                        title="标题">标题</strong>）：候选分行展示标题与说明，选中后输入框只显示标题。</li>
+                <li><code>attrs</code>（<strong class="example-control-reference" data-example-control="<%= ddlProject.ClientID %>"
+                        title="标题">标题</strong>）：携带项目说明，浏览器直接读取并回填描述。</li>
+            </ul>
+        </section>
+    </template>
+</body>
+</html>

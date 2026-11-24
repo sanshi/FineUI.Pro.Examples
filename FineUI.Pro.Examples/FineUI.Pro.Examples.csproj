@@ -1067,12 +1067,19 @@
     <Content Include="tabstrip\tabstrip_plain.aspx" />
     <Content Include="layout\HBox_ISSUE.aspx" />
     <Content Include="third-party\autocomplete\grid_editor.aspx" />
+    <Content Include="dropdownlist\autocomplete\grid_editor.aspx" />
     <Content Include="third-party\autocomplete\inline.aspx" />
+    <Content Include="dropdownlist\autocomplete\inline.aspx" />
     <Content Include="third-party\autocomplete\custom_display.aspx" />
+    <Content Include="dropdownlist\autocomplete\custom_display.aspx" />
     <Content Include="third-party\autocomplete\multi_values_remote.aspx" />
+    <Content Include="dropdownlist\autocomplete\multi_values_remote.aspx" />
     <Content Include="third-party\autocomplete\multi_values.aspx" />
+    <Content Include="dropdownlist\autocomplete\multi_values.aspx" />
     <Content Include="third-party\autocomplete\remote_with_cache.aspx" />
+    <Content Include="dropdownlist\autocomplete\remote_with_cache.aspx" />
     <Content Include="third-party\autocomplete\email.aspx" />
+    <Content Include="dropdownlist\autocomplete\email.aspx" />
     <Content Include="button\button_custom.aspx" />
     <Content Include="button\button_menu_menuid.aspx" />
     <Content Include="res\menu.xml">
@@ -1263,7 +1270,9 @@
     <Content Include="tabstrip\tabstrip_iframe_disabled.aspx" />
     <Content Include="tabstrip\tabstrip_iframe_disabled_tab1.aspx" />
     <Content Include="third-party\autocomplete\inline_window.aspx" />
+    <Content Include="dropdownlist\autocomplete\inline_window.aspx" />
     <Content Include="third-party\autocomplete\grid_editor_serverdata.aspx" />
+    <Content Include="dropdownlist\autocomplete\grid_editor_serverdata.aspx" />
     <Content Include="third-party\ckeditor\ckeditor.aspx" />
     <Content Include="third-party\ckeditor\ckeditor_two.aspx" />
     <Content Include="third-party\ckeditor\ckeditor_tabstrip.aspx" />
@@ -7861,52 +7870,104 @@
       <DependentUpon>grid_editor.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="dropdownlist\autocomplete\grid_editor.aspx.cs">
+      <DependentUpon>grid_editor.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="third-party\autocomplete\grid_editor.aspx.designer.cs">
+      <DependentUpon>grid_editor.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="dropdownlist\autocomplete\grid_editor.aspx.designer.cs">
       <DependentUpon>grid_editor.aspx</DependentUpon>
     </Compile>
     <Compile Include="third-party\autocomplete\inline.aspx.cs">
       <DependentUpon>inline.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="dropdownlist\autocomplete\inline.aspx.cs">
+      <DependentUpon>inline.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="third-party\autocomplete\inline.aspx.designer.cs">
+      <DependentUpon>inline.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="dropdownlist\autocomplete\inline.aspx.designer.cs">
       <DependentUpon>inline.aspx</DependentUpon>
     </Compile>
     <Compile Include="third-party\autocomplete\custom_display.aspx.cs">
       <DependentUpon>custom_display.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="dropdownlist\autocomplete\custom_display.aspx.cs">
+      <DependentUpon>custom_display.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="third-party\autocomplete\custom_display.aspx.designer.cs">
+      <DependentUpon>custom_display.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="dropdownlist\autocomplete\custom_display.aspx.designer.cs">
       <DependentUpon>custom_display.aspx</DependentUpon>
     </Compile>
     <Compile Include="third-party\autocomplete\multi_values_remote.aspx.cs">
       <DependentUpon>multi_values_remote.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="dropdownlist\autocomplete\multi_values_remote.aspx.cs">
+      <DependentUpon>multi_values_remote.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="third-party\autocomplete\multi_values_remote.aspx.designer.cs">
       <DependentUpon>multi_values_remote.aspx</DependentUpon>
     </Compile>
+    <Compile Include="dropdownlist\autocomplete\multi_values_remote.aspx.designer.cs">
+      <DependentUpon>multi_values_remote.aspx</DependentUpon>
+    </Compile>
     <Compile Include="third-party\autocomplete\search.ashx.cs">
+      <DependentUpon>search.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="dropdownlist\autocomplete\search.ashx.cs">
       <DependentUpon>search.ashx</DependentUpon>
     </Compile>
     <Compile Include="third-party\autocomplete\multi_values.aspx.cs">
       <DependentUpon>multi_values.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="dropdownlist\autocomplete\multi_values.aspx.cs">
+      <DependentUpon>multi_values.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="third-party\autocomplete\multi_values.aspx.designer.cs">
+      <DependentUpon>multi_values.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="dropdownlist\autocomplete\multi_values.aspx.designer.cs">
       <DependentUpon>multi_values.aspx</DependentUpon>
     </Compile>
     <Compile Include="third-party\autocomplete\remote_with_cache.aspx.cs">
       <DependentUpon>remote_with_cache.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="dropdownlist\autocomplete\remote_with_cache.aspx.cs">
+      <DependentUpon>remote_with_cache.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="third-party\autocomplete\remote_with_cache.aspx.designer.cs">
+      <DependentUpon>remote_with_cache.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="dropdownlist\autocomplete\remote_with_cache.aspx.designer.cs">
       <DependentUpon>remote_with_cache.aspx</DependentUpon>
     </Compile>
     <Compile Include="third-party\autocomplete\email.aspx.cs">
       <DependentUpon>email.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="dropdownlist\autocomplete\email.aspx.cs">
+      <DependentUpon>email.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="third-party\autocomplete\email.aspx.designer.cs">
+      <DependentUpon>email.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="dropdownlist\autocomplete\email.aspx.designer.cs">
       <DependentUpon>email.aspx</DependentUpon>
     </Compile>
     <Compile Include="button\button_custom.aspx.cs">
@@ -9092,17 +9153,34 @@
       <DependentUpon>inline_window.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="dropdownlist\autocomplete\inline_window.aspx.cs">
+      <DependentUpon>inline_window.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="third-party\autocomplete\inline_window.aspx.designer.cs">
+      <DependentUpon>inline_window.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="dropdownlist\autocomplete\inline_window.aspx.designer.cs">
       <DependentUpon>inline_window.aspx</DependentUpon>
     </Compile>
     <Compile Include="third-party\autocomplete\grid_editor_serverdata.aspx.cs">
       <DependentUpon>grid_editor_serverdata.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="dropdownlist\autocomplete\grid_editor_serverdata.aspx.cs">
+      <DependentUpon>grid_editor_serverdata.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="third-party\autocomplete\grid_editor_serverdata.aspx.designer.cs">
       <DependentUpon>grid_editor_serverdata.aspx</DependentUpon>
     </Compile>
+    <Compile Include="dropdownlist\autocomplete\grid_editor_serverdata.aspx.designer.cs">
+      <DependentUpon>grid_editor_serverdata.aspx</DependentUpon>
+    </Compile>
     <Compile Include="third-party\autocomplete\gridsearch.ashx.cs">
+      <DependentUpon>gridsearch.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="dropdownlist\autocomplete\gridsearch.ashx.cs">
       <DependentUpon>gridsearch.ashx</DependentUpon>
     </Compile>
     <Compile Include="third-party\ckeditor\ckeditor.aspx.cs">
@@ -10552,6 +10630,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="third-party\autocomplete\search.ashx" />
+    <Content Include="dropdownlist\autocomplete\search.ashx" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="master\SingleGrid.Master" />
@@ -10567,6 +10646,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="third-party\autocomplete\gridsearch.ashx" />
+    <Content Include="dropdownlist\autocomplete\gridsearch.ashx" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="grid\grid_rowexpander_grid_data.ashx" />
