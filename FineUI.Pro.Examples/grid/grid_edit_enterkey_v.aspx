@@ -86,19 +86,19 @@
 
             grid.el.on('keypress', inputselector, function(event) {
                 if (event.keyCode === F.KEY.ENTER) {
-                    var row = $(this).parents('.f-grid-row');
+                    var row = this?.parentElement?.closest('.f-grid-row');
 
-                    var inputs = row.find(inputselector);
+                    var inputs = Array.from(row.querySelectorAll(inputselector));
                     // 一行中有多少个输入框
                     var inputCount = inputs.length;
                     // 当前输入框在本行中的序号（用来标示那一列）
-                    var inputIndex = inputs.index(this);
+                    var inputIndex = inputs.indexOf(this);
 
                     // 查找下一行
-                    var nextRow = row.next();
-                    if (nextRow.length) {
+                    var nextRow = row?.nextElementSibling;
+                    if (nextRow) {
                         // 选中下一行同列的的输入框
-                        nextRow.find(inputselector).eq(inputIndex).select();
+                        Array.from(nextRow.querySelectorAll(inputselector))[inputIndex]?.select();
                     } else {
                         // 如果本行是最后一行，则选择下一列第一行的输入框
                         inputIndex++;
@@ -106,9 +106,9 @@
                             inputIndex = 0;
                         }
                         //row.parent().find('.f-grid-row:first').find(inputselector).eq(inputIndex).select();
-                        var firstRow = row[0].parentElement.firstElementChild;
-                        if (firstRow !== row[0]) {
-                            $(firstRow).find(inputselector).eq(inputIndex).select();
+                        var firstRow = row.parentElement.firstElementChild;
+                        if (firstRow !== row) {
+                            Array.from(firstRow.querySelectorAll(inputselector))[inputIndex]?.select();
                         }
                     }
                 }

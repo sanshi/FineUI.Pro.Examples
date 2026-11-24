@@ -28,11 +28,18 @@
     <script>
         function renderInverseCheck1(value, params) {
             var checked = String(value).toLowerCase() === 'false';
-            return $('<i>').addClass('f-icon f-iconfont f-grid-static-checkbox').toggleClass('f-checked', checked);
+            const icon = document.createElement('i');
+            icon.className = 'f-icon f-iconfont f-grid-static-checkbox';
+            icon.classList.toggle('f-checked', checked);
+            return icon;
         }
 
         function renderTooltip2(value, params) {
-            return $('<span>').text(value).attr('data-qtip', F.htmlEncode(value)).attr('data-qposition', 'topstart');
+            const label = document.createElement('span');
+            label.textContent = value;
+            label.setAttribute('data-qtip', F.htmlEncode(value));
+            label.setAttribute('data-qposition', 'topstart');
+            return label;
         }
 
     </script>
@@ -40,12 +47,11 @@
         function renderMajorLink(value) {
             //var url = 'http://gsa.ustc.edu.cn/search?q=' + F.urlEncode(value);
             //return F.formatString('<a href="{0}" target="_blank">{1}</a>', url, F.htmlEncode(value));
-            var encodedValue = F.htmlEncode(value);
-            return $('<a>', {
-                'target': '_blank',
-                'href': 'http://gsa.ustc.edu.cn/search?q=' + F.urlEncode(value),
-                'html': encodedValue
-            });
+            const link = document.createElement('a');
+            link.target = '_blank';
+            link.href = 'http://gsa.ustc.edu.cn/search?q=' + F.urlEncode(value);
+            link.textContent = value;
+            return link;
         }
 
     </script>

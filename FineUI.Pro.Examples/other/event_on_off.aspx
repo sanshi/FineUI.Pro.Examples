@@ -37,23 +37,23 @@
         var btnDeleteSpecialEventClientID = '<%= btnDeleteSpecialEvent.ClientID %>';
         var customEventNumber = 1;
         var theSpecialEventCallback = function(event) {
-            $('#result').append('<li>特殊点击事件</li>');
+            document.getElementById('result').insertAdjacentHTML('beforeend', '<li>特殊点击事件</li>');
         };
 
         function onClearResultClick(event) {
             event.preventDefault();
-            $('#result').empty();
+            document.getElementById('result').replaceChildren();
         }
 
         function onTestClick(event) {
-            $('#result').append('<li>点击事件（default）</li>');
+            document.getElementById('result').insertAdjacentHTML('beforeend', '<li>点击事件（default）</li>');
         }
 
         function onCustomEventClick(event) {
             (function(number) {
                 F(btnTestClientID).on('click', function(event) {
                     event.preventDefault();
-                    $('#result').append('<li>点击事件（' + number + '）</li>');
+                    document.getElementById('result').insertAdjacentHTML('beforeend', '<li>点击事件（' + number + '）</li>');
                 });
             })(customEventNumber);
 
@@ -80,7 +80,7 @@
         }
 
         F.ready(function() {
-            $('#clearResult').on('click', onClearResultClick);
+            document.getElementById('clearResult').addEventListener('click', onClearResultClick);
         });
 
     </script>

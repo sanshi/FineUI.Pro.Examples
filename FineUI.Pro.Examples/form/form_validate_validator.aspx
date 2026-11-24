@@ -25,7 +25,7 @@
     </form>
     <script>
         function passwordValidator() {
-            var value = $.trim(this.getValue());
+            var value = String(this.getValue() ?? '').trim();
             if (value.length === 6) {
                 return true;
             } else {

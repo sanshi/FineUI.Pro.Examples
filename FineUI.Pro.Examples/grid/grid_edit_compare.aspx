@@ -72,7 +72,9 @@
         }
 
         function renderComparison3(value, params) {
-            return $('<span>').addClass('result');
+            const label = document.createElement('span');
+            label.className = 'result';
+            return label;
         }
 
     </script>
@@ -85,33 +87,33 @@
             var grid = F(gridClientID);
 
             grid.el.on('keypress', inputselector, function(event) {
-                var $this = $(this);
+                var input = this;
                 if (event.keyCode === F.KEY.ENTER) {
-                    var inputCls = $this.hasClass('group1') ? 'group1' : 'group2';
-                    var nextRow = $this.parents('.f-grid-row').next();
-                    if (nextRow.length) {
-                        nextRow.find(inputselector + '.' + inputCls).select();
+                    var inputCls = input?.classList.contains('group1') ? 'group1' : 'group2';
+                    var nextRow = input?.parentElement?.closest('.f-grid-row')?.nextElementSibling;
+                    if (nextRow) {
+                        nextRow.querySelector(inputselector + '.' + inputCls)?.select();
                     }
                 }
             });
         }
 
         function doCompare(inputNode) {
-            inputNode = $(inputNode);
 
-            var row = inputNode.parents('.f-grid-row');
-            var num1 = row.find(inputselector + '.group1').val();
-            var num2 = row.find(inputselector + '.group2').val();
 
-            var resultNode = row.find('.f-grid-cell span.result');
-            resultNode.removeClass('success error');
+            var row = inputNode?.parentElement?.closest('.f-grid-row');
+            var num1 = row.querySelector(inputselector + '.group1')?.value;
+            var num2 = row.querySelector(inputselector + '.group2')?.value;
+
+            var resultNode = Array.from(row.querySelectorAll('.f-grid-cell span.result'));
+            resultNode.forEach(element => element.classList.remove('success', 'error'));
 
             if (num1 == num2) {
-                resultNode.addClass('success');
-                resultNode.text('两组录入一致');
+                resultNode.forEach(element => element.classList.add('success'));
+                resultNode.forEach(element => element.textContent = '两组录入一致');
             } else {
-                resultNode.addClass('error');
-                resultNode.text('两组录入不一致！');
+                resultNode.forEach(element => element.classList.add('error'));
+                resultNode.forEach(element => element.textContent = '两组录入不一致！');
             }
 
         }

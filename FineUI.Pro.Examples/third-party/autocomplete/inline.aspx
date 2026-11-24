@@ -57,7 +57,7 @@
                 "Scheme"
             ];
 
-            $('#' + textbox1ID + ' input').autocomplete({
+            jQuery('#' + textbox1ID + ' input').autocomplete({
                 source: availableTags
             });
 

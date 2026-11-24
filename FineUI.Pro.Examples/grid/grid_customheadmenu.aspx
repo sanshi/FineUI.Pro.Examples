@@ -97,10 +97,10 @@
         F.ready(function() {
 
             F(Grid1ClientID).el.on('click', '.f-grid-colheader .custom-filter', function(event) {
-                var colHeaderEl = $(this).parents('.f-grid-colheader');
-                if (colHeaderEl.hasClass('f-grid-colheader-AtSchool')) {
+                var colHeaderEl = this?.parentElement?.closest('.f-grid-colheader');
+                if (colHeaderEl?.classList.contains('f-grid-colheader-AtSchool')) {
                     F(Menu1ClientID).show();
-                } else if (colHeaderEl.hasClass('f-grid-colheader-EntranceYear')) {
+                } else if (colHeaderEl?.classList.contains('f-grid-colheader-EntranceYear')) {
                     F(Menu2ClientID).show();
                 }
             });

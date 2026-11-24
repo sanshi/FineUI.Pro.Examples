@@ -47,7 +47,7 @@
         function saveToDB(grid) {
 
             // 列锁定和列顺序
-            var configedColumns = $.map(grid.columns, function(column, index) {
+            var configedColumns = grid.columns.map(function(column, index) {
                 return {
                     ColumnID: column.columnId,
                     Locked: column.locked

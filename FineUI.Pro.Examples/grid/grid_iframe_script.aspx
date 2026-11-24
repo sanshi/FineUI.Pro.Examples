@@ -49,8 +49,8 @@
             var wnd = F(windowClientID);
 
             grid.el.on('click', '.f-grid-cell-Approve a', function(event) {
-                var targetEl = $(this);
-                var rowEl = targetEl.parents('.f-grid-row');
+                var targetEl = this;
+                var rowEl = targetEl?.parentElement?.closest('.f-grid-row');
                 var rowData = grid.getRowData(rowEl);
                 var rowId = rowData.id;
                 var rowText = rowData.text;

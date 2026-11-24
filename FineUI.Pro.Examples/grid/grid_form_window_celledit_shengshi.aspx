@@ -288,12 +288,12 @@
 
             grid1.el.on('click', '.f-grid-cell-Edit a,.f-grid-cell-Delete a', function(event) {
                 event.preventDefault();
-                var targetEl = $(this);
-                var rowEl = targetEl.parents('.f-grid-row');
+                var targetEl = this;
+                var rowEl = targetEl?.parentElement?.closest('.f-grid-row');
                 var rowData = grid1.getRowData(rowEl);
                 var rowId = rowData.id;
 
-                if (targetEl.parents('.f-grid-cell-Edit').length) {
+                if (targetEl?.parentElement?.closest('.f-grid-cell-Edit')) {
                     // 点击了行编辑图标
                     showEditWindow(rowId);
                 } else {

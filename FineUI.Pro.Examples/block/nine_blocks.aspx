@@ -54,13 +54,11 @@
         var Panel1ClientID = '<%= Panel1.ClientID %>';
 
         function doLayoutBlock() {
-            $('.custompanel .f-panel-body').each(function() {
-                var bodyEl = $(this);
-                var bodyElWidth = bodyEl.width() + 'px';
-                bodyEl.children(':first').css({
-                    'height': bodyElWidth,
-                    'line-height': bodyElWidth
-                });
+            document.querySelectorAll('.custompanel .f-panel-body').forEach(element => {
+                var bodyEl = element;
+                var bodyElWidth = bodyEl.getBoundingClientRect().width + 'px';
+                bodyEl.firstElementChild.style.height = bodyElWidth;
+                bodyEl.firstElementChild.style.lineHeight = bodyElWidth;
             });
 
             F(Panel1ClientID).doLayout();

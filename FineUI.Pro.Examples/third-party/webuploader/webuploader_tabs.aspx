@@ -125,7 +125,7 @@
             };
 
             if (accept) {
-                $.extend(uploaderOptions, {
+                Object.assign(uploaderOptions, {
                     accept: accept
                 });
             }

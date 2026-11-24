@@ -227,10 +227,10 @@
             // 点击行中的快速选择图片
             grid1.el.on('click', '.f-grid-cell-QuickSelect a', function(event) {
                 event.preventDefault();
-                var cnode = $(this);
+                var cnode = this;
 
                 // 设置快速选择对应的表格行ID
-                var rowEl = cnode.closest('.f-grid-row');
+                var rowEl = cnode?.closest('.f-grid-row');
                 currentQuickSelectRowId = grid1.getRowId(rowEl);
 
                 showPopGrid(currentQuickSelectRowId);

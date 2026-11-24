@@ -171,12 +171,12 @@
             if (!themeName) {
                 themeName = 'Pure_Black';
             }
-            $('#themecontainer li').each(function() {
-                var cnode = $(this);
-                if (cnode.find('img').attr('data-value') === themeName) {
-                    cnode.addClass('active');
+            document.querySelectorAll('#themecontainer li').forEach(element => {
+                var cnode = element;
+                if (cnode.querySelector('img')?.getAttribute('data-value') === themeName) {
+                    cnode.classList.add('active');
                 } else {
-                    cnode.removeClass('active');
+                    cnode.classList.remove('active');
                 }
             });
         }
@@ -184,19 +184,21 @@
 
         F.ready(function() {
 
-            $('#themecontainer li').click(function(event) {
-                event.preventDefault();
-                var imgNode = $(this).find('img');
+            document.querySelectorAll('#themecontainer li').forEach(element => {
+                element.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    const imgNode = this.querySelector('img');
 
-                var themeName = imgNode.attr('data-value');
-                var themeTitle = imgNode.attr('alt');
+                    var themeName = imgNode.dataset.value;
+                    var themeTitle = imgNode.alt;
 
-                // 将其赋值给下拉框
-                F(ddbID).setValue(themeName, themeTitle);
+                    // 将其赋值给下拉框
+                    F(ddbID).setValue(themeName, themeTitle);
 
-                // 隐藏下拉框的弹出面板
-                F(ddbID).hidePopEl();
+                    // 隐藏下拉框的弹出面板
+                    F(ddbID).hidePopEl();
 
+                });
             });
 
         });

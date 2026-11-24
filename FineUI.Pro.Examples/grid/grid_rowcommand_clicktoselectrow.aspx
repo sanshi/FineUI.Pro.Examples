@@ -48,7 +48,7 @@
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <script>
         function onBeforeRowClick(event, rowId) {
-            return !$(event.target).closest('.prevent-row-select').length;
+            return !event.target.closest('.prevent-row-select');
         }
         F.ready(function() {
             F('<%= Grid1.ClientID %>').on('beforerowclick', onBeforeRowClick);

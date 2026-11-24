@@ -46,7 +46,7 @@
             var grid = F('<%= Grid1.ClientID %>');
             grid.el.on('click', '.download-command', function(event) {
                 event.preventDefault();
-                var row = grid.getRowData($(this).closest('.f-grid-row'));
+                var row = grid.getRowData(this);
                 // 下载使用普通表单回发，把文件交给浏览器；其它按钮仍使用 AJAX。
                 F.doPostBack({
                     eventName: 'DownloadRow',

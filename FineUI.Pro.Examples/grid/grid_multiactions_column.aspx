@@ -48,13 +48,30 @@
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <script>
         function renderActions1(value, params) {
-            return $('<span>')
-                .append($('<a>').addClass('action editit').attr('href', '#').append($('<img>').addClass('f-grid-imagefield').attr('src', F.resolveUrl(
-                    '/res/icon/pencil.png'))))
-                .append(document.createTextNode('  '))
-                .append($('<a>').addClass('action deleteit').attr('href', '#').append($('<img>').addClass('f-grid-imagefield').attr('src', F.resolveUrl(
-                    '/res/icon/delete.png'))))
-                .append($('<div>').addClass('action btncontainer'));
+            const label = document.createElement('span');
+            const link = document.createElement('a');
+            link.className = 'action editit';
+            link.href = '#';
+            const image = document.createElement('img');
+            image.className = 'f-grid-imagefield';
+            image.src = F.resolveUrl(
+                '/res/icon/pencil.png');
+            link.append(image);
+            label.append(link);
+            label.append(document.createTextNode('  '));
+            const link2 = document.createElement('a');
+            link2.className = 'action deleteit';
+            link2.href = '#';
+            const image2 = document.createElement('img');
+            image2.className = 'f-grid-imagefield';
+            image2.src = F.resolveUrl(
+                '/res/icon/delete.png');
+            link2.append(image2);
+            label.append(link2);
+            const container = document.createElement('div');
+            container.className = 'action btncontainer';
+            label.append(container);
+            return label;
         }
 
     </script>
@@ -69,7 +86,7 @@
             var grid = this;
 
             grid.bodyEl.find('.f-grid-cell-Actions .btncontainer').each(function() {
-                var btncontainer = $(this);
+                var btncontainer = this;
                 F.create({
                     type: 'Button',
                     renderTo: btncontainer,
@@ -89,8 +106,8 @@
 
             grid.el.on('click', '.f-grid-cell-Actions .action.editit', function(event) {
                 event.preventDefault();
-                var targetEl = $(this);
-                var rowEl = targetEl.parents('.f-grid-row');
+                var targetEl = this;
+                var rowEl = targetEl?.parentElement?.closest('.f-grid-row');
                 var rowData = grid.getRowData(rowEl);
                 var rowId = rowData.id;
                 var rowText = rowData.text;
@@ -104,8 +121,8 @@
 
             grid.el.on('click', '.f-grid-cell-Actions .action.deleteit', function(event) {
                 event.preventDefault();
-                var targetEl = $(this);
-                var rowEl = targetEl.parents('.f-grid-row');
+                var targetEl = this;
+                var rowEl = targetEl?.parentElement?.closest('.f-grid-row');
                 var rowData = grid.getRowData(rowEl);
 
                 F.confirm({
@@ -114,7 +131,7 @@
                     target: '_top',
                     ok: function() {
                         F.customEvent('Grid1_CustomDelete', {
-                            rowIndex: rowEl.index(),
+                            rowIndex: Array.from(rowEl.parentElement.children).indexOf(rowEl),
                             rowId: rowData.id,
                             rowText: rowData.text
                         });
@@ -126,12 +143,12 @@
 
             grid.el.on('click', '.f-grid-cell-Actions .action.btncontainer', function(event) {
                 event.preventDefault();
-                var targetEl = $(this);
-                var rowEl = targetEl.parents('.f-grid-row');
+                var targetEl = this;
+                var rowEl = targetEl?.parentElement?.closest('.f-grid-row');
                 var rowData = grid.getRowData(rowEl);
 
                 F.customEvent('Grid1_CustomEdit', {
-                    rowIndex: rowEl.index(),
+                    rowIndex: Array.from(rowEl.parentElement.children).indexOf(rowEl),
                     rowId: rowData.id,
                     rowText: rowData.text
                 });

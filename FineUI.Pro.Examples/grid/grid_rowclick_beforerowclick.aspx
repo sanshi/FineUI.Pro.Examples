@@ -31,7 +31,7 @@
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <script>
         function onGrid1BeforeRowClick(event, rowId) {
-            if ($(event.target).closest('.f-grid-cell-Group').length) {
+            if (event.target.closest('.f-grid-cell-Group')) {
                 // 如果当前点击的单位格属于 “分组” 列，则阻止行点击事件
                 return false; // 阻止行点击事件
             }

@@ -48,13 +48,15 @@
                 return split(term).pop();
             }
 
-            $('#' + textbox1ID + ' input').on("keydown", function(event) {
-                // 通过 Tab 选择一项时，不会使当前文本框失去焦点
-                if (event.keyCode === $.ui.keyCode.TAB &&
-                    $(this).data("autocomplete").menu.active) {
+            const input = document.getElementById(textbox1ID).querySelector('input');
+            input.addEventListener('keydown', function(event) {
+                // 插件处理 Tab 时会收起候选；先在捕获阶段拦住焦点跳转，插件仍能选中高亮项。
+                if (event.key === 'Tab' && jQuery(input).autocomplete('instance').menu.active) {
                     event.preventDefault();
                 }
-            }).autocomplete({
+            }, true);
+
+            jQuery(input).autocomplete({
                 minLength: 0,
                 source: function(request, response) {
                     fetch("search.ashx" + '?' + new URLSearchParams({

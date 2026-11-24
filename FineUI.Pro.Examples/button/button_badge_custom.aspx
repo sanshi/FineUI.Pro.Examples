@@ -96,14 +96,14 @@
     <script>
         F.ready(function() {
 
-            $('.mybadge-text').each(function() {
-                var el = $(this);
-                if (el.hasClass('mybadge-text')) {
-                    var badgeText = el.attr('data-tag');
+            document.querySelectorAll('.mybadge-text').forEach(element => {
+                var el = element;
+                if (el?.classList.contains('mybadge-text')) {
+                    var badgeText = el?.getAttribute('data-tag');
 
                     // 动态添加CSS样式
                     var badgeClassName = 'mybadge-text-' + badgeText.replace(/\+/ig, '_');
-                    el.addClass(badgeClassName);
+                    el.classList.add(badgeClassName);
                     F.addCSS(badgeClassName, '.' + badgeClassName + ':after{content:\'' + badgeText + '\';}');
                 }
             });

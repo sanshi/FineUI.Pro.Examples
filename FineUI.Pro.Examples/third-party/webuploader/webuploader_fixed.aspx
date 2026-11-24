@@ -126,7 +126,7 @@
             };
 
             if (accept) {
-                $.extend(uploaderOptions, {
+                Object.assign(uploaderOptions, {
                     accept: accept
                 });
             }
@@ -207,9 +207,7 @@
             var grid1 = this;
 
             grid1.el.find('a.theuploadbutton').each(function() {
-                var targetEl = $(this);
-                var rowEl = targetEl.parents('.f-grid-row');
-                var rowData = grid1.getRowData(rowEl);
+                const rowData = grid1.getRowData(this.closest('.f-grid-row'));
 
                 initUploader(gridClientID, rowData.id, 'webuploader.webuploader_fixed', {
                     mimeTypes: '.doc,.docx'
@@ -223,8 +221,7 @@
             var grid1 = F(gridClientID);
             grid1.el.on('click', 'a.thedeletebutton', function(event) {
                 event.preventDefault();
-                var targetEl = $(this);
-                var rowData = grid1.getRowData(targetEl.closest('.f-grid-row'));
+                const rowData = grid1.getRowData(this.closest('.f-grid-row'));
                 F.customEvent('Grid1_DeleteRow', rowData.id);
             });
         });

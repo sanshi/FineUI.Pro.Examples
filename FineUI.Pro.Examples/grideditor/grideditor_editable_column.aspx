@@ -80,10 +80,10 @@
             var grid = this;
 
             grid.bodyEl.find('.f-grid-cell-EntranceDate, .f-grid-cell-AtSchool, .f-grid-cell-Major').each(function() {
-                var cellEl = $(this);
+                var cellEl = this;
 
-                if (!cellEl.hasClass('f-grid-cell-editable')) {
-                    cellEl.addClass('f-grid-cell-uneditable');
+                if (!cellEl?.classList.contains('f-grid-cell-editable')) {
+                    cellEl.classList.add('f-grid-cell-uneditable');
                 }
             });
         }

@@ -63,10 +63,10 @@
                 // 如果是 ENTER键 或者 TAB键
                 if (event.keyCode === F.KEY.ENTER || event.keyCode === F.KEY.TAB) {
                     // 当前选中的行数组
-                    var nextRow = $(this).parents('.f-grid-row').next();
-                    if (nextRow.length) {
+                    var nextRow = this?.parentElement?.closest('.f-grid-row')?.nextElementSibling;
+                    if (nextRow) {
                         // 选中文本框中的文本
-                        nextRow.find(inputselector).select();
+                        nextRow.querySelector(inputselector)?.select();
                         // 选中下一行
                         grid.selectRow(nextRow);
                     }
@@ -75,7 +75,7 @@
 
             // 点击选中文本框中的文本
             grid.el.on('click', inputselector, function(event) {
-                $(this).select();
+                this.select();
             });
 
         }

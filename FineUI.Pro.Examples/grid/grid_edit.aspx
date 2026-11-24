@@ -60,15 +60,15 @@
 
             grid.el.on('keydown', inputselector, function(event) {
                 if (event.keyCode === F.KEY.ENTER) {
-                    var nextRow = $(this).parents('.f-grid-row').next();
-                    if (nextRow.length) {
-                        nextRow.find(inputselector).select();
+                    var nextRow = this?.parentElement?.closest('.f-grid-row')?.nextElementSibling;
+                    if (nextRow) {
+                        nextRow.querySelector(inputselector)?.select();
                     }
                 }
             });
 
             grid.el.on('click', inputselector, function(event) {
-                $(this).select();
+                this.select();
             });
         }
 

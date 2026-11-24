@@ -82,7 +82,7 @@
                 }
             } while (true);
 
-            F(Window1ClientID).bodyEl.html($('#source' + nextSourceNumber).html());
+            F(Window1ClientID).bodyEl.html(document.getElementById('source' + nextSourceNumber).innerHTML);
         }
 
         function onRefreshClick(event) {

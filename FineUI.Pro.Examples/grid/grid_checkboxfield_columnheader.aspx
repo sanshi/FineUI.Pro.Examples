@@ -50,14 +50,14 @@
 
 
             grid1.el.on('click', '.f-grid-colheader.myheadercheckbox .f-grid-checkbox', function(event) {
-                var cnode = $(this);
+                var cnode = this;
 
                 // 普通表格已先由框架切换表头图标，这里读取切换后的状态，避免重复切换。
-                var checked = cnode.hasClass('f-checked');
+                var checked = cnode?.classList.contains('f-checked');
                 // 同步本列的图标和开关文字，查询时提交界面上的当前状态。
-                var columnId = cnode.closest('.f-grid-colheader').attr('data-columnid');
+                var columnId = cnode?.closest('.f-grid-colheader')?.getAttribute('data-columnid');
                 const rowIDs = Array.from(grid1.getRowEls(), function(row) {
-                    return grid1.getRowData($(row)).id;
+                    return grid1.getRowData(row).id;
                 });
                 setGridCheckColumns(grid1, rowIDs, [columnId], checked);
 

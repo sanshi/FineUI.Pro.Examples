@@ -90,8 +90,8 @@
 
         F.ready(function() {
 
-            $('.mycolor').each(function() {
-                $(this).spectrum({
+            document.querySelectorAll('.mycolor').forEach(function(input) {
+                jQuery(input).spectrum({
                     preferredFormat: "hex3",
                     showInput: true,
                     showPalette: true,

@@ -54,7 +54,7 @@
             if (value && params.columnId === 'TestColumn1') {
                 // 遍历所有的行
                 grid1.getRowEls().each(function() {
-                    var row = grid1.getRowData($(this));
+                    var row = grid1.getRowData(this);
                     if (row.id !== params.rowId) {
                         // 如果不是当前操作的行，则取消单元格选中
                         // 对象中的键是列 ID，可用同一种写法更新一个或多个单元格。

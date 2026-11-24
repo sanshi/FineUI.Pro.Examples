@@ -79,9 +79,9 @@
         function changeProgress1(increment) {
             var grid1 = F(grid1ClientID);
             grid1.getRowEls().each(function() {
-                var rowEl = $(this);
-                var progressEl = rowEl.find('.f-grid-cell-Progress1 .f-progressbar-outer');
-                var progressValue = parseInt(progressEl.attr('data-progressvalue'));
+                var rowEl = this;
+                const progressEl = rowEl.querySelector('.f-grid-cell-Progress1 .f-progressbar-outer');
+                var progressValue = parseInt(progressEl.dataset.progressvalue);
 
                 progressValue += increment;
 

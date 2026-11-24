@@ -114,7 +114,7 @@
 
             // 点击选中文本框中的文本
             grid.el.on('click', inputselector, function(event) {
-                $(this).select();
+                this.select();
             });
 
         }

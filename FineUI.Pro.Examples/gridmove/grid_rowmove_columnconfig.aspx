@@ -83,7 +83,7 @@
             var gridConfig = F(gridConfigClientID);
 
             // 从配置表格读取配置数据
-            var configedColumns = $.map(gridConfig.data, function(item, index) {
+            var configedColumns = gridConfig.data.map(function(item, index) {
                 return {
                     ColumnID: item.id,
                     Hidden: !item.values['Hidden'],
@@ -115,7 +115,7 @@
             var gridConfig = F(gridConfigClientID);
 
             // 初始化列配置表格
-            var records = $.map(grid.columns, function(item, index) {
+            var records = grid.columns.map(function(item, index) {
                 return {
                     id: item.columnId,
                     values: {
@@ -214,7 +214,7 @@
             var defaultValue = window.GRID_COLUMNCONFIG_DEFAULT;
 
             // 初始化列配置表格
-            var records = $.map(defaultValue, function(item, index) {
+            var records = defaultValue.map(function(item, index) {
                 return {
                     id: item.ColumnID,
                     values: {

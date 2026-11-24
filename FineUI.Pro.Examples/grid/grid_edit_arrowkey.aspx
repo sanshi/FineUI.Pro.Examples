@@ -81,10 +81,10 @@
             var grid = F(gridClientID);
 
             grid.el.on('keydown', inputselector, function(event) {
-                var inputEl = $(this);
+                var inputEl = this;
 
                 // 约定优于配置：group1, group2, group3
-                var inputRegex = /group(\d+)/.exec(inputEl.attr('class'));
+                var inputRegex = /group(\d+)/.exec(inputEl?.getAttribute('class'));
                 if (!inputRegex || !inputRegex.length) {
                     return;
                 }
@@ -92,33 +92,33 @@
                 var inputNum = parseInt(inputRegex[1], 10);
 
 
-                var row = $(this).parents('.f-grid-row');
+                var row = this?.parentElement?.closest('.f-grid-row');
                 switch (event.keyCode) {
                     case F.KEY.UP:
-                        var prevRow = row.prev();
-                        if (prevRow.length) {
-                            prevRow.find('.' + inputCls).select();
+                        var prevRow = row?.previousElementSibling;
+                        if (prevRow) {
+                            prevRow.querySelector('.' + inputCls)?.select();
                         }
                         event.preventDefault();
                         break;
                     case F.KEY.DOWN:
-                        var nextRow = row.next();
-                        if (nextRow.length) {
-                            nextRow.find('.' + inputCls).select();
+                        var nextRow = row?.nextElementSibling;
+                        if (nextRow) {
+                            nextRow.querySelector('.' + inputCls)?.select();
                         }
                         event.preventDefault();
                         break;
                     case F.KEY.LEFT:
                         inputNum--;
                         if (inputNum >= 1) {
-                            row.find('.group' + inputNum).select();
+                            row.querySelector('.group' + inputNum)?.select();
                         }
                         event.preventDefault();
                         break;
                     case F.KEY.RIGHT:
                         inputNum++;
                         if (inputNum <= 3) {
-                            row.find('.group' + inputNum).select();
+                            row.querySelector('.group' + inputNum)?.select();
                         }
                         event.preventDefault();
                         break;

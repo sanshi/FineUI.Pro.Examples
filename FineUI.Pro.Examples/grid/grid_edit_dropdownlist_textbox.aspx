@@ -38,18 +38,17 @@
         function renderInput1(value, params) {
             params.grid = this;
             var gender = String(value) === '1' ? '男' : '女';
-            return $('<span>').append(
-                createGridChoiceInput(gender, params, {
-                    id: 'ddlGender',
-                    cssClass: 'gender',
-                    type: 'DropDownList'
-                }),
-                createGridTextInput(gender, params, {
-                    id: 'tbxGender',
-                    cssClass: 'gender',
-                    width: '60px'
-                })
-            );
+            const label = document.createElement('span');
+            label.append(createGridChoiceInput(gender, params, {
+                id: 'ddlGender',
+                cssClass: 'gender',
+                type: 'DropDownList'
+            }), createGridTextInput(gender, params, {
+                id: 'tbxGender',
+                cssClass: 'gender',
+                width: '60px'
+            }));
+            return label;
         }
 
     </script>
@@ -61,9 +60,9 @@
             var grid = F(gridClientID);
 
             grid.el.on('change', genderselector, function(event) {
-                var $this = $(this);
-                var row = $this.parents('.f-grid-row');
-                row.find('input.gender').val($this.val());
+                var input = this;
+                var row = input?.parentElement?.closest('.f-grid-row');
+                row.querySelectorAll('input.gender').forEach(element => element.value = input?.value);
             });
 
         }

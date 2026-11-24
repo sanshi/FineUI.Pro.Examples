@@ -169,7 +169,7 @@
                 var name = rowData.values['Name'];
                 // 更改了姓名列，并且为空字符串
                 // 如果typeof(name)=='undefined'，则表示姓名没有更改，需要排除在外！！
-                if (typeof(name) != 'undefined' && $.trim(name) == '') {
+                if (typeof(name) != 'undefined' && String(name ?? '').trim() == '') {
                     F.alert({
                         message: '姓名不能为空！',
                         ok: function() {

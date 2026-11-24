@@ -29,10 +29,24 @@
 
     <script>
         function renderFileDetails1(value, params) {
-            var fields = params.rowData.attrs;
-            return $('<div>').addClass('expander')
-                .append($('<p>').append($('<strong>').text('名称：'), document.createTextNode(fields.Name + '（' + fields.Type + '）')))
-                .append($('<p>').append($('<strong>').text('修改日期：'), document.createTextNode(value)));
+            const fields = params.rowData.attrs;
+            const container = document.createElement('div');
+            container.className = 'expander';
+
+            function createLine(label, text) {
+                const line = document.createElement('p');
+                const heading = document.createElement('strong');
+                heading.textContent = label;
+                // 文件名可以包含尖括号，例如 <草稿>；追加文本可保留原名。
+                line.append(heading, text);
+                return line;
+            }
+
+            container.append(
+                createLine('名称：', fields.Name + '（' + fields.Type + '）'),
+                createLine('修改日期：', value)
+            );
+            return container;
         }
 
     </script>

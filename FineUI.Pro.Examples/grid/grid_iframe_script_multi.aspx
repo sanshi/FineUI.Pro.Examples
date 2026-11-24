@@ -60,12 +60,12 @@
             var selectedRows = grid.getSelectedRows(true);
 
             // DataIDField
-            var selectedRowIds = $.map(selectedRows, function(item, index) {
+            var selectedRowIds = selectedRows.map(function(item, index) {
                 return item.id;
             }).join(',');
 
             // DataTextField
-            var selectedRowTexts = $.map(selectedRows, function(item, index) {
+            var selectedRowTexts = selectedRows.map(function(item, index) {
                 return item.text;
             }).join(',');
 
@@ -83,8 +83,8 @@
             var wnd = F(windowClientID);
 
             grid.el.on('click', '.f-grid-cell-Approve a', function(event) {
-                var targetEl = $(this);
-                var rowEl = targetEl.parents('.f-grid-row');
+                var targetEl = this;
+                var rowEl = targetEl?.parentElement?.closest('.f-grid-row');
                 var rowData = grid.getRowData(rowEl);
                 var rowId = rowData.id;
                 var rowText = rowData.text;

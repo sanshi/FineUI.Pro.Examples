@@ -51,13 +51,13 @@
 
             grid1.el.on('click', '.f-grid-cell-Actions .action.editit', function(event) {
                 event.preventDefault();
-                var targetEl = $(this);
-                var rowEl = targetEl.parents('.f-grid-row');
+                var targetEl = this;
+                var rowEl = targetEl?.parentElement?.closest('.f-grid-row');
                 var rowData = grid1.getRowData(rowEl);
 
                 F.customEvent('Grid1_CustomEvent', {
                     eventType: 'edit',
-                    rowIndex: rowEl.index(),
+                    rowIndex: Array.from(rowEl.parentElement.children).indexOf(rowEl),
                     rowId: rowData.id,
                     rowText: rowData.text
                 });
@@ -66,8 +66,8 @@
 
             grid1.el.on('click', '.f-grid-cell-Actions .action.deleteit', function(event) {
                 event.preventDefault();
-                var targetEl = $(this);
-                var rowEl = targetEl.parents('.f-grid-row');
+                var targetEl = this;
+                var rowEl = targetEl?.parentElement?.closest('.f-grid-row');
                 var rowData = grid1.getRowData(rowEl);
 
                 F.confirm({
@@ -77,7 +77,7 @@
                     ok: function() {
                         F.customEvent('Grid1_CustomEvent', {
                             eventType: 'delete',
-                            rowIndex: rowEl.index(),
+                            rowIndex: Array.from(rowEl.parentElement.children).indexOf(rowEl),
                             rowId: rowData.id,
                             rowText: rowData.text
                         });

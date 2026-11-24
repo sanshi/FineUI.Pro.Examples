@@ -57,19 +57,24 @@
     <script>
         function renderInput1(value, params) {
             params.grid = this;
-            var price = $('<input>').attr({
-                type: 'hidden',
-                value: params.rowData.attrs.Price
-            }).addClass('price');
-            return $('<span>').append(price, createGridTextInput(value, params, {
+            var price = document.createElement('input');
+            price.type = 'hidden';
+            price.defaultValue = params.rowData.attrs.Price;
+            price.classList.add('price');
+            const label = document.createElement('span');
+            label.append(price, createGridTextInput(value, params, {
                 id: 'tbxNumber',
                 cssClass: 'number',
                 width: '60px'
             }));
+            return label;
         }
 
         function renderSubtotal2(value, params) {
-            return $('<span>').addClass('xiaoji').text('¥' + (Number(params.rowData.attrs.Price) * Number(value)).toFixed(2));
+            const label = document.createElement('span');
+            label.className = 'xiaoji';
+            label.textContent = '¥' + (Number(params.rowData.attrs.Price) * Number(value)).toFixed(2);
+            return label;
         }
 
         function renderPrice3(value, params) {
@@ -84,7 +89,7 @@
         var priceSelector = '.f-grid-cell input.price';
 
         function getRowNumber(row) {
-            var num = parseInt(row.find(numberSelector).val(), 10);
+            var num = parseInt(row.querySelector(numberSelector)?.value, 10);
             if (isNaN(num)) {
                 num = 0;
             }
@@ -92,7 +97,7 @@
         }
 
         function getRowPrice(rowEl) {
-            return parseFloat(rowEl.find(priceSelector).val()) || 0;
+            return parseFloat(rowEl.querySelector(priceSelector)?.value) || 0;
         }
 
         function updateTotal() {
@@ -101,15 +106,15 @@
 
             var total = 0;
             (selectedRows || []).forEach(function(rowId, index) {
-                var rowEl = grid.getRowEl(rowId);
+                const rowEl = grid.getRowEl(rowId)[0];
                 total += getRowNumber(rowEl) * getRowPrice(rowEl);
             });
 
-            $('#totalNumber').text(selectedRows.length);
-            $('#totalPrice').text("¥" + total.toFixed(2));
+            document.getElementById('totalNumber').textContent = selectedRows.length;
+            document.getElementById('totalPrice').textContent = "¥" + total.toFixed(2);
 
-            $('#TOTAL_NUMBER').val(selectedRows.length);
-            $('#TOTAL_PRICE').val(total.toFixed(2));
+            document.getElementById('TOTAL_NUMBER').value = selectedRows.length;
+            document.getElementById('TOTAL_PRICE').value = total.toFixed(2);
 
             var gotoPayBtn = F(btnGotoPayClientID);
             if (total === 0) {
@@ -131,10 +136,10 @@
             // 仅保留数字
             var filterRegex = /[^0-9]/g;
 
-            var originalValue = inputNode.val();
+            var originalValue = inputNode?.value;
             var filteredValue = originalValue.replace(filterRegex, '');
             if (originalValue !== filteredValue) {
-                inputNode.val(filteredValue);
+                inputNode.value = filteredValue;
             }
         }
 
@@ -144,21 +149,21 @@
             // 数量改变事件
             // http://stackoverflow.com/questions/17384218/jquery-input-event
             grid.el.find(numberSelector).on('input propertychange', function(event) {
-                var cnode = $(this);
+                var cnode = this;
 
                 filterNumberInput(cnode);
 
-                var rowEl = cnode.parents('.f-grid-row');
+                var rowEl = cnode?.parentElement?.closest('.f-grid-row');
                 var number = getRowNumber(rowEl);
                 var price = getRowPrice(rowEl);
-                var resultNode = rowEl.find('.f-grid-cell span.xiaoji');
+                var resultNode = Array.from(rowEl.querySelectorAll('.f-grid-cell span.xiaoji'));
 
-                resultNode.text("¥" + (number * price).toFixed(2));
+                resultNode.forEach(element => element.textContent = "¥" + (number * price).toFixed(2));
 
                 updateTotal();
 
             }).on('click', function(event) {
-                $(this).select();
+                this.select();
                 // 点击行内文本框时不会改变行的选中状态
                 event.stopPropagation();
             });

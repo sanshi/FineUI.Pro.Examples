@@ -153,14 +153,14 @@
         }
 
         function doUpdateDetail(inputNode) {
-            inputNode = $(inputNode);
 
-            var rowEl = inputNode.parents('.f-grid-row');
+
+            var rowEl = inputNode?.parentElement?.closest('.f-grid-row');
             var num1 = getChineseScore(rowEl);
             var num2 = getMathScore(rowEl);
-            var resultNode = rowEl.find('.f-grid-tpl span.TotalScore');
+            var resultNode = Array.from(rowEl.querySelectorAll('.f-grid-tpl span.TotalScore'));
 
-            resultNode.text(num1 + num2);
+            resultNode.forEach(element => element.textContent = num1 + num2);
 
             // F.smartLayout：回调函数执行完毕后再进行布局操作
             F.smartLayout(function() {
@@ -207,35 +207,6 @@
                 F.customEvent('AutoSave');
             }, 1000 * 30);
         });
-
-
-        /*
-        var hideAutoSaveMessageTimer = null;
-        function showAutoSaveSuccessMessage(msg) {
-
-            // 如果正在准备5s消失，则取消此动作
-            if (hideAutoSaveMessageTimer) {
-                window.clearTimeout(hideAutoSaveMessageTimer);
-                hideAutoSaveMessageTimer = null;
-            }
-
-            var msgNode = $('#autosave_success_node');
-            if (!msgNode.length) {
-                msgNode = $('<div>', {
-                    id: 'autosave_success_node',
-                    'class': 'f-ajax-loading'
-                }).appendTo(document.body);
-            }
-            msgNode.text(msg);
-            msgNode.css('left', ($(document.body).width() - msgNode.outerWidth(true)) / 2);
-            msgNode.show();
-
-            // 显示自动保存提示信息5s，然后消失
-            hideAutoSaveMessageTimer = window.setTimeout(function () {
-                msgNode.hide();
-            }, 5000);
-        }
-        */
 
     </script>
     <template id="example-description">

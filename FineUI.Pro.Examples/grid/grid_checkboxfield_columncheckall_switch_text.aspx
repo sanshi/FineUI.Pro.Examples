@@ -74,7 +74,7 @@
             grid1.getRowEls().each(function() {
                 // 对象中的键是列 ID，可用同一种写法更新一个或多个单元格。
                 // API：https://fineui.com/js/api/FineUI.Grid.html#updateCellValue
-                grid1.updateCellValue($(this), {
+                grid1.updateCellValue(this, {
                     [checkboxFieldID]: checked
                 }, true);
             });
@@ -99,7 +99,7 @@
             result.push('<th>是否在校4</th>');
             result.push('</tr>');
             rowEls.each(function() {
-                var cnode = $(this);
+                var cnode = this;
                 var rowData = grid1.getRowData(cnode);
                 var isChecked2 = rowData.values.CheckBoxField1;
                 var isChecked3 = rowData.values.CheckBoxField2;

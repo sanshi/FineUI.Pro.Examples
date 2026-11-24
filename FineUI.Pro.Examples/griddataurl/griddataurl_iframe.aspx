@@ -40,10 +40,14 @@
             //return '<a class="action editit" href="#">' +
             //            '<img class="f-grid-imagefield" src="<%= PageContext.ResolveUrl("~/res/icon/pencil.png") %>">' +
             //       '</a>';
-            return $('<a>', {
-                'class': 'action editit',
-                'href': '#'
-            }).append($('<img>').addClass('f-grid-imagefield').attr('src', '<%= PageContext.ResolveUrl("~/res/icon/pencil.png") %>'));
+            const link = document.createElement('a');
+            link.className = 'action editit';
+            link.href = '#';
+            const image = document.createElement('img');
+            image.className = 'f-grid-imagefield';
+            image.src = '<%= PageContext.ResolveUrl("~/res/icon/pencil.png") %>';
+            link.append(image);
+            return link;
         }
 
 
@@ -58,8 +62,8 @@
 
             grid1.el.on('click', '.f-grid-cell-Actions .action.editit', function(event) {
                 event.preventDefault();
-                var targetEl = $(this);
-                var rowEl = targetEl.parents('.f-grid-row');
+                var targetEl = this;
+                var rowEl = targetEl?.parentElement?.closest('.f-grid-row');
                 var rowData = grid1.getRowData(rowEl);
                 var rowId = rowData.id;
                 var rowText = rowData.text;

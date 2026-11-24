@@ -61,7 +61,7 @@
             var grid = F(gridClientID);
 
             // 列顺序数组
-            var rowIds = $.map(grid.data, function(item, index) {
+            var rowIds = grid.data.map(function(item, index) {
                 return item.id;
             });
 

@@ -40,13 +40,13 @@
         </f:Label>
         <br />
         <br />
-        事件列表（<a href="javascript:$('#result').html('');">clear</a>）：
+        事件列表（<a href="javascript:document.getElementById('result').replaceChildren();">clear</a>）：
         <ul id="result"></ul>
     </form>
     <script>
         function onTree1NodeSelect(event, nodeId) {
             var date = new Date();
-            $('#result').append(F.formatString('<li>[{0}:{1}] nodeselect：{2}</li>',
+            document.getElementById('result').insertAdjacentHTML('beforeend', F.formatString('<li>[{0}:{1}] nodeselect：{2}</li>',
                 date.getMinutes(),
                 date.getSeconds(),
                 nodeId));
@@ -54,7 +54,7 @@
 
         function onTree1NodeDeselect(event, nodeId) {
             var date = new Date();
-            $('#result').append(F.formatString('<li>[{0}:{1}] nodedeselect：{2}</li>',
+            document.getElementById('result').insertAdjacentHTML('beforeend', F.formatString('<li>[{0}:{1}] nodedeselect：{2}</li>',
                 date.getMinutes(),
                 date.getSeconds(),
                 nodeId));
@@ -62,7 +62,7 @@
 
         function onTree1SelectionChange(event) {
             var date = new Date();
-            $('#result').append(F.formatString('<li>[{0}:{1}] selectionchange</li>',
+            document.getElementById('result').insertAdjacentHTML('beforeend', F.formatString('<li>[{0}:{1}] selectionchange</li>',
                 date.getMinutes(),
                 date.getSeconds()));
         }

@@ -39,7 +39,7 @@
 
             var cache = {};
 
-            $('#' + textbox1ID + ' input').autocomplete({
+            jQuery('#' + textbox1ID + ' input').autocomplete({
                 minLength: 2,
                 source: function(request, response) {
                     var term = request.term;

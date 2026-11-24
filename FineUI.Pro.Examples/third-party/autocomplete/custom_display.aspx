@@ -58,20 +58,26 @@
                 }
             ];
 
-            $('#' + textbox1ID + ' input').autocomplete({
+            jQuery('#' + textbox1ID + ' input').autocomplete({
                 minLength: 0,
                 source: projects,
                 select: function(event, ui) {
-                    var $this = $(this);
-                    $this.val(ui.item.label);
-                    $('#' + textbox2ID + ' input').val(ui.item.value);
-                    $('#' + textbox3ID + ' input').val(ui.item.desc);
+                    this.value = ui.item.label;
+                    document.getElementById(textbox2ID).querySelector('input').value = ui.item.value;
+                    document.getElementById(textbox3ID).querySelector('input').value = ui.item.desc;
                     return false;
                 }
             }).autocomplete('instance')._renderItem = function(ul, item) {
-                return $("<li>")
-                    .append("<a><span class='autocomplete-item-title'>" + item.label + "</span><br/>" + item.desc + "</a>")
-                    .appendTo(ul);
+                const listItem = document.createElement('li');
+                const link = document.createElement('a');
+                const title = document.createElement('span');
+                title.className = 'autocomplete-item-title';
+                title.textContent = item.label;
+                link.append(title, document.createElement('br'), item.desc);
+                listItem.append(link);
+                ul[0].append(listItem);
+                // 插件在返回的候选项上调用 data() 保存对应记录，选中时用它回填输入框。
+                return jQuery(listItem);
             };
 
         });

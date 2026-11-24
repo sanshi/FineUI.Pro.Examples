@@ -27,11 +27,17 @@
     <script>
         function renderInverseCheck1(value, params) {
             var checked = String(value).toLowerCase() === 'false';
-            return $('<i>').addClass('f-icon f-iconfont f-grid-static-checkbox').toggleClass('f-checked', checked);
+            const icon = document.createElement('i');
+            icon.className = 'f-icon f-iconfont f-grid-static-checkbox';
+            icon.classList.toggle('f-checked', checked);
+            return icon;
         }
 
         function renderTooltip2(value, params) {
-            return $('<span>').text(value).attr('data-qtip', F.htmlEncode(value));
+            const label = document.createElement('span');
+            label.textContent = value;
+            label.setAttribute('data-qtip', F.htmlEncode(value));
+            return label;
         }
 
     </script>
@@ -39,22 +45,22 @@
         function renderMajor(value) {
             //return F.formatString('<span data-qtip="{0}">{0}</span>', F.htmlEncode(value));
             var encodedValue = F.htmlEncode(value);
-            return $('<span>', {
-                'data-qtip': encodedValue,
-                'html': encodedValue
-            });
+            const label = document.createElement('span');
+            label.setAttribute('data-qtip', encodedValue);
+            label.textContent = value;
+            return label;
         }
 
         function renderMajorLink(value) {
             //var url = 'http://gsa.ustc.edu.cn/search?q=' + F.urlEncode(value);
             //return F.formatString('<a href="{0}" data-qtip="{1}" target="_blank">{1}</a>', url, F.htmlEncode(value));
             var encodedValue = F.htmlEncode(value);
-            return $('<a>', {
-                'target': '_blank',
-                'href': 'http://gsa.ustc.edu.cn/search?q=' + F.urlEncode(value),
-                'data-qtip': encodedValue,
-                'html': encodedValue
-            });
+            const link = document.createElement('a');
+            link.target = '_blank';
+            link.href = 'http://gsa.ustc.edu.cn/search?q=' + F.urlEncode(value);
+            link.setAttribute('data-qtip', encodedValue);
+            link.textContent = value;
+            return link;
         }
 
     </script>

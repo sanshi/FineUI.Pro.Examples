@@ -57,11 +57,11 @@
         F.ready(function() {
 
             F(dataList1).el.on('click', 'a.f-datalist-item-inner', function(event) {
-                var innerEl = $(this);
+                var innerEl = this;
 
-                var text = innerEl.find('.item-text').text();
-                var desc = innerEl.find('.item-desc').text();
-                var imageUrl = innerEl.find('.item-img').attr('src');
+                var text = Array.from(innerEl.querySelectorAll('.item-text')).map(element => element.textContent).join('');
+                var desc = Array.from(innerEl.querySelectorAll('.item-desc')).map(element => element.textContent).join('');
+                var imageUrl = innerEl.querySelector('.item-img')?.getAttribute('src');
                 F(toolbar2).setTitle(text);
                 F(label2).setValue(
                     '<div style="text-align:center;margin-bottom:15px;"><img style="width:60px;" src="' + imageUrl + '"/></div>' +

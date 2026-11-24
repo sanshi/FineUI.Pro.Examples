@@ -88,13 +88,22 @@
     </form>
     <script>
         F.ready(function() {
-
-
-
-            // 以下脚本来自：http://tutorialzine.com/2009/10/beautiful-apple-gallery-slideshow/
-            var totWidth = 0;
-            var positions = new Array();
+            // 轮播布局参考：http://tutorialzine.com/2009/10/beautiful-apple-gallery-slideshow/
             const slides = document.getElementById('slides');
+            const positions = [];
+            const thumbnails = Array.from(document.querySelectorAll('#menu li.menuItem a'));
+            let totalWidth = 0;
+            for (const slide of slides.querySelectorAll('.slide')) {
+                const width = slide.getBoundingClientRect().width;
+                if (!width) {
+                    alert('请为轮播图片设置宽度和高度。');
+                    return;
+                }
+                positions.push(totalWidth);
+                totalWidth += width;
+            }
+            slides.style.width = totalWidth + 'px';
+
             let slideAnimation;
 
             function moveToSlide(position) {
@@ -128,75 +137,34 @@
                 };
             }
 
-            $('#slides .slide').each(function(i) {
-
-                /* Traverse through all the slides and store their accumulative widths in totWidth */
-
-                positions[i] = totWidth;
-                totWidth += $(this).width();
-
-                /* The positions array contains each slide's commulutative offset from the left part of the container */
-
-                if (!$(this).width()) {
-                    alert("Please, fill in width & height for all your images!");
-                    return false;
-                }
-
-            });
-
-            $('#slides').width(totWidth);
-
-            /* Change the cotnainer div's width to the exact width of all the slides combined */
-            const thumbnailLinks = Array.from(document.querySelectorAll('#menu ul li.menuItem a'));
-            $(thumbnailLinks).click(function(e, keepScroll) {
-
-                /* On a thumbnail click */
-
-                $('li.menuItem').removeClass('act').addClass('inact');
-                $(this).parent().addClass('act');
-
-                const pos = thumbnailLinks.indexOf(this);
-
-                moveToSlide(pos);
-
-                e.preventDefault();
-                /* Prevent the default action of the link */
-
-
-                // Stopping the auto-advance if an icon has been clicked:
-                if (!keepScroll) clearInterval(itvl);
-            });
-
-            $('#menu ul li.menuItem:first').addClass('act').siblings().addClass('inact');
-            /* On page load, mark the first thumbnail as active */
-
-
-
-            /*****
-             *
-             *	Enabling auto-advance.
-             *
-             ****/
-            var current = 1;
-
-            function autoAdvance() {
-                if (current == -1) return false;
-
-                $(thumbnailLinks[current % thumbnailLinks.length]).trigger('click', [
-                    true
-                ]); // [true] will be passed as the keepScroll parameter of the click function on line 28
-                current++;
+            function markThumbnail(index) {
+                thumbnails.forEach(function(link, itemIndex) {
+                    const item = link.parentElement;
+                    item.classList.toggle('act', itemIndex === index);
+                    item.classList.toggle('inact', itemIndex !== index);
+                });
             }
 
-            // The number of seconds that the slider will auto-advance in:
+            function showSlide(index) {
+                markThumbnail(index);
+                moveToSlide(index);
+            }
 
-            var changeEvery = 10;
+            markThumbnail(0);
+            let current = 0;
+            const timer = setInterval(function() {
+                current = (current + 1) % thumbnails.length;
+                showSlide(current);
+            }, 10000);
 
-            var itvl = setInterval(function() {
-                autoAdvance()
-            }, changeEvery * 1000);
-
-            /* End of customizations */
+            // 用户点缩略图后停在所选图片。定时播放直接切图，不模拟点击，下一轮仍会继续。
+            thumbnails.forEach(function(link, index) {
+                link.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    clearInterval(timer);
+                    showSlide(index);
+                });
+            });
         });
 
     </script>

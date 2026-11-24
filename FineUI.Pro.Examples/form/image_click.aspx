@@ -29,7 +29,7 @@
         F.ready(function() {
 
             F(image1ClientID).el.on('click', function(event) {
-                F.alert('当前图片的地址是：' + $(this).find('img').attr('src'));
+                F.alert('当前图片的地址是：' + this.querySelector('img').getAttribute('src'));
             });
 
         });

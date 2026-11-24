@@ -34,7 +34,11 @@
     <script>
         function renderAction1Hidden(value, params) {
             if (params.rowData.values.EntranceYear == 2008) {
-                return $(value).addClass('hide-command');
+                const template = document.createElement('template');
+                template.innerHTML = value;
+                const link = template.content.firstElementChild;
+                link.classList.add('hide-command');
+                return link;
             }
         }
 

@@ -58,7 +58,7 @@
         var myMap;
 
         function emptyContentColor() {
-            return $('#emptycontent').css('color');
+            return getComputedStyle(document.getElementById('emptycontent')).color;
         }
 
         function randomColors() {
@@ -137,7 +137,7 @@
                     }
                 }]
             };
-            myChart = echarts.init($('#chart')[0]);
+            myChart = echarts.init(document.getElementById('chart'));
             myChart.setOption(option);
 
             // 初始化OpenLayers

@@ -80,14 +80,14 @@
         function onSearchBoxChange(event) {
             var keyword = this.getValue().toLowerCase();
 
-            $('ul.mainlist > li').each(function() {
-                var cnode = $(this),
-                    title = cnode.find('.f-widget-header').text().toLowerCase();
+            document.querySelectorAll('ul.mainlist > li').forEach(element => {
+                var cnode = element,
+                    title = Array.from(cnode.querySelectorAll('.f-widget-header')).map(element => element.textContent).join('').toLowerCase();
 
                 if (title.indexOf(keyword) >= 0) {
-                    cnode.show();
+                    cnode.style.display = '';
                 } else {
-                    cnode.hide();
+                    cnode.style.display = 'none';
                 }
             });
         }

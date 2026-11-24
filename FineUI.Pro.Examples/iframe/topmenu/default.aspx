@@ -103,8 +103,8 @@
 
         function selectMenu(menuClassName) {
             // 选中当前菜单
-            $('#header .topmenu').removeClass('f-state-active');
-            $('#header .topmenu.' + menuClassName).addClass('f-state-active');
+            document.querySelectorAll('#header .topmenu').forEach(element => element.classList.remove('f-state-active'));
+            document.querySelectorAll('#header .topmenu.' + menuClassName).forEach(element => element.classList.add('f-state-active'));
 
 
             // 展开树的第一个节点，并选中第一个节点下的第一个子节点（在右侧IFrame中打开）

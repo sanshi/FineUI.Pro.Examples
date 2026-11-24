@@ -63,15 +63,14 @@
                 "Scheme"
             ];
 
-            $('#' + textbox1ID + ' input').autocomplete({
+            jQuery('#' + textbox1ID + ' input').autocomplete({
                 source: availableTags,
                 open: function(event, ui) {
-                    var inputEl = $(this);
                     // 当前输入框所在窗体的z-index
-                    var wndZIndex = parseInt(inputEl.parents('.f-window').css('z-index'), 10);
+                    var wndZIndex = parseInt(getComputedStyle(this.closest('.f-window')).zIndex, 10);
 
                     // 设置autocomplete弹出层的z-index
-                    inputEl.autocomplete('widget').css('z-index', wndZIndex + 1);
+                    jQuery(this).autocomplete('widget')[0].style.zIndex = wndZIndex + 1;
                 }
             });
 

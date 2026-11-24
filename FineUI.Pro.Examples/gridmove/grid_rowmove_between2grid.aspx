@@ -80,7 +80,7 @@
         function onMoveRightAllClick(event) {
             var gridLeft = F(gridLeftClientID);
 
-            var rowIds = $.map(gridLeft.data, function(item, index) {
+            var rowIds = gridLeft.data.map(function(item, index) {
                 return item.id;
             });
 
@@ -125,7 +125,7 @@
         function onMoveLeftAllClick(event) {
             var gridRight = F(gridRightClientID);
 
-            var rowIds = $.map(gridRight.data, function(item, index) {
+            var rowIds = gridRight.data.map(function(item, index) {
                 return item.id;
             });
 
@@ -137,7 +137,7 @@
             var gridRight = F(gridRightClientID);
 
             // 姓名列表
-            var columnNames = $.map(gridRight.data, function(item, index) {
+            var columnNames = gridRight.data.map(function(item, index) {
                 return {
                     id: item.id,
                     name: item.values['Name']

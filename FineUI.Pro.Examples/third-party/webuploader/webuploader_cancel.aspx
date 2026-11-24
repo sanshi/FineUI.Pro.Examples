@@ -216,9 +216,7 @@
                 // 取消上传也是按钮型链接，先阻止占位地址的默认导航。
                 event.preventDefault();
 
-                var targetEl = $(this);
-                var rowEl = targetEl.parents('.f-grid-row');
-                var rowData = grid1.getRowData(rowEl);
+                const rowData = grid1.getRowData(this.closest('.f-grid-row'));
 
                 // 表格的 rowId 就是上传文件对象的id，取消上传并删除当前行
                 uploader.cancelFile(rowData.id);

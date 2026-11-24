@@ -63,17 +63,18 @@
             var checkboxSelector = '.f-grid-cell-CheckBoxField1 .f-grid-checkbox';
 
             function getRowLevel(rowEl) {
-                return $(grid.getRowData(rowEl).values.Name).filter('.f-smtree-icon').length;
+                // 地区名称前每一级占一个图标，例如安徽省有两个、合肥市有三个。
+                return rowEl.querySelectorAll('.f-grid-cell-Name .f-grid-cell-text > .f-smtree-icon').length;
             }
             grid.el.on('click', checkboxSelector, function(event) {
-                var rowEl = $(this).closest('.f-grid-row');
+                var rowEl = this.closest('.f-grid-row');
                 var rowLevel = getRowLevel(rowEl);
                 var isChecked = grid.getRowData(rowEl).values.CheckBoxField1;
                 var childRowIDs = [];
-                var nextRowEl = rowEl.next();
-                while (nextRowEl.length && getRowLevel(nextRowEl) > rowLevel) {
+                var nextRowEl = rowEl.nextElementSibling;
+                while (nextRowEl && getRowLevel(nextRowEl) > rowLevel) {
                     childRowIDs.push(grid.getRowData(nextRowEl).id);
-                    nextRowEl = nextRowEl.next();
+                    nextRowEl = nextRowEl.nextElementSibling;
                 }
                 setGridCheckColumns(grid, childRowIDs, ['CheckBoxField1'], isChecked);
             });
@@ -87,7 +88,7 @@
             <ol>
                 <li>切换<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>'
                         title="表格">表格</strong>一个父行的正文复选框。<br />结果：该父行下属连续层级记录一起勾选或取消，范围到下一个同级或更高层级截止；其他分支保留自己的勾选。</li>
-                <li>折叠此分支后再切换父行并重新展开。<br />结果：隐藏在折叠区域的下级也采用本次状态；正文布尔值与表格整行选择分别处理。</li>
+                <li>再次勾选安徽省的正文复选框。<br />结果：合肥市和黄山市恢复勾选，最左侧的行选择框保持原来的状态。</li>
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>补充说明</h3>
             <ul>

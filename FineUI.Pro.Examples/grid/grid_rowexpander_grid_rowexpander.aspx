@@ -124,8 +124,8 @@
 
             grid1Cmp.doLayout();
 
-            $('.f-grid-row:not(.f-grid-rowexpander-collapsed) .gridinrowexpander').each(function() {
-                var gridInside = F($(this).attr('id'));
+            Array.from(document.querySelectorAll('.f-grid-row:not(.f-grid-rowexpander-collapsed) .gridinrowexpander')).forEach(element => {
+                var gridInside = F(element.id);
                 gridInside.doLayout();
             });
         }
@@ -134,7 +134,9 @@
     <script>
         // 为展开后的子表格提供一个空容器，避免把简介内容混入子表格。
         function renderExpanderContainer(value, params) {
-            return $('<div>').addClass('expander-content');
+            const container = document.createElement('div');
+            container.className = 'expander-content';
+            return container;
         }
 
     </script>

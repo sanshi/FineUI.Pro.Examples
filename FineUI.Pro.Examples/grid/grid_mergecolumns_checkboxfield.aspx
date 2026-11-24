@@ -55,8 +55,8 @@
         F.ready(function() {
             var grid = F(gridClientID);
             grid.el.on('click', '.f-grid-cell-CheckBoxField1 .f-grid-checkbox', function(event) {
-                var checkboxEl = $(this);
-                var row = checkboxEl.closest('.f-grid-row');
+                var checkboxEl = this;
+                var row = checkboxEl?.closest('.f-grid-row');
                 var rowData = grid.getRowData(row);
                 if (!rowData.values.CheckBoxField1) {
                     return;
@@ -73,13 +73,13 @@
                     return true;
                 }
 
-                var nextRow = row.prev();
-                while (nextRow.length && uncheckRow(nextRow)) {
-                    nextRow = nextRow.prev();
+                var nextRow = row?.previousElementSibling;
+                while (nextRow && uncheckRow(nextRow)) {
+                    nextRow = nextRow?.previousElementSibling;
                 }
-                nextRow = row.next();
-                while (nextRow.length && uncheckRow(nextRow)) {
-                    nextRow = nextRow.next();
+                nextRow = row?.nextElementSibling;
+                while (nextRow && uncheckRow(nextRow)) {
+                    nextRow = nextRow?.nextElementSibling;
                 }
             });
         });

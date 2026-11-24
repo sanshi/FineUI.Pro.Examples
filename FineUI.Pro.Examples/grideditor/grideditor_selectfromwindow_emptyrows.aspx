@@ -240,7 +240,7 @@
 
             // 未定义属性用初始值替代
             for (var i = 0, length = records.length; i < length; i++) {
-                records[i] = $.extend({}, EMPTY_DATA, records[i]);
+                records[i] = Object.assign({}, EMPTY_DATA, records[i]);
             }
 
             grid.addNewRecords(records, false);

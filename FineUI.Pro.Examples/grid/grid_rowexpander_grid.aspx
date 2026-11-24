@@ -115,8 +115,8 @@
             F(grid1).doLayout();
 
             // 再布局已展开行扩展列的内部表格
-            $('.f-grid-rowexpander-details:not(.f-hidden) .gridinrowexpander').each(function() {
-                var gridInside = F($(this).attr('id'));
+            Array.from(document.querySelectorAll('.f-grid-rowexpander-details:not(.f-hidden) .gridinrowexpander')).forEach(element => {
+                var gridInside = F(element.id);
                 gridInside.doLayout();
             });
         }
@@ -125,7 +125,9 @@
     <script>
         // 为展开后的子表格提供一个空容器，避免把简介内容混入子表格。
         function renderExpanderContainer(value, params) {
-            return $('<div>').addClass('expander-content');
+            const container = document.createElement('div');
+            container.className = 'expander-content';
+            return container;
         }
 
     </script>

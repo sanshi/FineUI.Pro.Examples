@@ -113,26 +113,29 @@
 
         F.ready(function() {
 
-            var menuLis = $('#header .topmenu');
+            var menuLis = Array.from(document.querySelectorAll('#header .topmenu'));
 
             function updateLeftMenu(menuType) {
 
-                menuLis.removeClass('f-state-active');
-                menuLis.filter('.menu-' + menuType).addClass('f-state-active');
+                for (const item of menuLis) {
+                    item.classList.toggle('f-state-active', item.classList.contains('menu-' + menuType));
+                }
 
                 // 在左侧区域内打开链接
                 F(leftPanelID).setIFrameUrl('./leftmenu.aspx?menu=' + encodeURIComponent(menuType));
             }
 
             // 点击顶部菜单，加载左侧IFrame菜单
-            menuLis.click(function(e) {
-                var cnode = $(this);
-                var classNames = /menu\-(\w+)/.exec(cnode.attr('class'));
-                if (classNames.length == 2) {
-                    var menuType = classNames[1];
+            menuLis.forEach(element => {
+                element.addEventListener('click', function(e) {
+                    var cnode = this;
+                    var classNames = /menu\-(\w+)/.exec(cnode?.getAttribute('class'));
+                    if (classNames.length == 2) {
+                        var menuType = classNames[1];
 
-                    updateLeftMenu(menuType);
-                }
+                        updateLeftMenu(menuType);
+                    }
+                });
             });
 
             // 根据页面的Hash值，来初始化左侧IFrame菜单

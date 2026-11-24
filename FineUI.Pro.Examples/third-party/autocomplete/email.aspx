@@ -54,7 +54,7 @@
                 return emails;
             }
 
-            $('#' + textbox1ID + ' input').autocomplete({
+            jQuery('#' + textbox1ID + ' input').autocomplete({
                 source: function(request, response) {
                     if (request.term.indexOf('@') === -1) {
                         response(getFullEmails(request.term));

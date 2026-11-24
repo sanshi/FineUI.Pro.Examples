@@ -79,11 +79,17 @@
     </form>
     <script>
         function renderTooltip1(value, params) {
-            return $('<span>').text(value).attr('data-qtip', F.htmlEncode(value));
+            const label = document.createElement('span');
+            label.textContent = value;
+            label.dataset.qtip = F.htmlEncode(value);
+            return label;
         }
 
         function renderTooltip2(value, params) {
-            return $('<span>').text(value).attr('data-qtip', F.htmlEncode(value));
+            const label = document.createElement('span');
+            label.textContent = value;
+            label.dataset.qtip = F.htmlEncode(value);
+            return label;
         }
 
     </script>
@@ -126,7 +132,7 @@
             };
 
             if (accept) {
-                $.extend(uploaderOptions, {
+                Object.assign(uploaderOptions, {
                     accept: accept
                 });
             }

@@ -101,19 +101,21 @@
         var leftPanelID = '<%= leftPanel.ClientID %>';
 
         F.ready(function() {
-            var menuLis = $('#header .topmenu');
-            menuLis.click(function(e) {
-                var cnode = $(this);
-                var classNames = /menu\-(\w+)/.exec(cnode.attr('class'));
-                if (classNames.length == 2) {
-                    var menuType = classNames[1];
+            var menuLis = Array.from(document.querySelectorAll('#header .topmenu'));
+            menuLis.forEach(element => {
+                element.addEventListener('click', function(e) {
+                    var cnode = this;
+                    var classNames = /menu\-(\w+)/.exec(cnode?.getAttribute('class'));
+                    if (classNames.length == 2) {
+                        var menuType = classNames[1];
 
-                    menuLis.removeClass('f-state-active');
-                    cnode.addClass('f-state-active');
+                        menuLis.forEach(element => element.classList.remove('f-state-active'));
+                        cnode.classList.add('f-state-active');
 
-                    // 在左侧区域内打开链接
-                    F(leftPanelID).setIFrameUrl('./leftmenu.aspx?menu=' + encodeURIComponent(menuType));
-                }
+                        // 在左侧区域内打开链接
+                        F(leftPanelID).setIFrameUrl('./leftmenu.aspx?menu=' + encodeURIComponent(menuType));
+                    }
+                });
             });
 
 

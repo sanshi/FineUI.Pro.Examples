@@ -28,7 +28,10 @@
     <script>
         function renderInverseCheck1(value, params) {
             var checked = String(value).toLowerCase() === 'false';
-            return $('<i>').addClass('f-icon f-iconfont f-grid-static-checkbox').toggleClass('f-checked', checked);
+            const icon = document.createElement('i');
+            icon.className = 'f-icon f-iconfont f-grid-static-checkbox';
+            icon.classList.toggle('f-checked', checked);
+            return icon;
         }
 
     </script>

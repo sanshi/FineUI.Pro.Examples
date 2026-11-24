@@ -28,7 +28,12 @@
     <script>
         function renderAction1Disabled(value, params) {
             if (params.rowData.values.EntranceYear == 2008) {
-                return $(value).addClass('f-state-disabled').attr('data-qtip', '此行命令由 RendererFunction 禁用');
+                const template = document.createElement('template');
+                template.innerHTML = value;
+                const link = template.content.firstElementChild;
+                link.classList.add('f-state-disabled');
+                link.setAttribute('data-qtip', '此行命令由 RendererFunction 禁用');
+                return link;
             }
         }
 

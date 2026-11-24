@@ -53,15 +53,15 @@
         F.ready(function() {
             var grid = F(grid1ClientID);
             grid.el.on('click', '.f-grid-checkboxfield .f-grid-checkbox', function(event) {
-                var checkboxEl = $(this);
-                var columnId = checkboxEl.closest('.f-grid-cell').attr('data-columnid');
-                var rowData = grid.getRowData(checkboxEl.closest('.f-grid-row'));
+                var checkboxEl = this;
+                var columnId = checkboxEl?.closest('.f-grid-cell')?.getAttribute('data-columnid');
+                var rowData = grid.getRowData(checkboxEl?.closest('.f-grid-row'));
                 if (!rowData.values[columnId]) {
                     return;
                 }
                 var currentRowId = rowData.id;
                 const otherRowIDs = Array.from(grid.getRowEls(), function(row) {
-                    return grid.getRowData($(row)).id;
+                    return grid.getRowData(row).id;
                 }).filter(function(rowId) {
                     return rowId !== currentRowId;
                 });

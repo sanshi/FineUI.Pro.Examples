@@ -4,14 +4,20 @@
 // 保留由页面自己的点击处理器执行的编辑、删除动作。
 // 去掉框架行命令标记，避免自定义点击之外又触发一次行命令。
 function renderClientAction(value, params, command) {
-    var link = $(value).removeClass('f-grid-command');
-    link.find('img').addClass('f-grid-imagefield');
+    const template = document.createElement('template');
+    template.innerHTML = value;
+    const link = template.content.firstElementChild;
+    link.classList.remove('f-grid-command');
+    link.querySelectorAll('img').forEach(element => element.classList.add('f-grid-imagefield'));
     return link;
 }
 
 // 动态列仍显示普通文本，同时保留悬停时查看完整专业名称的提示。
 function renderMajorText(value, params) {
-    return $('<span>').text(value).attr('data-qtip', F.htmlEncode(value));
+    const label = document.createElement('span');
+    label.textContent = value;
+    label.setAttribute('data-qtip', F.htmlEncode(value));
+    return label;
 }
 
 // 禁用的复选框仍展示当前值，但不能通过点击或单元格编辑修改。
@@ -32,7 +38,7 @@ function getGridCheckRows(grid, columnIds, selectedOnly) {
     if (selectedOnly === false) {
         rowDataList = [];
         allRowEls.each(function () {
-            rowDataList.push(grid.getRowData($(this)));
+            rowDataList.push(grid.getRowData(this));
         });
     } else {
         rowDataList = grid.getSelectedRows(true);
@@ -78,16 +84,17 @@ function setSelectedCheckColumns(gridId, columnIds, isChecked) {
 // 框架先切换复选框，再把当前状态交给后台；点击禁用的单元格不触发自定义回发。
 function bindGridCheckChange(grid, columnId) {
     grid.el.on('click', '.f-grid-cell-' + columnId + ' .f-grid-checkbox', function (event) {
-        var checkboxEl = $(this);
+        var checkboxEl = this;
         // 同列标识符可能出现在嵌套表格中；父表格不能替子表格提交状态。
-        if (!checkboxEl.closest('.f-grid').is(grid.el)) {
+        if (checkboxEl.closest('.f-grid') !== grid.el[0]) {
             return;
         }
-        if (checkboxEl.hasClass('f-state-disabled')
-            || checkboxEl.parentsUntil('.f-grid-row', '.f-state-disabled').length) {
+        const row = checkboxEl.closest('.f-grid-row');
+        const disabled = checkboxEl.closest('.f-state-disabled');
+        if (disabled && disabled !== row && row.contains(disabled)) {
             return;
         }
-        var rowData = grid.getRowData(checkboxEl.closest('.f-grid-row'));
+        var rowData = grid.getRowData(row);
         F.customEvent('GridCheckChanged', {
             rowId: rowData.id,
             columnId: columnId,
@@ -103,13 +110,15 @@ function getGridInputName(params, inputId) {
 }
 
 function createGridTextInput(value, params, options) {
-    return $('<input>').attr({
-        type: 'text',
-        id: getGridInputName(params, options.id),
-        name: getGridInputName(params, options.id),
-        value: value == null ? '' : value,
-        tabindex: options.tabIndex == null ? params.rowIndex + 10 : options.tabIndex
-    }).addClass(options.cssClass).css('width', options.width);
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.id = getGridInputName(params, options.id);
+    input.name = getGridInputName(params, options.id);
+    input.defaultValue = value == null ? '' : value;
+    input.setAttribute('tabindex', options.tabIndex == null ? params.rowIndex + 10 : options.tabIndex);
+    input.className = options.cssClass;
+    input.style.width = options.width;
+    return input;
 }
 
 // 用浏览器输入控件展示选择项，后台直接读取表单值，无需为每行创建 ASP.NET 控件。
@@ -118,33 +127,36 @@ function createGridChoiceInput(value, params, options) {
     var name = getGridInputName(params, options.id);
     var gender = String(value) === '1' || value === '男' ? '男' : '女';
     if (options.type === 'DropDownList') {
-        var select = $('<select>').attr({ id: name, name: name }).addClass(options.cssClass)
-            .append($('<option>').val('男').text('男'))
-            .append($('<option>').val('女').text('女'));
-        // 渲染器返回的节点会先转换为 HTML；把初始选项写成属性，浏览器重建节点后仍能保留女选项。
-        select.find('option').filter(function () {
-            return this.value === gender;
-        }).attr('selected', 'selected');
+        var select = document.createElement('select');
+        select.id = name;
+        select.name = name;
+        select.className = options.cssClass;
+        // 表格会先把渲染结果转成 HTML，第三个参数把初始选项保存在 selected 属性中。
+        for (const text of ['男', '女']) {
+            select.add(new Option(text, text, text === gender, text === gender));
+        }
         return select;
     }
 
-    var container = $('<span>').addClass(options.cssClass);
+    var container = document.createElement('span');
+    container.className = options.cssClass;
     var choices = options.type === 'CheckBoxList'
         ? [['reading', '读书'], ['basketball', '篮球'], ['travel', '旅游'], ['movie', '电影'], ['music', '音乐']]
         : [['男', '男'], ['女', '女']];
     var selected = String(value || '').split(',');
     choices.forEach(function (choice) {
         var checkbox = options.type === 'CheckBoxList';
-        var input = $('<input>').attr({
-            type: checkbox ? 'checkbox' : 'radio',
-            name: name,
-            value: choice[0]
-        });
+        var input = document.createElement('input');
+        input.type = checkbox ? 'checkbox' : 'radio';
+        input.name = name;
+        input.defaultValue = choice[0];
         var isSelected = checkbox ? selected.indexOf(choice[0]) >= 0 : gender === choice[0];
         if (isSelected) {
-            input.attr('checked', 'checked');
+            input.setAttribute('checked', 'checked');
         }
-        container.append($('<label>').append(input, document.createTextNode(choice[1])));
+        const label = document.createElement('label');
+        label.append(input, document.createTextNode(choice[1]));
+        container.append(label);
     });
     return container;
 }

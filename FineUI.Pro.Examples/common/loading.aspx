@@ -48,16 +48,18 @@
     <script>
         F.ready(function() {
             // 选择主题窗口
-            $('ul.loading li').click(function() {
-                var loadingNumber = $(this).find('.title').text();
+            document.querySelectorAll('ul.loading li').forEach(element => {
+                element.addEventListener('click', function() {
+                    var loadingNumber = this.querySelector('.title').textContent;
 
-                // 禁用页面加载动画（CSS） + 启用GIF加载动画
-                F.removeCookie('Loading_CSS');
-                F.cookie('Loading', loadingNumber, {
-                    expires: 100 // 单位：天
+                    // 禁用页面加载动画（CSS） + 启用GIF加载动画
+                    F.removeCookie('Loading_CSS');
+                    F.cookie('Loading', loadingNumber, {
+                        expires: 100 // 单位：天
+                    });
+
+                    top.window.location.reload();
                 });
-
-                top.window.location.reload();
             });
 
 
@@ -66,12 +68,12 @@
             if (!loadingNumber) {
                 loadingNumber = '1';
             }
-            $('ul.loading li').each(function() {
-                var cnode = $(this);
-                if (cnode.find('.title').text() === loadingNumber) {
-                    cnode.addClass('active');
+            document.querySelectorAll('ul.loading li').forEach(element => {
+                var cnode = element;
+                if (Array.from(cnode.querySelectorAll('.title')).map(element => element.textContent).join('') === loadingNumber) {
+                    cnode.classList.add('active');
                 } else {
-                    cnode.removeClass('active');
+                    cnode.classList.remove('active');
                 }
             });
         });

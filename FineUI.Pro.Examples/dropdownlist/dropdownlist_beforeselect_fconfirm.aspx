@@ -45,7 +45,7 @@
     <script>
         function onDropDownListBeforeSelect(event, selectedValue) {
             // 当前点击的下拉列表项
-            var cnode = $(event.target);
+            var cnode = event.target;
 
             // F.confirm是异步函数，直接返回
             F.confirm({

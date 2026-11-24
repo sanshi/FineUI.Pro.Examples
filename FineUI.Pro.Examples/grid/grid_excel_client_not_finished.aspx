@@ -32,14 +32,14 @@
     <script>
         function onOutputExcelClick(event) {
             var GridMain = '#<% =Grid1.ClientID %>';
-            var gdv = $(GridMain).clone(); //.find("f-grid-inner-main"); //$("[href='#']")  style="display: none;"
-            gdv.find('[class="f-grid-inner-locked"]').remove();
-            gdv.find('[style="display: none;"]').remove();
-            gdv.find("[class]").removeClass();
-            gdv.find("[href]").removeAttr("href");
+            var gdv = document.querySelector(GridMain).cloneNode(true);
+            gdv.querySelectorAll('[class="f-grid-inner-locked"]').forEach(element => element.remove());
+            gdv.querySelectorAll('[style="display: none;"]').forEach(element => element.remove());
+            gdv.querySelectorAll("[class]").forEach(element => element.removeAttribute('class'));
+            gdv.querySelectorAll("[href]").forEach(element => element.removeAttribute("href"));
 
             var nd = new Date();
-            export_raw('DCA_' + nd.toLocaleString() + '.xls', gdv.html());
+            export_raw('DCA_' + nd.toLocaleString() + '.xls', gdv?.innerHTML);
         }
 
         /*

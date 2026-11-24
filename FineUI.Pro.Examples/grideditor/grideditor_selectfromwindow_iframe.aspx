@@ -39,7 +39,10 @@
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <script>
         function renderTooltip1(value, params) {
-            return $('<span>').text(value).attr('data-qtip', F.htmlEncode(value));
+            const label = document.createElement('span');
+            label.textContent = value;
+            label.setAttribute('data-qtip', F.htmlEncode(value));
+            return label;
         }
 
     </script>
