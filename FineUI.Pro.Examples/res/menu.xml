@@ -144,7 +144,7 @@
 			</TreeNode>
 			<TreeNode Text="日期选择框（选择时间）" NavigateUrl="~/datepicker/datepicker_time.aspx">
 			</TreeNode>
-			<TreeNode Text="日期选择框（选择时间，显示确定按钮）" Version="12.1" NavigateUrl="~/datepicker/datepicker_time_confirmbutton.aspx">
+			<TreeNode Text="日期选择框（选择时间，显示确定按钮）" NavigateUrl="~/datepicker/datepicker_time_confirmbutton.aspx">
 			</TreeNode>
 			<TreeNode Text="日期选择框（选择时间，不显示秒钟）" NavigateUrl="~/datepicker/datepicker_time_showsecond.aspx">
 			</TreeNode>
@@ -152,11 +152,11 @@
 			</TreeNode>
 			<TreeNode Text="日期选择框（只显示年份）" NavigateUrl="~/datepicker/datepicker_display_year.aspx">
 			</TreeNode>
-			<TreeNode Text="日期选择框（只显示年份，最小日期和最大日期）" Version="12.1" NavigateUrl="~/datepicker/datepicker_display_year_mindate.aspx">
+			<TreeNode Text="日期选择框（只显示年份，最小日期和最大日期）" NavigateUrl="~/datepicker/datepicker_display_year_mindate.aspx">
 			</TreeNode>
 			<TreeNode Text="日期选择框（只显示月份）" NavigateUrl="~/datepicker/datepicker_display_month.aspx">
 			</TreeNode>
-			<TreeNode Text="日期选择框（只显示月份，最小日期和最大日期）" Version="12.1" NavigateUrl="~/datepicker/datepicker_display_month_mindate.aspx">
+			<TreeNode Text="日期选择框（只显示月份，最小日期和最大日期）" NavigateUrl="~/datepicker/datepicker_display_month_mindate.aspx">
 			</TreeNode>
 			<TreeNode Text="日期选择框（只显示时间）" NavigateUrl="~/datepicker/datepicker_display_time.aspx">
 			</TreeNode>
@@ -167,7 +167,7 @@
 			<TreeNode Text="时间选择框（清空图标）" NavigateUrl="~/datepicker/timepicker_clearicon.aspx">
 			</TreeNode>
 		</TreeNode>
-		<TreeNode Text="日期范围选择框" Version="13.0">
+		<TreeNode Text="日期范围选择框">
 			<TreeNode Text="日期范围" NavigateUrl="~/datepicker/datepicker_dayrange.aspx">
 			</TreeNode>
 			<TreeNode Text="日期范围（显示确定按钮）" NavigateUrl="~/datepicker/datepicker_dayrange_confirmbutton.aspx">
@@ -194,7 +194,7 @@
 			</TreeNode>
 			<TreeNode Text="日期范围（只显示时间，显示确定按钮）" NavigateUrl="~/datepicker/datepicker_timerange_confirmbutton.aspx">
 			</TreeNode>
-			<TreeNode Text="日期范围（范围面板独立切换）" Version="15.2" NavigateUrl="~/datepicker/datepicker_independent_range_panels.aspx">
+			<TreeNode Text="日期范围（范围面板独立切换）" NavigateUrl="~/datepicker/datepicker_independent_range_panels.aspx">
 			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="日历控件（Calendar）">
@@ -225,7 +225,7 @@
 			<TreeNode Text="日期控件（只显示时间）" NavigateUrl="~/calendar/calendar_display_time.aspx">
 			</TreeNode>
 		</TreeNode>
-		<TreeNode Text="日历范围控件" Version="13.0">
+		<TreeNode Text="日历范围控件">
 			<TreeNode Text="日期范围" NavigateUrl="~/calendar/calendar_dayrange.aspx">
 			</TreeNode>
 			<TreeNode Text="日期范围（显示确定按钮）" NavigateUrl="~/calendar/calendar_dayrange_confirmbutton.aspx">
@@ -252,7 +252,7 @@
 			</TreeNode>
 			<TreeNode Text="日期范围（只显示时间，显示确定按钮）" NavigateUrl="~/calendar/calendar_timerange_confirmbutton.aspx">
 			</TreeNode>
-			<TreeNode Text="日期范围（范围面板独立切换）" Version="15.2" NavigateUrl="~/calendar/calendar_independent_range_panels.aspx">
+			<TreeNode Text="日期范围（范围面板独立切换）" NavigateUrl="~/calendar/calendar_independent_range_panels.aspx">
 			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="富文本编辑器">
@@ -282,13 +282,13 @@
 			</TreeNode>
 			<TreeNode Text="复选框列表（开关样式）" NavigateUrl="~/form/checkboxlist_switch.aspx">
 			</TreeNode>
-			<TreeNode Text="复选框列表（列表项绑定事件，提示信息）" Version="12.1" NavigateUrl="~/form/checkboxlist_itemdatabound.aspx">
+			<TreeNode Text="复选框列表（列表项绑定事件，提示信息）" NavigateUrl="~/form/checkboxlist_itemdatabound.aspx">
 			</TreeNode>
 			<TreeNode Text="单选框" NavigateUrl="~/form/radiobutton.aspx">
 			</TreeNode>
 			<TreeNode Text="单选框列表" NavigateUrl="~/form/radiobuttonlist.aspx">
 			</TreeNode>
-			<TreeNode Text="单选框列表（图标选项，可信 HTML）" Version="15.2" NavigateUrl="~/form/radiobuttonlist_imageitem.aspx">
+			<TreeNode Text="单选框列表（图标选项，可信 HTML）" NavigateUrl="~/form/radiobuttonlist_imageitem.aspx">
 			</TreeNode>
 			<TreeNode Text="更新单选框列表" NavigateUrl="~/form/radiobuttonlist_update.aspx">
 			</TreeNode>
@@ -298,7 +298,7 @@
 			</TreeNode>
 			<TreeNode Text="单选框列表（自定义文本样式）" NavigateUrl="~/form/radiobutton_customtextstyle.aspx">
 			</TreeNode>
-			<TreeNode Text="单选框列表（列表项绑定事件，提示信息）" Version="12.1" NavigateUrl="~/form/radiobuttonlist_itemdatabound.aspx">
+			<TreeNode Text="单选框列表（列表项绑定事件，提示信息）" NavigateUrl="~/form/radiobuttonlist_itemdatabound.aspx">
 			</TreeNode>
 			<TreeNode Text="同时定义客户端事件和服务端事件" NavigateUrl="~/form/checkbox_client_server_event.aspx">
 			</TreeNode>
@@ -346,7 +346,7 @@
 				<TreeNode Text="下拉列表（多选，可编辑，用户输入值）" NavigateUrl="~/dropdownlist/multiselect_enableedit_no_forceselection.aspx">
 				</TreeNode>
 			</TreeNode>
-			<TreeNode Text="多选标签模式" Version="13.0">
+			<TreeNode Text="多选标签模式">
 				<TreeNode Text="多选标签" NavigateUrl="~/dropdownlist/multiselect_tags.aspx">
 				</TreeNode>
 				<TreeNode Text="多选标签（清空图标）" NavigateUrl="~/dropdownlist/multiselect_tags_clearicon.aspx">
@@ -407,7 +407,7 @@
 				</TreeNode>
 				<TreeNode Text="自定义列表项（列表项绑定事件）" NavigateUrl="~/dropdownlist/dropdownlist_customitem.aspx">
 				</TreeNode>
-				<TreeNode Text="自定义列表项（列表项绑定事件，提示信息）" Version="12.1" NavigateUrl="~/dropdownlist/dropdownlist_itemdatabound.aspx">
+				<TreeNode Text="自定义列表项（列表项绑定事件，提示信息）" NavigateUrl="~/dropdownlist/dropdownlist_itemdatabound.aspx">
 				</TreeNode>
 				<TreeNode Text="自定义列表项（DataDisplayFields）" NavigateUrl="~/dropdownlist/dropdownlist_datadisplayfields.aspx">
 				</TreeNode>
@@ -431,15 +431,15 @@
 				</TreeNode>
 			</TreeNode>
 		</TreeNode>
-		<TreeNode Text="下拉列表（网址数据源）" Version="16.2">
-			<TreeNode Text="基础网址数据源" NavigateUrl="~/dropdownlist/dataurl.aspx" Version="16.2.1" />
-			<TreeNode Text="服务器分页" NavigateUrl="~/dropdownlist/dataurlpaging.aspx" Version="16.2.1" />
-			<TreeNode Text="远程搜索" NavigateUrl="~/dropdownlist/dataurlsearch.aspx" Version="16.2.1" />
-			<TreeNode Text="已选值回显" NavigateUrl="~/dropdownlist/dataurlselection.aspx" Version="16.2.1" />
-			<TreeNode Text="选择事件与回发恢复" NavigateUrl="~/dropdownlist/dataurlevents.aspx" Version="16.2.1" />
-			<TreeNode Text="远程多选与跨页保留" NavigateUrl="~/dropdownlist/dataurlmulti.aspx" Version="16.2.1" />
-			<TreeNode Text="数据源切换与联动" NavigateUrl="~/dropdownlist/dataurlsource.aspx" Version="16.2.1" />
-			<TreeNode Text="加载状态与失败重试" NavigateUrl="~/dropdownlist/dataurlstatus.aspx" Version="16.2.1" />
+		<TreeNode Text="下拉列表（网址数据源）">
+			<TreeNode Text="基础网址数据源" NavigateUrl="~/dropdownlist/dataurl.aspx" />
+			<TreeNode Text="服务器分页" NavigateUrl="~/dropdownlist/dataurlpaging.aspx" />
+			<TreeNode Text="远程搜索" NavigateUrl="~/dropdownlist/dataurlsearch.aspx" />
+			<TreeNode Text="已选值回显" NavigateUrl="~/dropdownlist/dataurlselection.aspx" />
+			<TreeNode Text="选择事件与回发恢复" NavigateUrl="~/dropdownlist/dataurlevents.aspx" />
+			<TreeNode Text="远程多选与跨页保留" NavigateUrl="~/dropdownlist/dataurlmulti.aspx" />
+			<TreeNode Text="数据源切换与联动" NavigateUrl="~/dropdownlist/dataurlsource.aspx" />
+			<TreeNode Text="加载状态与失败重试" NavigateUrl="~/dropdownlist/dataurlstatus.aspx" />
 		</TreeNode>
 		<TreeNode Text="下拉列表（自动补全）">
 			<TreeNode Text="内联数据" NavigateUrl="~/dropdownlist/autocomplete/inline.aspx" />
@@ -471,9 +471,9 @@
 			</TreeNode>
 			<TreeNode Text="下拉复选框列表（全选）" NavigateUrl="~/dropdownbox/dropdownbox_checkboxlist_selectall.aspx">
 			</TreeNode>
-			<TreeNode Text="多选标签（下拉复选框列表）" NavigateUrl="~/dropdownbox/dropdownbox_tags_checkboxlist.aspx" Version="13.0">
+			<TreeNode Text="多选标签（下拉复选框列表）" NavigateUrl="~/dropdownbox/dropdownbox_tags_checkboxlist.aspx">
 			</TreeNode>
-			<TreeNode Text="多选标签（下拉复选框列表，用户输入值，初始值）" NavigateUrl="~/dropdownbox/dropdownbox_tags_checkboxlist_enableedit_default.aspx" Version="13.0">
+			<TreeNode Text="多选标签（下拉复选框列表，用户输入值，初始值）" NavigateUrl="~/dropdownbox/dropdownbox_tags_checkboxlist_enableedit_default.aspx">
 			</TreeNode>
 			<TreeNode Text="下拉复选框列表（用户输入值）" NavigateUrl="~/dropdownbox/dropdownbox_checkboxlist_enableedit.aspx">
 			</TreeNode>
@@ -489,9 +489,9 @@
 			</TreeNode>
 			<TreeNode Text="下拉树（多选，延迟加载，初始值）" NavigateUrl="~/dropdownbox/dropdownbox_tree_multiselect_lazyload_defaultvalue.aspx">
 			</TreeNode>
-			<TreeNode Text="多选标签（下拉树）" NavigateUrl="~/dropdownbox/dropdownbox_tags_tree_multiselect.aspx" Version="13.0">
+			<TreeNode Text="多选标签（下拉树）" NavigateUrl="~/dropdownbox/dropdownbox_tags_tree_multiselect.aspx">
 			</TreeNode>
-			<TreeNode Text="多选标签（自定义下拉树，复选框）" NavigateUrl="~/dropdownbox/dropdownbox_tags_tree_checkbox.aspx" Version="13.0">
+			<TreeNode Text="多选标签（自定义下拉树，复选框）" NavigateUrl="~/dropdownbox/dropdownbox_tags_tree_checkbox.aspx">
 			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="下拉表格">
@@ -535,7 +535,7 @@
 				<TreeNode Text="下拉表格（下拉列表过滤，表头菜单过滤）" NavigateUrl="~/dropdownbox/dropdownbox_grid_search_dropdownlist.aspx">
 				</TreeNode>
 			</TreeNode>
-			<TreeNode Text="多选标签模式" Version="13.0">
+			<TreeNode Text="多选标签模式">
 				<TreeNode Text="多选标签（下拉表格）" NavigateUrl="~/dropdownbox/dropdownbox_tags_grid_multiselect.aspx">
 				</TreeNode>
 				<TreeNode Text="多选标签（下拉表格，后台更新选中值）" NavigateUrl="~/dropdownbox/dropdownbox_tags_grid_multiselect_updatevalue.aspx">
@@ -601,7 +601,7 @@
 			</TreeNode>
 			<TreeNode Text="数字输入框（可为空）" NavigateUrl="~/form/form_compare_numberbox.aspx">
 			</TreeNode>
-			<TreeNode Text="字段帮助与下方错误提示" NavigateUrl="~/form/field_helper_text.aspx" Version="16.2.0"></TreeNode>
+			<TreeNode Text="字段帮助与下方错误提示" NavigateUrl="~/form/field_helper_text.aspx"></TreeNode>
 			<TreeNode Text="客户端验证" NavigateUrl="~/other/clientvalidate.aspx">
 			</TreeNode>
 		</TreeNode>
@@ -735,14 +735,14 @@
 				</TreeNode>
 				<TreeNode Text="数据库分页（行的详细数据，客户端）" NavigateUrl="~/gridpaging/gridpaging_clearselectionbeforepaging_database_details_client.aspx">
 				</TreeNode>
-				<TreeNode Text="内存分页（直接显示选中行数据）" Version="12.2.1" NavigateUrl="~/gridpaging/gridpaging_clearselectionbeforepaging_label.aspx">
+				<TreeNode Text="内存分页（直接显示选中行数据）" NavigateUrl="~/gridpaging/gridpaging_clearselectionbeforepaging_label.aspx">
 				</TreeNode>
-				<TreeNode Text="数据库分页（直接显示选中行数据）" Version="12.2.1" NavigateUrl="~/gridpaging/gridpaging_clearselectionbeforepaging_database_label.aspx">
+				<TreeNode Text="数据库分页（直接显示选中行数据）" NavigateUrl="~/gridpaging/gridpaging_clearselectionbeforepaging_database_label.aspx">
 				</TreeNode>
 			</TreeNode>
 			<TreeNode Text="分页类型" NavigateUrl="~/gridpaging/gridpaging_pagingtype.aspx">
 			</TreeNode>
-			<TreeNode Text="窄屏自动简洁分页" Version="15.2" NavigateUrl="~/gridpaging/gridpaging_pagerautosimplemode.aspx"></TreeNode>
+			<TreeNode Text="窄屏自动简洁分页" NavigateUrl="~/gridpaging/gridpaging_pagerautosimplemode.aspx"></TreeNode>
 			<TreeNode Text="加载更多" NavigateUrl="~/gridpaging/gridpaging_database_more.aspx">
 			</TreeNode>
 			<TreeNode Text="加载更多（始终显示表头）" NavigateUrl="~/gridpaging/gridpaging_database_more_flow.aspx">
@@ -758,9 +758,9 @@
 				</TreeNode>
 				<TreeNode Text="改变每页记录数（数据库分页）" NavigateUrl="~/gridpaging/gridpaging_pageitems_pagesize_database.aspx">
 				</TreeNode>
-				<TreeNode Text="页大小选择器（内存分页）" Version="15.0" NavigateUrl="~/gridpaging/gridpaging_pagesizeoptions.aspx">
+				<TreeNode Text="页大小选择器（内存分页）" NavigateUrl="~/gridpaging/gridpaging_pagesizeoptions.aspx">
 				</TreeNode>
-				<TreeNode Text="页大小选择器（数据库分页）" Version="15.0" NavigateUrl="~/gridpaging/gridpaging_pagesizeoptions_database.aspx">
+				<TreeNode Text="页大小选择器（数据库分页）" NavigateUrl="~/gridpaging/gridpaging_pagesizeoptions_database.aspx">
 				</TreeNode>
 				<TreeNode Text="自定义分页图标" NavigateUrl="~/gridpaging/gridpaging_customicon.aspx">
 				</TreeNode>
@@ -899,7 +899,7 @@
 			</TreeNode>
 			<TreeNode Text="行单击回发事件" NavigateUrl="~/grid/grid_rowclick.aspx">
 			</TreeNode>
-			<TreeNode Text="行单击回发事件（阻止列的行点击事件）" Version="12.1" NavigateUrl="~/grid/grid_rowclick_beforerowclick.aspx">
+			<TreeNode Text="行单击回发事件（阻止列的行点击事件）" NavigateUrl="~/grid/grid_rowclick_beforerowclick.aspx">
 			</TreeNode>
 			<TreeNode Text="行双击回发事件" NavigateUrl="~/grid/grid_rowdoubleclick.aspx">
 			</TreeNode>
@@ -1121,17 +1121,17 @@
 		<TreeNode Text="表格过滤">
 			<TreeNode Text="过滤" NavigateUrl="~/gridfilter/grid_filter.aspx" IsEnterprise="true">
 			</TreeNode>
-			<TreeNode Text="过滤（初始值）" Version="13.0" NavigateUrl="~/gridfilter/grid_filter_initvalue.aspx" IsEnterprise="true">
+			<TreeNode Text="过滤（初始值）" NavigateUrl="~/gridfilter/grid_filter_initvalue.aspx" IsEnterprise="true">
 			</TreeNode>
 			<TreeNode Text="过滤（操作符）" NavigateUrl="~/gridfilter/grid_filter_operator.aspx" IsEnterprise="true">
 			</TreeNode>
 			<TreeNode Text="过滤（多条件）" NavigateUrl="~/gridfilter/grid_filter_multi.aspx" IsEnterprise="true">
 			</TreeNode>
-			<TreeNode Text="过滤（多条件，初始值）" Version="13.0" NavigateUrl="~/gridfilter/grid_filter_multi_initvalue.aspx" IsEnterprise="true">
+			<TreeNode Text="过滤（多条件，初始值）" NavigateUrl="~/gridfilter/grid_filter_multi_initvalue.aspx" IsEnterprise="true">
 			</TreeNode>
 			<TreeNode Text="过滤（最大条件数）" NavigateUrl="~/gridfilter/grid_filter_multi_matcher.aspx" IsEnterprise="true">
 			</TreeNode>
-			<TreeNode Text="过滤（最大条件数，初始值）" Version="13.0" NavigateUrl="~/gridfilter/grid_filter_multi_matcher_initvalue.aspx" IsEnterprise="true">
+			<TreeNode Text="过滤（最大条件数，初始值）" NavigateUrl="~/gridfilter/grid_filter_multi_matcher_initvalue.aspx" IsEnterprise="true">
 			</TreeNode>
 			<TreeNode Text="过滤（数字与日期）" NavigateUrl="~/gridfilter/grid_filter_number.aspx" IsEnterprise="true">
 			</TreeNode>
@@ -1143,7 +1143,7 @@
 			</TreeNode>-->
 			<TreeNode Text="过滤（复杂示例）" NavigateUrl="~/gridfilter/grid_filter_complex.aspx" IsEnterprise="true">
 			</TreeNode>
-			<TreeNode Text="过滤（复杂示例，初始值）" Version="13.0" NavigateUrl="~/gridfilter/grid_filter_complex_initvalue.aspx" IsEnterprise="true">
+			<TreeNode Text="过滤（复杂示例，初始值）" NavigateUrl="~/gridfilter/grid_filter_complex_initvalue.aspx" IsEnterprise="true">
 			</TreeNode>
 			<TreeNode Text="过滤（动态创建列）" NavigateUrl="~/gridfilter/grid_filter_dynamic_columns.aspx" IsEnterprise="true">
 			</TreeNode>
@@ -1152,7 +1152,7 @@
 			</TreeNode>-->
 				<TreeNode Text="内联过滤" NavigateUrl="~/gridfilter/grid_inlinefilter.aspx" IsEnterprise="true">
 				</TreeNode>
-				<TreeNode Text="内联过滤（初始值）" Version="13.0" NavigateUrl="~/gridfilter/grid_inlinefilter_initvalue.aspx" IsEnterprise="true">
+				<TreeNode Text="内联过滤（初始值）" NavigateUrl="~/gridfilter/grid_inlinefilter_initvalue.aspx" IsEnterprise="true">
 				</TreeNode>
 				<TreeNode Text="内联过滤（操作符）" NavigateUrl="~/gridfilter/grid_inlinefilter_operator.aspx" IsEnterprise="true">
 				</TreeNode>
@@ -1160,13 +1160,13 @@
 				</TreeNode>
 				<TreeNode Text="内联过滤（下拉列表，多选）" NavigateUrl="~/gridfilter/grid_inlinefilter_dropdownlist.aspx" IsEnterprise="true">
 				</TreeNode>
-				<TreeNode Text="内联过滤（下拉列表，多选，初始值）" Version="13.0" NavigateUrl="~/gridfilter/grid_inlinefilter_dropdownlist_initvalue.aspx" IsEnterprise="true">
+				<TreeNode Text="内联过滤（下拉列表，多选，初始值）" NavigateUrl="~/gridfilter/grid_inlinefilter_dropdownlist_initvalue.aspx" IsEnterprise="true">
 				</TreeNode>
 				<!--<TreeNode Text="内联过滤（下拉列表，多选，用户输入值）" NavigateUrl="~/gridfilter/grid_inlinefilter_dropdownlist_noforceselection.aspx" IsEnterprise="true">
 				</TreeNode>-->
 				<TreeNode Text="内联过滤（复杂示例）" NavigateUrl="~/gridfilter/grid_inlinefilter_complex.aspx" IsEnterprise="true">
 				</TreeNode>
-				<TreeNode Text="内联过滤（复杂示例，初始值）" Version="13.0" NavigateUrl="~/gridfilter/grid_inlinefilter_complex_initvalue.aspx" IsEnterprise="true">
+				<TreeNode Text="内联过滤（复杂示例，初始值）" NavigateUrl="~/gridfilter/grid_inlinefilter_complex_initvalue.aspx" IsEnterprise="true">
 				</TreeNode>
 			</TreeNode>
 			<TreeNode Text="自定义表头过滤菜单" NavigateUrl="~/grid/grid_customheadmenu.aspx">
@@ -1255,7 +1255,7 @@
 			</TreeNode>
 			<TreeNode Text="标题栏（提示信息）" NavigateUrl="~/grid/grid_header_tooltip.aspx">
 			</TreeNode>
-			<TreeNode Text="标题栏样式（表格列的Attributes属性）" Version="12.2" NavigateUrl="~/grid/grid_header_column_attributes.aspx">
+			<TreeNode Text="标题栏样式（表格列的Attributes属性）" NavigateUrl="~/grid/grid_header_column_attributes.aspx">
 			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="多表头">
@@ -1356,7 +1356,7 @@
 				</TreeNode>
 				<TreeNode Text="树表格（展开全部行）" NavigateUrl="~/gridtree/gridtree_expandallrows.aspx">
 				</TreeNode>
-				<TreeNode Text="树表格（行扩展列）" NavigateUrl="~/gridtree/gridtree_rowexpander.aspx" Version="13.1">
+				<TreeNode Text="树表格（行扩展列）" NavigateUrl="~/gridtree/gridtree_rowexpander.aspx">
 				</TreeNode>
 			</TreeNode>
 			<TreeNode Text="节点图标">
@@ -1428,11 +1428,11 @@
 			<TreeNode Text="分组合计" IsEnterprise="true">
 				<TreeNode Text="行分组（分组合计）" NavigateUrl="~/gridrowgroup/gridrowgroup_summary.aspx" IsEnterprise="true">
 				</TreeNode>
-				<TreeNode Text="行分组（分组合计，单元格样式）" Version="12.1" NavigateUrl="~/gridrowgroup/gridrowgroup_summary_renderer.aspx" IsEnterprise="true">
+				<TreeNode Text="行分组（分组合计，单元格样式）" NavigateUrl="~/gridrowgroup/gridrowgroup_summary_renderer.aspx" IsEnterprise="true">
 				</TreeNode>
 				<TreeNode Text="行分组（分组合计，汇总合计）" NavigateUrl="~/gridrowgroup/gridrowgroup_summary_total.aspx" IsEnterprise="true">
 				</TreeNode>
-				<TreeNode Text="行分组（分组合计，多行合计）" Version="12.1" NavigateUrl="~/gridrowgroup/gridrowgroup_summary_multi.aspx" IsEnterprise="true">
+				<TreeNode Text="行分组（分组合计，多行合计）" NavigateUrl="~/gridrowgroup/gridrowgroup_summary_multi.aspx" IsEnterprise="true">
 				</TreeNode>
 				<TreeNode Text="行分组（隐藏特定的分组合计）" NavigateUrl="~/gridrowgroup/gridrowgroup_summary_hidesome.aspx" IsEnterprise="true">
 				</TreeNode>
@@ -1770,7 +1770,7 @@
 			</TreeNode>
 			<TreeNode Text="行绑定事件" NavigateUrl="~/grid/grid_rowdatabound.aspx">
 			</TreeNode>
-			<TreeNode Text="行绑定事件（空白单元格）" Version="12.1" NavigateUrl="~/grid/grid_rowdatabound_emptycell.aspx">
+			<TreeNode Text="行绑定事件（空白单元格）" NavigateUrl="~/grid/grid_rowdatabound_emptycell.aspx">
 			</TreeNode>
 			<TreeNode Text="编辑下拉列表（后台绑定数据）" NavigateUrl="~/grid/grid_edit_dropdownlist2.aspx">
 			</TreeNode>
@@ -1794,9 +1794,9 @@
 			<TreeNode Text="单元格显示与格式化">
 				<TreeNode Text="货币栅格显示" NavigateUrl="~/grid/grid_currency.aspx">
 				</TreeNode>
-				<TreeNode Text="数字格式化字符串（RendererArgument）" NavigateUrl="~/gridother/grid_number.aspx" Version="13.1">
+				<TreeNode Text="数字格式化字符串（RendererArgument）" NavigateUrl="~/gridother/grid_number.aspx">
 				</TreeNode>
-				<TreeNode Text="数字格式化字符串（尾零省略）" NavigateUrl="~/gridother/grid_number_trailingzero.aspx" Version="13.1">
+				<TreeNode Text="数字格式化字符串（尾零省略）" NavigateUrl="~/gridother/grid_number_trailingzero.aspx">
 				</TreeNode>
 			</TreeNode>
 			<TreeNode Text="空数据提示">
@@ -1940,9 +1940,9 @@
 				</TreeNode>
 				<TreeNode Text="选项卡右键菜单（新增菜单项）" NavigateUrl="~/tabstrip/tabstrip_closemenu.aspx">
 				</TreeNode>
-				<TreeNode Text="选项卡右键菜单（图标字体，JavaScript方式）" Version="12.1" NavigateUrl="~/tabstrip/tabstrip_closemenu_iconfont.aspx">
+				<TreeNode Text="选项卡右键菜单（图标字体，JavaScript方式）" NavigateUrl="~/tabstrip/tabstrip_closemenu_iconfont.aspx">
 				</TreeNode>
-				<TreeNode Text="选项卡右键菜单（图标字体，CSS方式）" Version="12.1" NavigateUrl="~/tabstrip/tabstrip_closemenu_iconfont_css.aspx">
+				<TreeNode Text="选项卡右键菜单（图标字体，CSS方式）" NavigateUrl="~/tabstrip/tabstrip_closemenu_iconfont_css.aspx">
 				</TreeNode>
 				<TreeNode Text="双击关闭选项卡" NavigateUrl="~/tabstrip/tabstrip_closeondblclick.aspx">
 				</TreeNode>
@@ -1954,7 +1954,7 @@
 			<TreeNode Text="启用IFrame">
 				<TreeNode Text="IFrame选项卡（动态创建）" NavigateUrl="~/tabstrip/tabstrip_addtab.aspx" >
 				</TreeNode>
-				<TreeNode Text="IFrame选项卡（动态创建，关闭时移除选项卡实例）" Version="12.1" NavigateUrl="~/tabstrip/tabstrip_addtab_removeonclose.aspx" >
+				<TreeNode Text="IFrame选项卡（动态创建，关闭时移除选项卡实例）" NavigateUrl="~/tabstrip/tabstrip_addtab_removeonclose.aspx" >
 				</TreeNode>
 				<TreeNode Text="IFrame选项卡" NavigateUrl="~/tabstrip/tabstrip_iframe.aspx">
 				</TreeNode>
@@ -2037,7 +2037,7 @@
 			</TreeNode>
 			<TreeNode Text="工具栏子项间隔" NavigateUrl="~/toolbar/toolbar_itemspace.aspx">
 			</TreeNode>
-			<TreeNode Text="工具栏主体内边距" NavigateUrl="~/toolbar/toolbar_bodypadding.aspx" Version="16.0.0" />
+			<TreeNode Text="工具栏主体内边距" NavigateUrl="~/toolbar/toolbar_bodypadding.aspx" />
 			<TreeNode Text="工具栏布局（左中右）" NavigateUrl="~/toolbar/toolbar_fill.aspx">
 			</TreeNode>
 			<TreeNode Text="工具栏布局（ButtonGroup）" NavigateUrl="~/toolbar/toolbar_layout.aspx">
@@ -2133,7 +2133,7 @@
 				</TreeNode>
 			</TreeNode>
 			<TreeNode Text="杂项">
-				<TreeNode Text="窗体（标题栏工具）" NavigateUrl="~/window/window_tools.aspx" Version="16.2.0"></TreeNode>
+				<TreeNode Text="窗体（标题栏工具）" NavigateUrl="~/window/window_tools.aspx"></TreeNode>
 				<TreeNode Text="窗体（工具栏）" NavigateUrl="~/window/window_toolbar.aspx">
 				</TreeNode>
 				<TreeNode Text="窗体（表单）" NavigateUrl="~/window/window_form.aspx">
@@ -2228,7 +2228,7 @@
 		<TreeNode Text="Box 盒布局">
 			<TreeNode Text="HBox" NavigateUrl="~/layout/hbox.aspx">
 			</TreeNode>
-			<TreeNode Text="HBox（子项间隔）" Version="16.0" NavigateUrl="~/layout/hbox_space.aspx">
+			<TreeNode Text="HBox（子项间隔）" NavigateUrl="~/layout/hbox_space.aspx">
 			</TreeNode>
 			<TreeNode Text="HBox（横向滚动条）" NavigateUrl="~/layout/hbox_scrollbar.aspx">
 			</TreeNode>
@@ -2246,7 +2246,7 @@
 			</TreeNode>
 			<TreeNode Text="VBox" NavigateUrl="~/layout/vbox.aspx">
 			</TreeNode>
-			<TreeNode Text="VBox（子项间隔）" Version="16.0" NavigateUrl="~/layout/vbox_space.aspx">
+			<TreeNode Text="VBox（子项间隔）" NavigateUrl="~/layout/vbox_space.aspx">
 			</TreeNode>
 			<TreeNode Text="VBox（纵向滚动条）" NavigateUrl="~/layout/vbox_scrollbar.aspx">
 			</TreeNode>
@@ -2585,7 +2585,7 @@
 			<TreeNode Text="树控件（复选框）" NavigateUrl="~/multilang/tree_checkbox.aspx">
 			</TreeNode>
 		</TreeNode>
-		<TreeNode Text="内容安全策略（CSP）" Version="12.1.4">
+		<TreeNode Text="内容安全策略（CSP）">
 			<TreeNode Text="按钮（CspScriptsAllowNonce）" NavigateUrl="~/csp/button.aspx">
 			</TreeNode>
 			<TreeNode Text="富文本编辑器（CspScriptsAllowNonce）" NavigateUrl="~/csp/htmleditor.aspx">
