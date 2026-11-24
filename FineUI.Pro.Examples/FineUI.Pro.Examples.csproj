@@ -1072,6 +1072,7 @@
     <Content Include="dropdownlist\autocomplete\inline.aspx" />
     <Content Include="third-party\autocomplete\custom_display.aspx" />
     <Content Include="dropdownlist\autocomplete\custom_display.aspx" />
+    <Content Include="dropdownlist\autocomplete\custom_display_remote.aspx" />
     <Content Include="third-party\autocomplete\multi_values_remote.aspx" />
     <Content Include="dropdownlist\autocomplete\multi_values_remote.aspx" />
     <Content Include="third-party\autocomplete\multi_values.aspx" />
@@ -7902,11 +7903,18 @@
       <DependentUpon>custom_display.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="dropdownlist\autocomplete\custom_display_remote.aspx.cs">
+      <DependentUpon>custom_display_remote.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="third-party\autocomplete\custom_display.aspx.designer.cs">
       <DependentUpon>custom_display.aspx</DependentUpon>
     </Compile>
     <Compile Include="dropdownlist\autocomplete\custom_display.aspx.designer.cs">
       <DependentUpon>custom_display.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="dropdownlist\autocomplete\custom_display_remote.aspx.designer.cs">
+      <DependentUpon>custom_display_remote.aspx</DependentUpon>
     </Compile>
     <Compile Include="third-party\autocomplete\multi_values_remote.aspx.cs">
       <DependentUpon>multi_values_remote.aspx</DependentUpon>
@@ -9182,6 +9190,9 @@
     </Compile>
     <Compile Include="dropdownlist\autocomplete\gridsearch.ashx.cs">
       <DependentUpon>gridsearch.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="dropdownlist\autocomplete\projectsearch.ashx.cs">
+      <DependentUpon>projectsearch.ashx</DependentUpon>
     </Compile>
     <Compile Include="third-party\ckeditor\ckeditor.aspx.cs">
       <DependentUpon>ckeditor.aspx</DependentUpon>
@@ -10647,6 +10658,7 @@
   <ItemGroup>
     <Content Include="third-party\autocomplete\gridsearch.ashx" />
     <Content Include="dropdownlist\autocomplete\gridsearch.ashx" />
+    <Content Include="dropdownlist\autocomplete\projectsearch.ashx" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="grid\grid_rowexpander_grid_data.ashx" />

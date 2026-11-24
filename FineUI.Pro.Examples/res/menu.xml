@@ -445,7 +445,8 @@
 			<TreeNode Text="内联数据" NavigateUrl="~/dropdownlist/autocomplete/inline.aspx" />
 			<TreeNode Text="内联数据（位于Window控件中）" NavigateUrl="~/dropdownlist/autocomplete/inline_window.aspx" />
 			<TreeNode Text="自动补全邮件地址" NavigateUrl="~/dropdownlist/autocomplete/email.aspx" />
-			<TreeNode Text="多行显示补全数据" NavigateUrl="~/dropdownlist/autocomplete/custom_display.aspx" />
+			<TreeNode Text="多行显示补全数据（本地数据）" NavigateUrl="~/dropdownlist/autocomplete/custom_display.aspx" />
+			<TreeNode Text="多行显示补全数据（网址数据源）" NavigateUrl="~/dropdownlist/autocomplete/custom_display_remote.aspx" />
 			<TreeNode Text="多选标签（本地数据）" NavigateUrl="~/dropdownlist/autocomplete/multi_values.aspx" />
 			<TreeNode Text="多选标签（网址数据源）" NavigateUrl="~/dropdownlist/autocomplete/multi_values_remote.aspx" />
 			<TreeNode Text="远程搜索缓存" NavigateUrl="~/dropdownlist/autocomplete/remote_with_cache.aspx" />
