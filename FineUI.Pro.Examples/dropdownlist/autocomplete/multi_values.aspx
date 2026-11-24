@@ -8,7 +8,7 @@
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
-        <f:SimpleForm ID="SimpleForm1" IsFluid="true" runat="server" LabelWidth="60px" BodyPadding="10px" EnableCollapse="false" Title="简单表单">
+        <f:SimpleForm ID="SimpleForm1" IsFluid="true" runat="server" BodyPadding="10px" EnableCollapse="false" Title="简单表单">
             <Items>
                 <f:DropDownList ID="ddlLanguage" runat="server" Label="编程语言" EnableEdit="true" ForceSelection="false" AutoSelectFirstItem="false"
                     EnableMultiSelect="true" MultiSelectMode="Tags" EmptyText="输入字母 a 试试，可以输入多个值">

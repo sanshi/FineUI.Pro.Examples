@@ -10,7 +10,7 @@
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
-        <f:SimpleForm ID="SimpleForm1" IsFluid="true" runat="server" LabelWidth="60px" BodyPadding="10px" EnableCollapse="false" Title="简单表单">
+        <f:SimpleForm ID="SimpleForm1" IsFluid="true" runat="server" BodyPadding="10px" EnableCollapse="false" Title="简单表单">
             <Items>
                 <f:DropDownList ID="ddlLanguage" runat="server" Label="编程语言" EnableEdit="true" ForceSelection="false" AutoSelectFirstItem="false"
                     DataUrl="~/dropdownlist/autocomplete/search.ashx" MinQueryLength="2" EnableQueryCache="true" EmptyText="输入字母 ja 或者 sc 试试，必须输入两个字符后才有自动提示">
