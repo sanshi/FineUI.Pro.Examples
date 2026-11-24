@@ -13,6 +13,9 @@
             <Items>
                 <f:DropDownList ID="ddlProject" runat="server" Label="标题" EnableEdit="true" ForceSelection="false" AutoSelectFirstItem="false"
                     EmptyText="输入字母 j 试试">
+                    <Listeners>
+                        <f:Listener Event="select" Handler="onProjectSelect" />
+                    </Listeners>
                 </f:DropDownList>
                 <f:TextBox ID="TextBox2" Label="值" runat="server">
                 </f:TextBox>
@@ -23,6 +26,12 @@
 
     </form>
     <script>
+        function onProjectSelect(event, value) {
+            const selected = this.data.find(item => item.value === value);
+            F('<%= TextBox2.ClientID %>').setValue(selected.value);
+            F('<%= TextBox3.ClientID %>').setValue(selected.attrs['data-description']);
+        }
+
         F.ready(function() {
             const field = F('<%= ddlProject.ClientID %>');
             const projects = [{
@@ -50,11 +59,6 @@
                     'data-description': project.description
                 }
             })));
-            field.on('select', function(event, value) {
-                const selected = field.data.find(item => item.value === value);
-                F('<%= TextBox2.ClientID %>').setValue(selected.value);
-                F('<%= TextBox3.ClientID %>').setValue(selected.attrs['data-description']);
-            });
         });
 
     </script>

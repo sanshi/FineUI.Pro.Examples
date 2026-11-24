@@ -14,6 +14,10 @@
             <Items>
                 <f:DropDownList ID="ddlProject" runat="server" Label="标题" EnableEdit="true" ForceSelection="false" AutoSelectFirstItem="false"
                     DataUrl="~/dropdownlist/autocomplete/projectsearch.ashx" MinQueryLength="1" EmptyText="输入项目名称或说明">
+                    <Listeners>
+                        <f:Listener Event="select" Handler="onProjectSelect" />
+                        <f:Listener Event="input" Handler="onProjectInput" />
+                    </Listeners>
                 </f:DropDownList>
                 <f:TextBox ID="TextBox2" Label="值" runat="server">
                 </f:TextBox>
@@ -24,28 +28,26 @@
 
     </form>
     <script>
+        function onProjectSelect(event, value) {
+            const selected = this.data.find(item => item.value === value);
+            F('<%= TextBox2.ClientID %>').setValue(selected.value);
+            F('<%= TextBox3.ClientID %>').setValue(selected.attrs['data-description']);
+        }
+
+        function onProjectInput() {
+            // 改写标题后，原项目的编码和说明就不再对应当前输入。
+            F('<%= TextBox2.ClientID %>').setValue('');
+            F('<%= TextBox3.ClientID %>').setValue('');
+        }
+
         F.ready(function() {
             const field = F('<%= ddlProject.ClientID %>');
-            const valueField = F('<%= TextBox2.ClientID %>');
-            const descriptionField = F('<%= TextBox3.ClientID %>');
 
             field.itemRenderer = function(item) {
                 const title = F.htmlEncode(item.text);
                 const description = F.htmlEncode(item.attrs?.['data-description'] ?? '');
                 return '<strong>' + title + '</strong><br>' + description;
             };
-
-            field.on('select', function(event, value) {
-                const selected = field.data.find(item => item.value === value);
-                valueField.setValue(selected.value);
-                descriptionField.setValue(selected.attrs['data-description']);
-            });
-
-            // 改写标题后，原项目的编码和说明就不再对应当前输入。
-            field.inputEl[0].addEventListener('input', function() {
-                valueField.setValue('');
-                descriptionField.setValue('');
-            });
         });
 
     </script>

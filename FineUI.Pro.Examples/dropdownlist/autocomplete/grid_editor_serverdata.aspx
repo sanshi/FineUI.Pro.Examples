@@ -33,6 +33,9 @@
                     <Editor>
                         <f:DropDownList ID="ddlStudent" EmptyText="请输入汉字“张”试试" runat="server" EnableEdit="true" ForceSelection="false"
                             AutoSelectFirstItem="false" DataUrl="~/dropdownlist/autocomplete/gridsearch.ashx" MinQueryLength="1" EnableQueryCache="true">
+                            <Listeners>
+                                <f:Listener Event="select" Handler="onStudentSelect" />
+                            </Listeners>
                         </f:DropDownList>
                     </Editor>
                 </f:RenderField>
@@ -150,23 +153,20 @@
             editor.setValue(undefined, name || '');
         }
 
-        F.ready(function() {
-            const field = F('<%= ddlStudent.ClientID %>');
-            field.on('select', function(event, value) {
-                const student = field.data.find(item => item.value === value);
-                const grid = F(Grid1ClientID);
-                const rowId = grid.getSelectedCell()[0];
-                // 候选里已经带有该学生的学籍信息。点选姓名即可填好当前行，手写姓名时不触发此事件。
-                grid.updateCellValue(rowId, {
-                    Name: student.text,
-                    Gender: student.attrs.gender,
-                    EntranceYear: student.attrs.entranceYear,
-                    EntranceDate: student.attrs.entranceDate,
-                    AtSchool: student.attrs.atSchool,
-                    Major: student.attrs.major
-                });
+        function onStudentSelect(event, value) {
+            const student = this.data.find(item => item.value === value);
+            const grid = F(Grid1ClientID);
+            const rowId = grid.getSelectedCell()[0];
+            // 候选里已经带有该学生的学籍信息。点选姓名即可填好当前行，手写姓名时不触发此事件。
+            grid.updateCellValue(rowId, {
+                Name: student.text,
+                Gender: student.attrs.gender,
+                EntranceYear: student.attrs.entranceYear,
+                EntranceDate: student.attrs.entranceDate,
+                AtSchool: student.attrs.atSchool,
+                Major: student.attrs.major
             });
-        });
+        }
 
     </script>
     <template id="example-description">
