@@ -11,7 +11,7 @@
         <f:PageManager ID="PageManager1" runat="server" />
         <f:SimpleForm ID="SimpleForm1" IsFluid="true" runat="server" BodyPadding="10px" EnableCollapse="false" Title="简单表单">
             <Items>
-                <f:DropDownList ID="ddlProject" runat="server" Label="标题" EnableEdit="true" ForceSelection="false" AutoSelectFirstItem="false"
+                <f:DropDownList ID="ddlProject" ItemRendererFunction="renderProjectItem" runat="server" Label="标题" EnableEdit="true" ForceSelection="false" AutoSelectFirstItem="false"
                     EmptyText="输入字母 j 试试">
                     <Listeners>
                         <f:Listener Event="select" Handler="onProjectSelect" />
@@ -26,6 +26,12 @@
 
     </form>
     <script>
+        function renderProjectItem(item) {
+            const title = F.htmlEncode(item.text);
+            const description = F.htmlEncode(item.attrs?.['data-description'] ?? '');
+            return '<strong>' + title + '</strong><br>' + description;
+        }
+
         function onProjectSelect(event, value) {
             const selected = this.data.find(item => item.value === value);
             F('<%= TextBox2.ClientID %>').setValue(selected.value);
@@ -54,7 +60,8 @@
                 value: project.value,
                 text: project.text,
                 enabled: true,
-                display: '<strong>' + F.htmlEncode(project.text) + '</strong><br>' + F.htmlEncode(project.description),
+                // 本地过滤同时匹配标题和说明，例如输入 interface 可以找到 jQuery UI。
+                display: F.htmlEncode(project.text + ' ' + project.description),
                 attrs: {
                     'data-description': project.description
                 }
@@ -78,7 +85,7 @@
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>display</code>（<strong class="example-control-reference" data-example-control="<%= ddlProject.ClientID %>"
+                <li><code>ItemRendererFunction</code>（<strong class="example-control-reference" data-example-control="<%= ddlProject.ClientID %>"
                         title="标题">标题</strong>）：候选分行展示标题与说明，选中后输入框只显示标题。</li>
                 <li><code>attrs</code>（<strong class="example-control-reference" data-example-control="<%= ddlProject.ClientID %>"
                         title="标题">标题</strong>）：携带项目说明，浏览器直接读取并回填描述。</li>
