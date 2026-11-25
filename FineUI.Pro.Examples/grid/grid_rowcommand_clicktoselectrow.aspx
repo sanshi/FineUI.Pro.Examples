@@ -18,6 +18,9 @@
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid DataIDField="Id" ID="Grid1" IsFluid="true" Title="表格" EnableCollapse="false" ShowBorder="true" ShowHeader="true" runat="server"
             EnableCheckBoxSelect="true" OnRowCommand="Grid1_RowCommand" EnableRowClickEvent="true" OnRowClick="Grid1_RowClick">
+            <Listeners>
+                <f:Listener Event="beforerowclick" Handler="onBeforeRowClick" />
+            </Listeners>
             <Columns>
                 <f:RowNumberField />
                 <f:RenderField DataField="Name" HeaderText="姓名" />
@@ -50,9 +53,7 @@
         function onBeforeRowClick(event, rowId) {
             return !event.target.closest('.prevent-row-select');
         }
-        F.ready(function() {
-            F('<%= Grid1.ClientID %>').on('beforerowclick', onBeforeRowClick);
-        });
+
 
     </script>
     <template id="example-description">

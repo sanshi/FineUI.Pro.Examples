@@ -13,6 +13,9 @@
                 <f:DropDownBox runat="server" ID="DropDownBox1" EnableMultiSelect="true" Values="luohe" Text="漯河市" CustomData="true">
                     <PopPanel>
                         <f:Tree ID="Tree1" ShowHeader="false" Hidden="true" runat="server" EnableCheckBox="true" CascadeCheck="true">
+                            <Listeners>
+                                <f:Listener Event="nodecheck" Handler="onTreeNodeCheck" />
+                            </Listeners>
                             <Nodes>
                                 <f:TreeNode Text="中国" NodeID="china" Expanded="true">
                                     <f:TreeNode Text="河南省" NodeID="henan" Expanded="true">
@@ -93,16 +96,10 @@
             F(ddbID).setValue(values, texts);
         }
 
-        F.ready(function() {
-
-            F(Tree1ID).on('nodecheck', function(event, nodeId, checked) {
-                // 加个延迟，等待复选框的级联选择完成
-                window.setTimeout(function() {
-                    syncToDropDownBox();
-                });
-            });
-
-        });
+        function onTreeNodeCheck(event) {
+            // 等父子节点完成级联勾选后，再把全部选中项回填到下拉框。
+            window.setTimeout(syncToDropDownBox);
+        }
 
     </script>
     <template id="example-description">

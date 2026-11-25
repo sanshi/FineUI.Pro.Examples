@@ -90,7 +90,10 @@
                 </f:Toolbar>
             </Toolbars>
             <Items>
-                <f:DataList runat="server" ID="DataList1" CssClass="mydatalist">
+                <f:DataList runat="server" ID="DataList1">
+                    <Listeners>
+                        <f:Listener Event="itemclick" Handler="onMenuItemClick" />
+                    </Listeners>
                 </f:DataList>
             </Items>
         </f:Panel>
@@ -103,7 +106,10 @@
                 </f:Toolbar>
             </Toolbars>
             <Items>
-                <f:DataList runat="server" ID="DataList2" CssClass="mydatalist">
+                <f:DataList runat="server" ID="DataList2">
+                    <Listeners>
+                        <f:Listener Event="itemclick" Handler="onMenuItemClick" />
+                    </Listeners>
                 </f:DataList>
             </Items>
         </f:Panel>
@@ -319,6 +325,14 @@
             }
         }
 
+        function onMenuItemClick(event, value) {
+            const item = this.getItemData(value);
+            // 目录通过 hash 切换层级，带网址的菜单项由浏览器直接打开。
+            if (!item.href) {
+                window.location.hash = '#' + encodeURIComponent(item.level);
+            }
+        }
+
         F.ready(function() {
 
             var dataList1 = F(dataList1ClientID);
@@ -327,23 +341,6 @@
             if (!dataList1) {
                 return;
             }
-
-            document.querySelectorAll('.mydatalist').forEach(element => {
-                element.addEventListener('click', function(event) {
-                    const item = event.target.closest('.f-datalist-item');
-                    if (!item || !this.contains(item)) {
-                        return;
-                    }
-                    var itemEl = item;
-                    var datalist = F(itemEl?.closest('.f-datalist')?.id);
-                    var itemData = datalist.getItemData(itemEl);
-
-                    // 目录项通过 hash 切换菜单，例如进入「表单控件」。登录页等链接由浏览器直接打开。
-                    if (!itemData.href) {
-                        window.location.hash = '#' + encodeURIComponent(itemData.level);
-                    }
-                });
-            });
 
             // 绑定一级菜单
             dataList1.fields = ['text', 'href', 'hrefTarget', 'arrow', 'level'];

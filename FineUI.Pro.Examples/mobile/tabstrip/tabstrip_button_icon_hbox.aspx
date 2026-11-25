@@ -10,13 +10,22 @@
         <f:PageManager ID="PageManager1" AutoSizePanelID="TabStrip1" runat="server" />
         <f:TabStrip ID="TabStrip1" ShowBorder="false" runat="server" ActiveTabIndex="0" ShowTabHeader="false">
             <Toolbars>
-                <f:Toolbar ID="ToolbarExample1" runat="server" CssClass="f-widget-header mytoolbar" Layout="HBox" BoxConfigSpace="5">
+                <f:Toolbar ID="ToolbarExample1" runat="server" CssClass="f-widget-header" Layout="HBox" BoxConfigSpace="5">
                     <Items>
                         <f:Button ID="Button1" runat="server" Text="one" Icon="Cake" BoxFlex="1" EnablePress="true" Pressed="true">
+                            <Listeners>
+                                <f:Listener Event="click" Handler="onTabButtonClick" />
+                            </Listeners>
                         </f:Button>
                         <f:Button ID="Button2" runat="server" Text="two" IconFont="_Bank" BoxFlex="1" EnablePress="true">
+                            <Listeners>
+                                <f:Listener Event="click" Handler="onTabButtonClick" />
+                            </Listeners>
                         </f:Button>
                         <f:Button ID="Button3" runat="server" Text="three" IconFont="_Group" BoxFlex="1" EnablePress="true">
+                            <Listeners>
+                                <f:Listener Event="click" Handler="onTabButtonClick" />
+                            </Listeners>
                         </f:Button>
                     </Items>
                 </f:Toolbar>
@@ -76,37 +85,22 @@
     <script>
         var tabStrip1 = '<%= TabStrip1.ClientID %>';
 
-        F.ready(function() {
+        function onTabButtonClick(event) {
+            // 再次点击当前标签时，按钮仍需保持按下。
+            if (!this.isPressed()) {
+                this.setPressed(true);
+                return;
+            }
 
-            document.querySelectorAll('.mytoolbar').forEach(element => {
-                element.addEventListener('click', function(event) {
-                    const item = event.target.closest('.f-btn');
-                    if (!item || !this.contains(item)) {
-                        return;
-                    }
-                    var btnEl = item,
-                        btnCmp = F(btnEl?.id),
-                        btnIndex = Array.from(document.querySelectorAll('.f-btn')).indexOf(btnEl);
-
-                    // 必须有一个按钮处于按下状态
-                    if (!btnCmp.isPressed()) {
-                        btnCmp.setPressed(true);
-                        return;
-                    }
-
-                    // 清空兄弟按钮的按下状态
-                    Array.from(btnEl.parentElement.children).filter(sibling => sibling !== btnEl && sibling.matches('.f-btn')).forEach(
-                        element => {
-                            F(element.id).setPressed(false);
-                        });
-
-                    // 激活相应的选项卡
-                    F(tabStrip1).getItem(btnIndex).activate();
-
-                });
+            // 工具栏内三个按钮的顺序与选项卡一致。
+            const buttons = this.parent.items;
+            buttons.forEach(button => {
+                if (button !== this) {
+                    button.setPressed(false);
+                }
             });
-
-        });
+            F(tabStrip1).getItem(buttons.indexOf(this)).activate();
+        }
 
     </script>
     <template id="example-description">

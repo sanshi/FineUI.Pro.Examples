@@ -26,6 +26,9 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager2" AutoSizePanelID="TabStrip1" runat="server" />
         <f:TabStrip ID="TabStrip1" CssClass="mytabstrip" Margin="24px" ShowInkBar="true" runat="server" ShowBorder="true" ActiveTabIndex="0">
+            <Listeners>
+                <f:Listener Event="tabchange" Handler="updateChartInTabStrip" />
+            </Listeners>
             <Tabs>
                 <f:Tab ID="TabExample1" runat="server" Title="统计图" Layout="Fit" BodyPadding="10px">
                     <Items>
@@ -68,7 +71,12 @@
         }
 
         // 更新选项卡中的图表
-        function updateChartInTabStrip() {
+        function updateChartInTabStrip(event) {
+            // 首次激活选项卡时，图表和地图可能还在初始化。
+            if (!myChart || !myMap) {
+                return;
+            }
+
             var tabIndex = F(TabStrip1ClientID).getActiveTabIndex();
             if (tabIndex === 0) {
                 myChart.resize();
@@ -154,13 +162,8 @@
                 })
             });
 
-            // 选项卡切换或者窗体大小改变时，更新当前选项卡内的图表
-            F(TabStrip1ClientID).on('tabchange', function(event, tab) {
-                updateChartInTabStrip();
-            });
-            F.windowResize(function() {
-                updateChartInTabStrip();
-            });
+            // 浏览器窗口大小改变时，重新计算当前图表的尺寸。
+            F.windowResize(updateChartInTabStrip);
 
         });
 

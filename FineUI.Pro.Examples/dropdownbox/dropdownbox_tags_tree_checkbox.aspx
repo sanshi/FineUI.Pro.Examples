@@ -14,6 +14,9 @@
                     MultiSelectMode="Tags">
                     <PopPanel>
                         <f:Tree ID="Tree1" ShowHeader="false" Hidden="true" runat="server" EnableCheckBox="true">
+                            <Listeners>
+                                <f:Listener Event="nodecheck" Handler="onTreeNodeCheck" />
+                            </Listeners>
                             <Nodes>
                                 <f:TreeNode Text="中国" NodeID="china" Expanded="true">
                                     <f:TreeNode Text="河南省" NodeID="henan" Expanded="true">
@@ -86,23 +89,12 @@
             updateTreeCheckedNodes();
         }
 
-        F.ready(function() {
-
-            var tree1 = F(Tree1ID);
-            tree1.on('nodecheck', function(event, nodeId, checked) {
-
-                var values = [],
-                    texts = [];
-                var checkedNodes = tree1.getCheckedNodes(true);
-                (checkedNodes || []).forEach(function(node, index) {
-                    values.push(node.id);
-                    texts.push(node.text);
-                });
-
-                F(ddbID).setValue(values, texts);
-            });
-
-        });
+        function onTreeNodeCheck(event) {
+            const checkedNodes = this.getCheckedNodes(true);
+            const values = checkedNodes.map(node => node.id);
+            const texts = checkedNodes.map(node => node.text);
+            F(ddbID).setValue(values, texts);
+        }
 
     </script>
     <template id="example-description">

@@ -22,6 +22,9 @@
             <Items>
                 <f:Tree ID="Tree1" RegionSplit="false" RegionPosition="Left" Width="200px" CssClass="lefttree" ShowHeader="false" ShowBorder="true"
                     runat="server" EnableSingleClickExpand="true">
+                    <Listeners>
+                        <f:Listener Event="nodeclick" Handler="onTreeNodeClick" />
+                    </Listeners>
                     <Nodes>
                         <f:TreeNode Text="基本用法">
                             <f:TreeNode Text="你好 FineUI" NavigateUrl="~/basic/hello.aspx">
@@ -57,32 +60,20 @@
         var tree1ClientID = '<%= Tree1.ClientID %>';
         var panel1ClientID = '<%= Panel1.ClientID %>';
 
+        function onTreeNodeClick(event, nodeId) {
+            const node = this.getNodeData(nodeId);
+            if (node.href) {
+                // 链接在右侧面板打开，同时记录地址，刷新时可恢复当前节点。
+                event.preventDefault();
+                window.location.hash = '#' + node.href;
+                F(panel1ClientID).setIFrameUrl(node.href);
+            }
+        }
+
         F.ready(function() {
 
             var tree1 = F(tree1ClientID);
             var panel1 = F(panel1ClientID);
-
-            // 树节点的点击事件
-            tree1.on('nodeclick', function(event, nodeId) {
-
-                // 点击树节点的数据
-                var nodeData = tree1.getNodeData(nodeId);
-
-                // 不管当前节点是否子节点，只要有 href 属性，都需要打开一个新Tab
-                if (nodeData.href) {
-
-                    // 修改地址栏
-                    window.location.hash = '#' + nodeData.href;
-
-                    // 在主区域内打开链接
-                    panel1.setIFrameUrl(nodeData.href);
-
-                    // 阻止默认的点击行为（比如超链接）
-                    event.preventDefault();
-                }
-            });
-
-
 
             // 页面第一次加载时，根据URL地址在主窗口加载页面
             var HASH = window.location.hash.substr(1);

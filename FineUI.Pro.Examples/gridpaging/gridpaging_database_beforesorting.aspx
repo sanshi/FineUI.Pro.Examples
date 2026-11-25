@@ -12,6 +12,10 @@
         <f:Grid DataIDField="Id" ID="Grid1" IsFluid="true" Title="表格" EnableCollapse="false" PageSize="5" ShowBorder="true" ShowHeader="true" AllowPaging="true"
             IsDatabasePaging="true" runat="server" EnableCheckBoxSelect="true" OnPageIndexChanged="Grid1_PageIndexChanged" AllowSorting="true" SortField="Name"
             SortDirection="ASC" OnSort="Grid1_Sort">
+            <Listeners>
+                <f:Listener Event="beforesorting" Handler="onBeforeSorting" />
+                <f:Listener Event="beforepaging" Handler="onBeforePaging" />
+            </Listeners>
             <Toolbars>
                 <f:Toolbar runat="server" Position="Top" ToolbarAlign="Right">
                     <Items>
@@ -37,28 +41,22 @@
 
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <script>
-        var grid1ClientID = '<%= Grid1.ClientID %>';
         var cbxEnableSortingClientID = '<%= cbxEnableSorting.ClientID %>';
         var cbxEnablePagingClientID = '<%= cbxEnablePaging.ClientID %>';
 
-        F.ready(function() {
+        function onBeforeSorting(event) {
+            if (!F(cbxEnableSortingClientID).isChecked()) {
+                F.alert('不允许排序！');
+                return false;
+            }
+        }
 
-            F(grid1ClientID).on('beforesorting', function(event, sortField, sortDirection, columnId) {
-                if (!F(cbxEnableSortingClientID).isChecked()) {
-                    F.alert('不允许排序！');
-                    return false;
-                }
-            });
-
-
-            F(grid1ClientID).on('beforepaging', function(event, pageIndex, oldPageIndex) {
-                if (!F(cbxEnablePagingClientID).isChecked()) {
-                    F.alert('不允许分页！');
-                    return false;
-                }
-            });
-
-        });
+        function onBeforePaging(event) {
+            if (!F(cbxEnablePagingClientID).isChecked()) {
+                F.alert('不允许分页！');
+                return false;
+            }
+        }
 
     </script>
     <template id="example-description">
