@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Data;
 
 namespace FineUI.Pro.Examples.datalist
@@ -31,7 +32,7 @@ namespace FineUI.Pro.Examples.datalist
 
             DataList1.DataSource = table;
             DataList1.DataBind();
-            ViewState["AppendBatch"] = 0;
+            ViewState["LoadedCount"] = 0;
             labResult.Text = "数据数量：" + DataList1.Items.Count;
         }
 
@@ -46,18 +47,35 @@ namespace FineUI.Pro.Examples.datalist
         protected void btnReload_Click(object sender, EventArgs e)
         {
             LoadCities(true);
+            btnAppend.Enabled = true;
+            btnAppend.Text = "加载更多";
         }
 
         protected void btnAppend_Click(object sender, EventArgs e)
         {
-            int batch = Convert.ToInt32(ViewState["AppendBatch"]) + 1;
-            DataTable table = CreateCityTable();
-            // 同一城市在不同批次拥有不同标识，例如 shenzhen-1 和 shenzhen-2，避免选择时混淆两行。
-            table.Rows.Add("shenzhen-" + batch, "深圳（第" + batch + "批）");
-            table.Rows.Add("hangzhou-" + batch, "杭州（第" + batch + "批）");
-            DataList1.AppendData(table);
-            ViewState["AppendBatch"] = batch;
-            labResult.Text = "数据数量：" + DataList1.Items.Count;
+            int loadedCount = Convert.ToInt32(ViewState["LoadedCount"]);
+            var remainingCities = new[]
+            {
+                new { Id = "shenzhen", Name = "深圳" },
+                new { Id = "hangzhou", Name = "杭州" },
+                new { Id = "nanjing", Name = "南京" }
+            };
+            if (loadedCount < 0 || loadedCount >= remainingCities.Length)
+            {
+                return;
+            }
+
+            // 每次最多取两个城市，最后一批只剩南京，按实际追加的数量推进。
+            var nextCities = remainingCities.Skip(loadedCount).Take(2).ToArray();
+            loadedCount += nextCities.Length;
+            DataList1.AppendData(nextCities);
+            ViewState["LoadedCount"] = loadedCount;
+            labResult.Text = "数据数量：" + (3 + loadedCount);
+            if (loadedCount == remainingCities.Length)
+            {
+                btnAppend.Text = "全部加载完毕";
+                btnAppend.Enabled = false;
+            }
         }
     }
 }

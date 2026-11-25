@@ -943,6 +943,9 @@
     <Content Include="chart\bar\sales.aspx" />
     <Content Include="datalist\datalist_selection.aspx" />
     <Content Include="datalist\datalist_item_renderer.aspx" />
+    <Content Include="datalist\datalist_image_text.aspx" />
+    <Content Include="datalist\datalist_details.aspx" />
+    <Content Include="datalist\datalist_item_button.aspx" />
     <Content Include="datalist\datalist_group.aspx" />
     <Content Include="mobile\datalist\datalist.aspx" />
     <Content Include="res\css\datalist.css" />
@@ -7162,6 +7165,27 @@
     </Compile>
     <Compile Include="datalist\datalist_item_renderer.aspx.designer.cs">
       <DependentUpon>datalist_item_renderer.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="datalist\datalist_image_text.aspx.cs">
+      <DependentUpon>datalist_image_text.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="datalist\datalist_image_text.aspx.designer.cs">
+      <DependentUpon>datalist_image_text.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="datalist\datalist_details.aspx.cs">
+      <DependentUpon>datalist_details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="datalist\datalist_details.aspx.designer.cs">
+      <DependentUpon>datalist_details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="datalist\datalist_item_button.aspx.cs">
+      <DependentUpon>datalist_item_button.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="datalist\datalist_item_button.aspx.designer.cs">
+      <DependentUpon>datalist_item_button.aspx</DependentUpon>
     </Compile>
     <Compile Include="datalist\datalist_group.aspx.cs">
       <DependentUpon>datalist_group.aspx</DependentUpon>
