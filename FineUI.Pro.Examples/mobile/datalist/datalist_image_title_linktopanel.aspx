@@ -20,6 +20,9 @@
             </Toolbars>
             <Items>
                 <f:DataList runat="server" ID="DataList1" OnItemDataBound="DataList1_ItemDataBound">
+                    <Listeners>
+                        <f:Listener Event="itemclick" Handler="onCountryClick" />
+                    </Listeners>
                 </f:DataList>
             </Items>
         </f:Panel>
@@ -38,8 +41,6 @@
     </form>
     <script>
         var panel1 = '<%= Panel1.ClientID %>';
-        var dataList1 = '<%= DataList1.ClientID %>';
-
         var panel2 = '<%= Panel2.ClientID %>';
         var label2 = '<%= Label2.ClientID %>';
         var toolbar2 = '<%= Toolbar2.ClientID %>';
@@ -49,25 +50,17 @@
             F.slideRight(panel2, panel1);
         }
 
-        F.ready(function() {
+        function onCountryClick(event, value) {
+            const item = this.getItemData(value);
 
-            F(dataList1).el.on('click', '.f-datalist-item-inner', function(event) {
-                const item = F(dataList1).getItemData(this.closest('li[data-value]'));
-                if (!item) {
-                    return;
-                }
+            F(toolbar2).setTitle(item.text);
+            const imageUrl = F.htmlEncode(item.attrs.imageUrl);
+            const description = F.htmlEncode(item.attrs.description);
+            F(label2).setValue('<div style="text-align:center;margin-bottom:15px;"><img style="width:60px;" src="' + imageUrl +
+                '"/></div>' + description);
 
-                F(toolbar2).setTitle(item.text);
-                const imageUrl = F.htmlEncode(item.attrs.imageUrl);
-                const description = F.htmlEncode(item.attrs.description);
-                F(label2).setValue('<div style="text-align:center;margin-bottom:15px;"><img style="width:60px;" src="' + imageUrl +
-                    '"/></div>' + description);
-
-
-                F.slideLeft(panel1, panel2);
-            });
-
-        });
+            F.slideLeft(panel1, panel2);
+        }
 
     </script>
 </body>
