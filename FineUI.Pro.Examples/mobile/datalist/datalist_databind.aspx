@@ -4,6 +4,7 @@
 <html>
 <head runat="server">
     <title></title>
+    <meta name="sourcefiles" content="~/Code/MobilePageBase.cs" />
     <%-- 将资源表达式放在独立容器内，保持 head 可追加控件，确保 FineUI 能插入公共脚本和样式。 --%>
     <asp:PlaceHolder runat="server">
         <link href="<%= PageContext.ResolveUrl("~/res/css/datalist.css") %>" rel="stylesheet" />
@@ -39,14 +40,15 @@
             <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>重新绑定替换项目</h3>
             <ul>
                 <li>点击<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("btnReDataBind").ClientID %>'
-                        title="重新绑定">重新绑定</strong>。<br />结果：重新读取本页下一组示例数据并替换列表，第一项内容随数据源变化；不是把两份数据叠加。</li>
+                        title="重新绑定">重新绑定</strong>。<br />结果：后台将第一组的六项替换为第二组的四项，第一项由中国变为美国 - 2。再次点击后恢复中国等六项。</li>
             </ul>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
                 <li><code>DataSource</code>（<strong class="example-control-reference"
-                        data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("DataList1").ClientID %>' title="数据列表">数据列表</strong>）：提供本页待绑定的记录集合。</li>
+                        data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("DataList1").ClientID %>' title="数据列表">数据列表</strong>）：提供当前使用的国家数据表。</li>
                 <li><code>DataBind()</code>（<strong class="example-control-reference"
-                        data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("DataList1").ClientID %>' title="数据列表">数据列表</strong>）：根据当前数据源生成列表项目。</li>
+                        data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("DataList1").ClientID %>' title="数据列表">数据列表</strong>）：重新绑定时根据当前表生成国家项目。
+                </li>
             </ul>
         </section>
     </template>

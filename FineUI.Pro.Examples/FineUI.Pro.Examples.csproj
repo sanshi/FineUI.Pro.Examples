@@ -318,6 +318,7 @@
     <Content Include="form\checkboxlist_switch.aspx" />
     <Content Include="form\checkbox_switch.aspx" />
     <Content Include="form\checkboxlist_disabled.aspx" />
+    <Content Include="form\checkboxlist_item_renderer.aspx" />
     <Content Include="datepicker\datepicker_display_month_mindate.aspx" />
     <Content Include="datepicker\datepicker_display_time.aspx" />
     <Content Include="datepicker\datepicker_display_month.aspx" />
@@ -340,6 +341,7 @@
     <Content Include="form\radiobuttonlist_imageitem.aspx" />
     <Content Include="form\radiobutton_customtextstyle.aspx" />
     <Content Include="form\radiobuttonlist_disabled.aspx" />
+    <Content Include="form\radiobuttonlist_item_renderer.aspx" />
     <Content Include="form\tooltip_position.aspx" />
     <Content Include="form\triggerbox_clearicon.aspx" />
     <Content Include="form\twintriggerbox_clearicon.aspx" />
@@ -940,6 +942,7 @@
     <Content Include="chart\bar\combination.aspx" />
     <Content Include="chart\bar\sales.aspx" />
     <Content Include="datalist\datalist_selection.aspx" />
+    <Content Include="datalist\datalist_item_renderer.aspx" />
     <Content Include="datalist\datalist_group.aspx" />
     <Content Include="mobile\datalist\datalist.aspx" />
     <Content Include="res\css\datalist.css" />
@@ -2892,6 +2895,13 @@
     <Compile Include="form\checkboxlist_disabled.aspx.designer.cs">
       <DependentUpon>checkboxlist_disabled.aspx</DependentUpon>
     </Compile>
+    <Compile Include="form\checkboxlist_item_renderer.aspx.cs">
+      <DependentUpon>checkboxlist_item_renderer.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="form\checkboxlist_item_renderer.aspx.designer.cs">
+      <DependentUpon>checkboxlist_item_renderer.aspx</DependentUpon>
+    </Compile>
     <Compile Include="datepicker\datepicker_display_month_mindate.aspx.cs">
       <DependentUpon>datepicker_display_month_mindate.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -3234,6 +3244,13 @@
     </Compile>
     <Compile Include="form\radiobuttonlist_disabled.aspx.designer.cs">
       <DependentUpon>radiobuttonlist_disabled.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="form\radiobuttonlist_item_renderer.aspx.cs">
+      <DependentUpon>radiobuttonlist_item_renderer.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="form\radiobuttonlist_item_renderer.aspx.designer.cs">
+      <DependentUpon>radiobuttonlist_item_renderer.aspx</DependentUpon>
     </Compile>
     <Compile Include="form\radiobuttonlist_autocolumnwidth.aspx.cs">
       <DependentUpon>radiobuttonlist_autocolumnwidth.aspx</DependentUpon>
@@ -7138,6 +7155,13 @@
     </Compile>
     <Compile Include="datalist\datalist_selection.aspx.designer.cs">
       <DependentUpon>datalist_selection.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="datalist\datalist_item_renderer.aspx.cs">
+      <DependentUpon>datalist_item_renderer.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="datalist\datalist_item_renderer.aspx.designer.cs">
+      <DependentUpon>datalist_item_renderer.aspx</DependentUpon>
     </Compile>
     <Compile Include="datalist\datalist_group.aspx.cs">
       <DependentUpon>datalist_group.aspx</DependentUpon>

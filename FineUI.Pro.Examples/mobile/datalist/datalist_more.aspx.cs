@@ -27,18 +27,24 @@ namespace FineUI.Pro.Examples.mobile.datalist
 
         private void LoadNextData()
         {
-            var dataIndex = Convert.ToInt32(DataList1.AttributeDataTag);
-            dataIndex++;
-
-            if (dataIndex <= 4)
+            int nextBatch = Convert.ToInt32(DataList1.AttributeDataTag) + 1;
+            if (nextBatch < 1 || nextBatch > 4)
             {
-                // 追加数据
-                DataList1.AppendData(GetDataByIndex(dataIndex));
-
-                DataList1.AttributeDataTag = dataIndex.ToString();
+                return;
             }
 
-            if (dataIndex == 4)
+            // Pro 追加时会重新显示整张列表。用原始数据恢复旧批次的图文，再追加本次加载的国家。
+            DataTable previousRows = GetDataByIndex(0);
+            for (int batch = 1; batch < nextBatch; batch++)
+            {
+                previousRows.Merge(GetDataByIndex(batch));
+            }
+            DataList1.DataSource = previousRows;
+            DataList1.DataBind();
+
+            DataList1.AppendData(GetDataByIndex(nextBatch));
+            DataList1.AttributeDataTag = nextBatch.ToString();
+            if (nextBatch == 4)
             {
                 btnMore.Enabled = false;
                 btnMore.Text = "全部加载完毕";
@@ -68,10 +74,12 @@ namespace FineUI.Pro.Examples.mobile.datalist
             DataRowView row = e.DataItem as DataRowView;
             e.Item.Value = row["Id"].ToString();
 
-            e.Item.TextRawHtml = new RawHtml(DATALIST_ITEM_TEMPLATE,
-                PageContext.ResolveUrl("~/res/icon/flag_" + row["Image"] + ".png"),
-                HttpUtility.HtmlEncode(row["Name"]),
-                HttpUtility.HtmlEncode(row["Desc"]));
+            e.Item.Text = row["Name"].ToString();
+            string imageUrl = PageContext.ResolveUrl("~/res/icon/flag_" + row["Image"] + ".png");
+            e.Item.Display = String.Format(DATALIST_ITEM_TEMPLATE,
+                HttpUtility.HtmlEncode(imageUrl),
+                HttpUtility.HtmlEncode(e.Item.Text),
+                HttpUtility.HtmlEncode(row["Desc"].ToString()));
         }
 
 

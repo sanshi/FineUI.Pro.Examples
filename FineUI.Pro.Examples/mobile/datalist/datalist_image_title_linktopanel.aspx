@@ -4,6 +4,7 @@
 <html>
 <head runat="server">
     <title></title>
+    <meta name="sourcefiles" content="~/Code/MobilePageBase.cs" />
     <%-- 将资源表达式放在独立容器内，保持 head 可追加控件，确保 FineUI 能插入公共脚本和样式。 --%>
     <asp:PlaceHolder runat="server">
         <link href="<%= PageContext.ResolveUrl("~/res/css/datalist.css") %>" rel="stylesheet" />
@@ -51,15 +52,16 @@
         F.ready(function() {
 
             F(dataList1).el.on('click', '.f-datalist-item-inner', function(event) {
-                var innerEl = this;
+                const item = F(dataList1).getItemData(this.closest('li[data-value]'));
+                if (!item) {
+                    return;
+                }
 
-                var text = Array.from(innerEl.querySelectorAll('.item-text')).map(element => element.textContent).join('');
-                var desc = Array.from(innerEl.querySelectorAll('.item-desc')).map(element => element.textContent).join('');
-                var imageUrl = innerEl.querySelector('.item-img')?.getAttribute('src');
-                F(toolbar2).setTitle(text);
-                F(label2).setValue(
-                    '<div style="text-align:center;margin-bottom:15px;"><img style="width:60px;" src="' + imageUrl + '"/></div>' +
-                    desc);
+                F(toolbar2).setTitle(item.text);
+                const imageUrl = F.htmlEncode(item.attrs.imageUrl);
+                const description = F.htmlEncode(item.attrs.description);
+                F(label2).setValue('<div style="text-align:center;margin-bottom:15px;"><img style="width:60px;" src="' + imageUrl +
+                    '"/></div>' + description);
 
 
                 F.slideLeft(panel1, panel2);

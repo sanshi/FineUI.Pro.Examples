@@ -31,14 +31,15 @@ namespace FineUI.Pro.Examples.mobile.datalist
             DataRowView row = e.DataItem as DataRowView;
             e.Item.Value = row["Id"].ToString();
 
-            string name = row["Name"].ToString();
 
-            e.Item.TextRawHtml = new RawHtml(DATALIST_ITEM_TEMPLATE, 
-                PageContext.ResolveUrl("~/res/icon/flag_" + row["Image"] + ".png"), 
-                HttpUtility.HtmlEncode(row["Name"]), 
-                HttpUtility.HtmlEncode(row["Desc"]));
+            e.Item.Text = row["Name"].ToString();
+            string imageUrl = PageContext.ResolveUrl("~/res/icon/flag_" + row["Image"] + ".png");
+            e.Item.Display = String.Format(DATALIST_ITEM_TEMPLATE,
+                HttpUtility.HtmlEncode(imageUrl),
+                HttpUtility.HtmlEncode(e.Item.Text),
+                HttpUtility.HtmlEncode(row["Desc"].ToString()));
 
-            e.Item.NavigateUrl = String.Format("http://baike.baidu.com/item/{0}", HttpUtility.UrlEncode(name));
+            e.Item.NavigateUrl = String.Format("http://baike.baidu.com/item/{0}", HttpUtility.UrlEncode(e.Item.Text));
             e.Item.Target = "_blank";
             e.Item.ShowArrow = true;
 

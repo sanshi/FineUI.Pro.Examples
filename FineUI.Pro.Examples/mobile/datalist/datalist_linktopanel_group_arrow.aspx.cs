@@ -34,31 +34,24 @@ namespace FineUI.Pro.Examples.mobile.datalist
             DataRowView row = e.DataItem as DataRowView;
             e.Item.Value = row["Id"].ToString();
 
-            string name = row["Name"].ToString();
+            e.Item.Text = row["Name"].ToString();
+            string imageUrl = PageContext.ResolveUrl("~/res/icon/flag_" + row["Image"] + ".png");
+            string description = row["Desc"].ToString();
             string groupName = row["Group"].ToString();
 
-            if (name == "中国")
-            {
-                // 列表项文本为可信 HTML，使用 TextRawHtml + new RawHtml(...) 原样输出（替代旧的内联 raw 标记写法）
-                e.Item.TextRawHtml = new RawHtml(DATALIST_ITEM_TEMPLATE_CHINA,
-                    PageContext.ResolveUrl("~/res/icon/flag_" + row["Image"] + ".png"),
-                    HttpUtility.HtmlEncode(row["Name"]),
-                    HttpUtility.HtmlEncode(row["Desc"]));
-            }
-            else
-            {
-                e.Item.TextRawHtml = new RawHtml(DATALIST_ITEM_TEMPLATE,
-                    PageContext.ResolveUrl("~/res/icon/flag_" + row["Image"] + ".png"),
-                    HttpUtility.HtmlEncode(row["Name"]),
-                    HttpUtility.HtmlEncode(row["Desc"]));
+            bool opensDetails = e.Item.Text != "中国";
+            string template = opensDetails ? DATALIST_ITEM_TEMPLATE : DATALIST_ITEM_TEMPLATE_CHINA;
+            e.Item.Display = String.Format(template,
+                HttpUtility.HtmlEncode(imageUrl),
+                HttpUtility.HtmlEncode(e.Item.Text),
+                HttpUtility.HtmlEncode(description));
 
+            if (opensDetails)
+            {
                 e.Item.NavigateUrl = "#";
-
-                // 属于欧洲的子项，显示右侧箭头
-                if (groupName == "欧洲")
-                {
-                    e.Item.ShowArrow = true;
-                }
+                e.Item.ShowArrow = groupName == "欧洲";
+                e.Item.Attributes["imageUrl"] = imageUrl;
+                e.Item.Attributes["description"] = description;
             }
 
         }

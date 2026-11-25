@@ -4,6 +4,7 @@
 <html>
 <head runat="server">
     <title></title>
+    <meta name="sourcefiles" content="~/Code/MobilePageBase.cs" />
     <%-- 将资源表达式放在独立容器内，保持 head 可追加控件，确保 FineUI 能插入公共脚本和样式。 --%>
     <asp:PlaceHolder runat="server">
         <link href="<%= PageContext.ResolveUrl("~/res/css/datalist.css") %>" rel="stylesheet" />
@@ -43,7 +44,7 @@
             <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>分批加载到末尾</h3>
             <ol>
                 <li>点击<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("btnMore").ClientID %>'
-                        title="加载更多...">加载更多...</strong>。<br />结果：本页读取下一批示例记录并追加到末尾，已经显示的项目继续保留。</li>
+                        title="加载更多...">加载更多...</strong>。<br />结果：后台从示例数据恢复已显示国家的图文，再将下一批国家追加到末尾。原有国旗和名称继续显示。</li>
                 <li>重复点击加载更多，直到本页数据批次全部读取。<br />结果：入口文字改为全部加载完毕，并变为不可用，不再重复追加同一批记录。</li>
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>

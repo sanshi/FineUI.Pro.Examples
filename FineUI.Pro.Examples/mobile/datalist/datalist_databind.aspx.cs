@@ -41,10 +41,12 @@ namespace FineUI.Pro.Examples.mobile.datalist
             DataRowView row = e.DataItem as DataRowView;
             e.Item.Value = row["Id"].ToString();
 
-            e.Item.TextRawHtml = new RawHtml(DATALIST_ITEM_TEMPLATE, 
-                PageContext.ResolveUrl("~/res/icon/flag_" + row["Image"] + ".png"), 
-                HttpUtility.HtmlEncode(row["Name"]), 
-                HttpUtility.HtmlEncode(row["Desc"]));
+            e.Item.Text = row["Name"].ToString();
+            string imageUrl = PageContext.ResolveUrl("~/res/icon/flag_" + row["Image"] + ".png");
+            e.Item.Display = String.Format(DATALIST_ITEM_TEMPLATE,
+                HttpUtility.HtmlEncode(imageUrl),
+                HttpUtility.HtmlEncode(e.Item.Text),
+                HttpUtility.HtmlEncode(row["Desc"].ToString()));
         }
 
 

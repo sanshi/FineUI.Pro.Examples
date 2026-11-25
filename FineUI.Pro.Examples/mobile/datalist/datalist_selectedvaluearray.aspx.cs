@@ -47,9 +47,11 @@ namespace FineUI.Pro.Examples.mobile.datalist
         {
             DataRowView row = e.DataItem as DataRowView;
 
-            e.Item.TextRawHtml = new RawHtml(DATALIST_SIMPLE_ITEM_TEMPLATE,
-                PageContext.ResolveUrl("~/res/icon/flag_" + row["Image"] + ".png"),
-                row["Name"]);
+            e.Item.Text = row["Name"].ToString();
+            string imageUrl = PageContext.ResolveUrl("~/res/icon/flag_" + row["Image"] + ".png");
+            e.Item.Display = String.Format(DATALIST_SIMPLE_ITEM_TEMPLATE,
+                HttpUtility.HtmlEncode(imageUrl),
+                HttpUtility.HtmlEncode(e.Item.Text));
         }
 
 
