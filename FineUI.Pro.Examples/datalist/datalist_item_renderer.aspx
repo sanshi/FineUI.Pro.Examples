@@ -37,7 +37,7 @@
             return '<strong>' + name + '</strong> · ' + status + '<br>' + summary;
         }
 
-        function onAppendProject() {
+        function onAppendProject(event) {
             F('<%= DataListProjects.ClientID %>').appendData([{
                 value: 'orders',
                 text: '订单复核',

@@ -34,7 +34,7 @@
             F('<%= TextBox3.ClientID %>').setValue(selected.attrs['data-description']);
         }
 
-        function onProjectInput() {
+        function onProjectInput(event) {
             // 改写标题后，原项目的编码和说明就不再对应当前输入。
             F('<%= TextBox2.ClientID %>').setValue('');
             F('<%= TextBox3.ClientID %>').setValue('');
