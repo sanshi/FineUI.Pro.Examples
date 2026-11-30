@@ -16,7 +16,7 @@
                 <f:RenderField DataField="Name" HeaderText="姓名" />
                 <f:RenderField ColumnID="Gender" HeaderText="性别" DataField="Gender" RendererFunction="renderGender" />
                 <f:RenderField DataField="EntranceYear" HeaderText="入学年份" />
-                <f:RenderField DataField="AtSchool" HeaderText="是否在校" RendererFunction="renderInverseCheck1" />
+                <f:RenderCheckField RenderAsStaticField="true" DataField="AtSchool" HeaderText="是否在校" />
                 <f:RenderField HeaderText="所学专业" DataField="Major" Width="150px" RendererFunction="renderTooltip2" />
                 <f:RenderField HeaderText="所学专业" DataField="Major" RendererFunction="renderMajor" Width="150px" />
                 <f:RenderField HeaderText="所学专业" DataField="Major" RendererFunction="renderMajorLink" ExpandUnusedSpace="true" MinWidth="150px" />
@@ -25,14 +25,6 @@
     </form>
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <script>
-        function renderInverseCheck1(value, params) {
-            var checked = String(value).toLowerCase() === 'false';
-            const icon = document.createElement('i');
-            icon.className = 'f-icon f-iconfont f-grid-static-checkbox';
-            icon.classList.toggle('f-checked', checked);
-            return icon;
-        }
-
         function renderTooltip2(value, params) {
             const label = document.createElement('span');
             label.textContent = value;

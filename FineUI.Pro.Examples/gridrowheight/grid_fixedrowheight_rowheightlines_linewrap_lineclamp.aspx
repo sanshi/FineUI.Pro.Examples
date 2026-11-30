@@ -29,7 +29,7 @@
                 <f:RenderField DataField="Name" HeaderText="姓名" />
                 <f:RenderField ColumnID="Gender" HeaderText="性别" DataField="Gender" RendererFunction="renderGender" />
                 <f:RenderField DataField="EntranceYear" HeaderText="入学年份" />
-                <f:RenderField DataField="AtSchool" HeaderText="是否在校" RendererFunction="renderInverseCheck1" />
+                <f:RenderCheckField RenderAsStaticField="true" DataField="AtSchool" HeaderText="是否在校" />
                 <f:RenderField ColumnID="Major" HeaderText="所学专业" ExpandUnusedSpace="true" MinWidth="150px" DataField="Major" RendererFunction="renderMajor" />
                 <f:RenderField ColumnID="Desc" Width="400px" DataField="Desc" HeaderText="个人简介" />
                 <f:RenderField ColumnID="Group" HeaderText="分组" DataField="Group" RendererFunction="renderGroup" />
@@ -85,16 +85,6 @@
         </table>
     </form>
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
-    <script>
-        function renderInverseCheck1(value, params) {
-            var checked = String(value).toLowerCase() === 'false';
-            const icon = document.createElement('i');
-            icon.className = 'f-icon f-iconfont f-grid-static-checkbox';
-            icon.classList.toggle('f-checked', checked);
-            return icon;
-        }
-
-    </script>
     <template id="example-description">
         <section aria-label="页面描述">
             <p>用固定行高显示记录，长文字在统一高度内换行，超过三行的文字省略。</p>

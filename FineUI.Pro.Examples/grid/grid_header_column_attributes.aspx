@@ -22,7 +22,7 @@
                 <f:RenderField ColumnID="Name" DataField="Name" HeaderText="姓名" />
                 <f:RenderField ColumnID="Gender" HeaderText="性别" DataField="Gender" RendererFunction="renderGender" />
                 <f:RenderField DataField="EntranceYear" HeaderText="入学年份" />
-                <f:RenderField DataField="AtSchool" HeaderText="是否在校" RendererFunction="renderInverseCheck1" />
+                <f:RenderCheckField RenderAsStaticField="true" DataField="AtSchool" HeaderText="是否在校" />
                 <f:RenderField ColumnID="Major" HeaderText="所学专业" ExpandUnusedSpace="true" MinWidth="150px" DataField="Major" RendererFunction="renderMajor" />
                 <%--<f:RenderField ColumnID="Group" HeaderText="分组" DataField="Group" RendererFunction="renderGroup" />--%>
                 <f:RenderField DataField="LogTime" HeaderText="注册日期" FieldType="Date" Renderer="Date" RendererArgument="yyyy-MM-dd" />
@@ -31,16 +31,6 @@
 
     </form>
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
-    <script>
-        function renderInverseCheck1(value, params) {
-            var checked = String(value).toLowerCase() === 'false';
-            const icon = document.createElement('i');
-            icon.className = 'f-icon f-iconfont f-grid-static-checkbox';
-            icon.classList.toggle('f-checked', checked);
-            return icon;
-        }
-
-    </script>
     <template id="example-description">
         <section aria-label="页面描述">
             <p>给指定列标题增加自定义属性，再通过 CSS 单独设置表头样式。</p>
