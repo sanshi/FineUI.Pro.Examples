@@ -70,10 +70,7 @@
         var toolRowDensityClientID = '<%= toolRowDensity.ClientID %>';
 
         function onRowDensityChange(event) {
-            var menuCheckBoxCmp = this;
-            var selectedRowDensity = menuCheckBoxCmp.el.attr('data-tag');
-
-            F(Grid1ClientID).setRowDensity(selectedRowDensity);
+            F(Grid1ClientID).setRowDensity(this.getAttr('data-tag'));
         }
 
     </script>
