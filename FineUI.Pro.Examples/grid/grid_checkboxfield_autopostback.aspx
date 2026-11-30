@@ -32,6 +32,9 @@
                     </Commands>
                 </f:RenderField>
             </Columns>
+            <Listeners>
+                <f:Listener Event="checkfieldchange" Handler="onGridCheckFieldChange" />
+            </Listeners>
         </f:Grid>
         <br />
         <f:Button ID="Button1" runat="server" Text="选中行复选框的状态" ClickHandler="onReadCheckStatesClick">
@@ -43,9 +46,16 @@
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid-extra.js") %>"></script>
     <script>
-        F.ready(function() {
-            bindGridCheckChange(F('<%= Grid1.ClientID %>'), 'CheckBoxField2');
-        });
+        function onGridCheckFieldChange(event, rowId, columnId, checked) {
+            if (columnId !== 'CheckBoxField2') {
+                return;
+            }
+            F.customEvent('GridCheckChanged', {
+                rowId: rowId,
+                columnId: columnId,
+                isChecked: checked
+            });
+        }
 
         function onReadCheckStatesClick(event) {
             var grid = F('<%= Grid1.ClientID %>');
@@ -61,11 +71,13 @@
             <p>在可编辑复选框改变后主动回发，把当前行及新的勾选状态交给后台处理。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>切换复选框并读取新状态</h3>
             <ul>
-                <li>先选中<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>'
-                        title="表格">表格</strong>的一行，再点击该行可编辑的是否在校复选框。<br />结果：复选框先在浏览器切换，本页脚本再提交行标识及新状态；后台提示对应行的信息和当前勾选状态。</li>
+                <li>点击<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>'
+                        title="表格">表格</strong>中一行可勾选的是否在校复选框。<br />结果：复选框先在浏览器切换，本页脚本再提交行标识及新状态；后台提示对应行的信息和当前勾选状态。</li>
             </ul>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
+                <li><code>checkfieldchange</code>（<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>'
+                        title="表格">表格</strong>）：用户勾选或取消时，将行标识和新的勾选状态交给回发处理函数。</li>
                 <li><code>F.customEvent</code>（<strong>页面脚本</strong>，作用于<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>'
                         title="表格">表格</strong>）：本页在复选框改变后主动提交当前行的数据；后台按本轮参数处理，不依靠首次绑定值。</li>

@@ -36,6 +36,7 @@
             </Columns>
             <Listeners>
                 <f:Listener Event="rowcommand" Handler="onGrid1RowCommand" />
+                <f:Listener Event="checkfieldchange" Handler="onGridCheckFieldChange" />
             </Listeners>
         </f:Grid>
         <br />
@@ -58,27 +59,25 @@
             });
         }
 
-        F.ready(function() {
-            var grid = F('<%= Grid1.ClientID %>');
-            var checkboxSelector = '.f-grid-cell-CheckBoxField1 .f-grid-checkbox';
+        function getRowLevel(rowEl) {
+            // 地区名称前每一级占一个图标，例如安徽省有两个、合肥市有三个。
+            return rowEl.querySelectorAll('.f-grid-cell-Name .f-grid-cell-text > .f-smtree-icon').length;
+        }
 
-            function getRowLevel(rowEl) {
-                // 地区名称前每一级占一个图标，例如安徽省有两个、合肥市有三个。
-                return rowEl.querySelectorAll('.f-grid-cell-Name .f-grid-cell-text > .f-smtree-icon').length;
+        function onGridCheckFieldChange(event, rowId, columnId, checked) {
+            if (columnId !== 'CheckBoxField1') {
+                return;
             }
-            grid.el.on('click', checkboxSelector, function(event) {
-                var rowEl = this.closest('.f-grid-row');
-                var rowLevel = getRowLevel(rowEl);
-                var isChecked = grid.getRowData(rowEl).values.CheckBoxField1;
-                var childRowIDs = [];
-                var nextRowEl = rowEl.nextElementSibling;
-                while (nextRowEl && getRowLevel(nextRowEl) > rowLevel) {
-                    childRowIDs.push(grid.getRowData(nextRowEl).id);
-                    nextRowEl = nextRowEl.nextElementSibling;
-                }
-                setGridCheckColumns(grid, childRowIDs, ['CheckBoxField1'], isChecked);
-            });
-        });
+            const parentRow = this.getRowEl(rowId)[0];
+            const parentLevel = getRowLevel(parentRow);
+
+            // 折叠的子行仍在表格中；遇到同级或上级行即到达这个分支的末尾。
+            let childRow = parentRow.nextElementSibling;
+            while (childRow && getRowLevel(childRow) > parentLevel) {
+                setGridCheckColumns(this, [this.getRowId(childRow)], [columnId], checked);
+                childRow = childRow.nextElementSibling;
+            }
+        }
 
     </script>
     <template id="example-description">
@@ -97,6 +96,8 @@
             </ul>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
+                <li><code>checkfieldchange</code>（<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>'
+                        title="表格">表格</strong>）：按用户刚切换的行、列和勾选状态更新下级记录。</li>
                 <li><code>updateCellValue</code>（<strong>正文复选框与父子级联处理</strong>，作用于<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>'
                         title="表格">表格</strong>）：按层级确定当前父行的后代范围，再更新实际复选框值；不只改变可见图标。</li>

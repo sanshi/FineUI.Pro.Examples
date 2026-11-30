@@ -24,6 +24,7 @@
             </Columns>
             <Listeners>
                 <f:Listener Event="dataload" Handler="onGridDataLoad" />
+                <f:Listener Event="checkfieldchange" Handler="onGridCheckFieldChange" />
             </Listeners>
         </f:Grid>
         <br />
@@ -50,39 +51,34 @@
             this.mergeColumns(['GroupB']);
         }
 
-        var gridClientID = '<%= Grid1.ClientID %>';
+        function onGridCheckFieldChange(event, rowId, columnId, checked) {
+            if (columnId !== 'CheckBoxField1' || !checked) {
+                return;
+            }
 
-        F.ready(function() {
-            var grid = F(gridClientID);
-            grid.el.on('click', '.f-grid-cell-CheckBoxField1 .f-grid-checkbox', function(event) {
-                var checkboxEl = this;
-                var row = checkboxEl?.closest('.f-grid-row');
-                var rowData = grid.getRowData(row);
-                if (!rowData.values.CheckBoxField1) {
-                    return;
-                }
-                var group = rowData.values.GroupB;
+            const grid = this;
+            const currentRow = grid.getRowEl(rowId)[0];
+            const group = grid.getRowData(rowId).values.GroupB;
 
-                // 只取消相邻同组的行，保留其它分组的选择；更新后行数据也保存最新状态。
-                function uncheckRow(nextRow) {
-                    var data = grid.getRowData(nextRow);
-                    if (data.values.GroupB !== group) {
-                        return false;
-                    }
-                    setGridCheckColumns(grid, [data.id], ['CheckBoxField1'], false);
-                    return true;
+            // 只清除当前合并区域。两段不相邻的记录即使分组名称相同，也各自保留选择。
+            function uncheckInGroup(rowEl) {
+                const row = grid.getRowData(rowEl);
+                if (row.values.GroupB !== group) {
+                    return false;
                 }
+                setGridCheckColumns(grid, [row.id], [columnId], false);
+                return true;
+            }
 
-                var nextRow = row?.previousElementSibling;
-                while (nextRow && uncheckRow(nextRow)) {
-                    nextRow = nextRow?.previousElementSibling;
-                }
-                nextRow = row?.nextElementSibling;
-                while (nextRow && uncheckRow(nextRow)) {
-                    nextRow = nextRow?.nextElementSibling;
-                }
-            });
-        });
+            let previous = currentRow.previousElementSibling;
+            while (previous && uncheckInGroup(previous)) {
+                previous = previous.previousElementSibling;
+            }
+            let next = currentRow.nextElementSibling;
+            while (next && uncheckInGroup(next)) {
+                next = next.nextElementSibling;
+            }
+        }
 
     </script>
     <template id="example-description">
@@ -98,6 +94,8 @@
             <p>注：同一分组的复选框只能选中一个。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
+                <li><code>checkfieldchange</code>（<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>'
+                        title="表格">表格</strong>）：勾选一行后，按被操作的列清除同一合并组其它行的勾选。</li>
                 <li><code>mergeColumns</code>（<strong>页面合并脚本</strong>，作用于<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>' title="表格">表格</strong>）：只合并用于识别互斥范围的 GroupB 列。</li>
                 <li><code>updateCellValue</code>（<strong>页面合并脚本</strong>，作用于<strong class="example-control-reference"

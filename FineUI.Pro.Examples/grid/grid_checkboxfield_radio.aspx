@@ -28,6 +28,9 @@
                 <f:RenderCheckField ColumnID="CheckBoxField2" RenderAsStaticField="false" HeaderText="是否在校2" DisplayType="Switch" />
                 <f:RenderCheckField PreciseClick="true" ColumnID="CheckBoxField3" RenderAsStaticField="false" HeaderText="是否在校3" DisplayType="Radio" />
             </Columns>
+            <Listeners>
+                <f:Listener Event="checkfieldchange" Handler="onGridCheckFieldChange" />
+            </Listeners>
         </f:Grid>
         <br />
         <br />
@@ -48,26 +51,21 @@
             return false;
         }
 
-        var grid1ClientID = '<%= Grid1.ClientID %>';
+        function onGridCheckFieldChange(event, rowId, columnId, checked) {
+            if (!checked) {
+                return;
+            }
 
-        F.ready(function() {
-            var grid = F(grid1ClientID);
-            grid.el.on('click', '.f-grid-checkboxfield .f-grid-checkbox', function(event) {
-                var checkboxEl = this;
-                var columnId = checkboxEl?.closest('.f-grid-cell')?.getAttribute('data-columnid');
-                var rowData = grid.getRowData(checkboxEl?.closest('.f-grid-row'));
-                if (!rowData.values[columnId]) {
-                    return;
+            // 同一列只保留刚勾选的行。程序清除其它行时不会再触发勾选事件。
+            const otherRowIds = [];
+            for (const row of Array.from(this.getRowEls())) {
+                const otherId = this.getRowId(row);
+                if (otherId !== rowId) {
+                    otherRowIds.push(otherId);
                 }
-                var currentRowId = rowData.id;
-                const otherRowIDs = Array.from(grid.getRowEls(), function(row) {
-                    return grid.getRowData(row).id;
-                }).filter(function(rowId) {
-                    return rowId !== currentRowId;
-                });
-                setGridCheckColumns(grid, otherRowIDs, [columnId], false);
-            });
-        });
+            }
+            setGridCheckColumns(this, otherRowIds, [columnId], false);
+        }
 
     </script>
     <template id="example-description">
@@ -76,13 +74,14 @@
             <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>对照三种正文选择方式</h3>
             <ul>
                 <li>分别切换<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>'
-                        title="表格">表格</strong>中是否在校2、<strong>是否在校3</strong>、是否在校4的控件。<br />结果：三列分别以普通复选框、开关和单选框显示；单选框列在选择另一行时替换原先选中项，其他类型按各自勾选状态切换。</li>
+                        title="表格">表格</strong>中可勾选的是否在校1、是否在校2、是否在校3。<br />结果：三列分别以普通复选框、开关和单选框显示；在任一列依次勾选两行，该列只保留第二行的勾选，其它列的状态保持原值。</li>
             </ul>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
+                <li><code>checkfieldchange</code>（<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>'
+                        title="表格">表格</strong>）：勾选一行后，清除同一列其它行的勾选。</li>
                 <li><code>DisplayType</code>（<strong>可修改的复选框列</strong>，位于<strong class="example-control-reference"
-                        data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>' title="表格">表格</strong>）：可编辑列分别使用
-                    Default、Switch、Radio；外观及单选切换行为按各列配置区分。</li>
+                        data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>' title="表格">表格</strong>）：三个可勾选列分别显示复选框、开关和单选框。</li>
             </ul>
         </section>
     </template>

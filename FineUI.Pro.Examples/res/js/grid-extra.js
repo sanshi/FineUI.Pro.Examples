@@ -81,28 +81,6 @@ function setSelectedCheckColumns(gridId, columnIds, isChecked) {
     setGridCheckColumns(grid, grid.getSelectedRows(), columnIds, isChecked);
 }
 
-// 框架先切换复选框，再把当前状态交给后台；点击禁用的单元格不触发自定义回发。
-function bindGridCheckChange(grid, columnId) {
-    grid.el.on('click', '.f-grid-cell-' + columnId + ' .f-grid-checkbox', function (event) {
-        var checkboxEl = this;
-        // 同列标识符可能出现在嵌套表格中；父表格不能替子表格提交状态。
-        if (checkboxEl.closest('.f-grid') !== grid.el[0]) {
-            return;
-        }
-        const row = checkboxEl.closest('.f-grid-row');
-        const disabled = checkboxEl.closest('.f-state-disabled');
-        if (disabled && disabled !== row && row.contains(disabled)) {
-            return;
-        }
-        var rowData = grid.getRowData(row);
-        F.customEvent('GridCheckChanged', {
-            rowId: rowData.id,
-            columnId: columnId,
-            isChecked: rowData.values[columnId]
-        });
-    });
-}
-
 // 在普通渲染列中创建原生输入框。名称包含表格、行 ID 和输入框 ID，
 // 例如 Grid1_101_tbxGroupName，回发时即使行被排序，也能准确取得这一行的输入值。
 function getGridInputName(params, inputId) {
