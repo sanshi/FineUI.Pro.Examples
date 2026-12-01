@@ -5,8 +5,13 @@
 <html>
 <head runat="server">
     <title></title>
-
-
+    <style>
+        /* 用分组图标撑高数据行，让同一行文字靠上对齐的效果清晰可见。 */
+        .f-grid-cell-Group img.f-grid-imagefield {
+            width: 48px;
+            height: 48px;
+        }
+    </style>
 </head>
 <body>
     <form id="form1" runat="server">
@@ -20,7 +25,7 @@
                 <f:RenderField DataField="EntranceYear" HeaderText="入学年份" />
                 <f:RenderCheckField RenderAsStaticField="true" DataField="AtSchool" HeaderText="是否在校" />
                 <f:RenderField ColumnID="Major" HeaderText="所学专业" ExpandUnusedSpace="true" MinWidth="150px" DataField="Major" RendererFunction="renderMajor" />
-                <f:RenderField ColumnID="Group" Width="150px" HeaderText="分组" DataField="Group" RendererFunction="renderSizedImage1" />
+                <f:RenderField ColumnID="Group" Width="150px" HeaderText="分组" DataField="Group" RendererFunction="renderGroup" />
                 <f:RenderField DataField="LogTime" HeaderText="注册日期" FieldType="Date" Renderer="Date" RendererArgument="yyyy-MM-dd" />
             </Columns>
         </f:Grid>
@@ -28,15 +33,6 @@
         <br />
     </form>
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
-    <script>
-        function renderSizedImage1(value, params) {
-            return renderGroup(value, params).css({
-                width: '48px',
-                height: '48px'
-            });
-        }
-
-    </script>
     <template id="example-description">
         <section aria-label="页面描述">
             <p>让不同行高中的单元格内容垂直靠上排列。</p>
