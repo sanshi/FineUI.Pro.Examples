@@ -15,7 +15,7 @@
             <Columns>
                 <f:RowNumberField />
                 <f:RenderField ColumnID="Name" Width="200px" DataField="Name" HeaderText="姓名" EnableFilter="true">
-                    <Filter EnableMultiConditions="true" MatcherDefault="any">
+                    <Filter>
                         <Operator>
                             <f:DropDownList runat="server">
                                 <f:ListItem Text="等于" Value="equal" />
@@ -37,7 +37,7 @@
                     </Filter>
                 </f:RenderField>
                 <f:RenderField ColumnID="EntranceYear" Width="200px" DataField="EntranceYear" HeaderText="入学年份" EnableFilter="true">
-                    <Filter EnableMultiConditions="true">
+                    <Filter>
                         <Operator>
                             <f:DropDownList runat="server">
                                 <f:ListItem Text="大于" Value="greater" Selected="true" />
@@ -84,7 +84,7 @@
                 </f:RenderField>
                 <f:RenderField ColumnID="LogTime" Width="200px" DataField="LogTime" HeaderText="注册日期" EnableFilter="true" FieldType="Date" Renderer="Date"
                     RendererArgument="yyyy-MM-dd">
-                    <Filter EnableMultiConditions="true">
+                    <Filter>
                         <Operator>
                             <f:DropDownList ID="DropDownList3" runat="server">
                                 <f:ListItem Text="大于" Value="greater" Selected="true" />

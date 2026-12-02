@@ -17,7 +17,7 @@
                 <f:RenderField ColumnID="Name" DataField="Name" HeaderText="姓名" />
                 <f:RenderField ColumnID="Gender" HeaderText="性别" DataField="Gender" RendererFunction="renderGender" />
                 <f:RenderField ColumnID="EntranceYear" Width="200px" DataField="EntranceYear" HeaderText="入学年份" EnableFilter="true">
-                    <Filter EnableMultiConditions="true">
+                    <Filter>
                         <Operator>
                             <f:DropDownList ID="DropDownList1" runat="server">
                                 <f:ListItem Text="大于" Value="greater" Selected="true" />
@@ -35,7 +35,7 @@
                 <f:RenderField ColumnID="Group" HeaderText="分组" DataField="Group" RendererFunction="renderGroup" />
                 <f:RenderField ColumnID="LogTime" Width="200px" DataField="LogTime" HeaderText="注册日期" EnableFilter="true" FieldType="Date" Renderer="Date"
                     RendererArgument="yyyy-MM-dd">
-                    <Filter EnableMultiConditions="true">
+                    <Filter>
                         <Operator>
                             <f:DropDownList ID="DropDownList2" runat="server">
                                 <f:ListItem Text="大于" Value="greater" Selected="true" />
