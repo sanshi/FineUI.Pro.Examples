@@ -627,23 +627,23 @@
 			</TreeNode>
 			<TreeNode Text="表单中的多行按钮" NavigateUrl="~/formlayout/layout_multiline_buttons.aspx">
 			</TreeNode>
-			<TreeNode Text="标签与字段布局">
-				<TreeNode Text="更新标签和必填项" NavigateUrl="~/form/form_update_label.aspx">
-				</TreeNode>
-				<TreeNode Text="自定义标签宽度和位置" NavigateUrl="~/form/form_labelwidth.aspx">
-				</TreeNode>
-				<TreeNode Text="标签换行" NavigateUrl="~/form/form_longlabel.aspx">
-				</TreeNode>
-				<TreeNode Text="ColumnWidths混合使用百分比和固定宽度" NavigateUrl="~/form/form_columnwidths.aspx">
-				</TreeNode>
-				<TreeNode Text="红色星号的显示位置" NavigateUrl="~/form/redstarposition.aspx">
-				</TreeNode>
-				<TreeNode Text="表单字段前缀和后缀" NavigateUrl="~/form/form_prefix_suffix.aspx">
-				</TreeNode>
-				<TreeNode Text="表单字段的Label样式" NavigateUrl="~/other/field_label_style.aspx">
-				</TreeNode>
-			</TreeNode>
 			<TreeNode Text="表单居中显示" NavigateUrl="~/other/login_center.aspx">
+			</TreeNode>
+		</TreeNode>
+		<TreeNode Text="标签与字段布局">
+			<TreeNode Text="更新标签和必填项" NavigateUrl="~/form/form_update_label.aspx">
+			</TreeNode>
+			<TreeNode Text="自定义标签宽度和位置" NavigateUrl="~/form/form_labelwidth.aspx">
+			</TreeNode>
+			<TreeNode Text="标签换行" NavigateUrl="~/form/form_longlabel.aspx">
+			</TreeNode>
+			<TreeNode Text="ColumnWidths混合使用百分比和固定宽度" NavigateUrl="~/form/form_columnwidths.aspx">
+			</TreeNode>
+			<TreeNode Text="红色星号的显示位置" NavigateUrl="~/form/redstarposition.aspx">
+			</TreeNode>
+			<TreeNode Text="表单字段前缀和后缀" NavigateUrl="~/form/form_prefix_suffix.aspx">
+			</TreeNode>
+			<TreeNode Text="表单字段的Label样式" NavigateUrl="~/other/field_label_style.aspx">
 			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="表单操作">
