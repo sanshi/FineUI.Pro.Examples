@@ -23,8 +23,8 @@
             </Listeners>
         </f:Grid>
         <br />
-        <f:Button ID="btnSaveDirectory" runat="server" Text="保存目录" CssClass="marginr" ClickHandler="saveDirectory" />
-        <f:Button ID="btnRefresh" runat="server" Text="刷新目录" ClickHandler="refreshDirectory" />
+        <f:Button ID="btnSaveDirectory" runat="server" Text="保存目录" CssClass="marginr" ClickHandler="onSaveDirectoryClick" />
+        <f:Button ID="btnRefresh" runat="server" Text="刷新目录" ClickHandler="onRefreshDirectoryClick" />
         <p id="rowSortResult" aria-live="polite">等待调整目录顺序。</p>
     </form>
 
@@ -36,11 +36,11 @@
             document.getElementById('rowSortResult').textContent = source + ' 已在 ' + parent + ' 内调整顺序。';
         }
 
-        function saveDirectory() {
+        function onSaveDirectoryClick(event) {
             F.customEvent('SaveDirectory', { rows: readDirectoryOrder(F('<%= Grid1.ClientID %>')) });
         }
 
-        function refreshDirectory() {
+        function onRefreshDirectoryClick(event) {
             window.location.reload();
         }
     </script>

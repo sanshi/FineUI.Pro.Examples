@@ -21,15 +21,15 @@
                     </f:TreeNode>
                 </f:TreeNode>
             </Nodes>
+            <Listeners>
+                <f:Listener Event="beforenodemove" Handler="onBeforeNodeMove" />
+            </Listeners>
         </f:Tree>
     </form>
     <script>
-        F.ready(function () {
-            const tree = F('<%= Tree1.ClientID %>');
-            tree.on('beforenodemove', function (event, id, targetId, position, oldParentId, newParentId) {
-                return id !== 'zhumadian' && oldParentId === newParentId;
-            });
-        });
+        function onBeforeNodeMove(event, id, targetId, position, oldParentId, newParentId) {
+            return id !== 'zhumadian' && oldParentId === newParentId;
+        }
     </script>
     <template id="example-description">
         <section aria-label="页面描述">

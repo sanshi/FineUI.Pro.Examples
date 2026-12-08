@@ -21,18 +21,20 @@
                     </f:TreeNode>
                 </f:TreeNode>
             </Nodes>
+            <Listeners>
+                <f:Listener Event="beforenodeedit" Handler="onBeforeNodeEdit" />
+                <f:Listener Event="beforenodetextchange" Handler="onBeforeNodeTextChange" />
+            </Listeners>
         </f:Tree>
     </form>
     <script>
-        F.ready(function () {
-            const tree = F('<%= Tree1.ClientID %>');
-            tree.on('beforenodeedit', function (event, id) {
-                return id !== 'china';
-            });
-            tree.on('beforenodetextchange', function (event, id, previous, text) {
-                return text.trim().length > 0 && text.length <= 12;
-            });
-        });
+        function onBeforeNodeEdit(event, id) {
+            return id !== 'china';
+        }
+
+        function onBeforeNodeTextChange(event, id, previous, text) {
+            return text.trim().length > 0 && text.length <= 12;
+        }
     </script>
     <template id="example-description">
         <section aria-label="页面描述">

@@ -30,15 +30,15 @@
             </Columns>
         </f:Grid>
         <br />
-        <f:Button ID="btnUndoFill" Text="撤销填充" ClickHandler="undoFill" CssClass="marginr" runat="server" />
-        <f:Button ID="btnRedoFill" Text="重做填充" ClickHandler="redoFill" runat="server" />
+        <f:Button ID="btnUndoFill" Text="撤销填充" ClickHandler="onUndoFillClick" CssClass="marginr" runat="server" />
+        <f:Button ID="btnRedoFill" Text="重做填充" ClickHandler="onRedoFillClick" runat="server" />
     </form>
     <script>
-        function undoFill() {
+        function onUndoFillClick(event) {
             F('<%= Grid1.ClientID %>').undoCellPaste();
         }
 
-        function redoFill() {
+        function onRedoFillClick(event) {
             F('<%= Grid1.ClientID %>').redoCellPaste();
         }
     </script>

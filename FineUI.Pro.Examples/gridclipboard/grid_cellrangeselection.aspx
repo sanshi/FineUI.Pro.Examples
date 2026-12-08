@@ -19,35 +19,35 @@
                 <f:RenderField ColumnID="Remark" DataField="Remark" HeaderText="备注" Width="200px" />
                 <f:RenderField ColumnID="Warehouse" DataField="Warehouse" HeaderText="仓库" Width="130px" />
             </Columns>
+            <Listeners>
+                <f:Listener Event="cellrangechange" Handler="onCellRangeChange" />
+            </Listeners>
         </f:Grid>
         <p id="selectionResult" aria-live="polite">尚未选择单元格。</p>
     </form>
     <script>
-        F.ready(function () {
-            const grid = F('<%= Grid1.ClientID %>');
+        function onCellRangeChange(event) {
             const result = document.getElementById('selectionResult');
             const titles = { Code: '编号', Quantity: '数量', Amount: '金额', Remark: '备注', Warehouse: '仓库' };
+            const selected = [];
 
-            grid.on('cellrangechange', function () {
-                const selected = [];
-                for (const range of grid.getSelectedCellRanges()) {
-                    for (const rowId of range.rowIds) {
-                        for (const columnId of range.columnIds) {
-                            selected.push(rowId + ' / ' + titles[columnId]);
-                        }
+            for (const range of this.getSelectedCellRanges()) {
+                for (const rowId of range.rowIds) {
+                    for (const columnId of range.columnIds) {
+                        selected.push(rowId + ' / ' + titles[columnId]);
                     }
                 }
+            }
 
-                if (!selected.length) {
-                    result.textContent = '尚未选择单元格。';
-                    return;
-                }
+            if (!selected.length) {
+                result.textContent = '尚未选择单元格。';
+                return;
+            }
 
-                const anchor = grid.getSelectedCell();
-                result.textContent = '起选格：' + anchor[0] + ' / ' + titles[anchor[1]] +
-                    '。已选 ' + selected.length + ' 格：' + selected.join('、') + '。';
-            });
-        });
+            const anchor = this.getSelectedCell();
+            result.textContent = '起选格：' + anchor[0] + ' / ' + titles[anchor[1]] +
+                '。已选 ' + selected.length + ' 格：' + selected.join('、') + '。';
+        }
     </script>
     <template id="example-description">
         <section aria-label="页面描述">
@@ -60,7 +60,7 @@
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
                 <li><code>EnableCellRangeSelection</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单明细">订单明细</strong>）：初始为 <code>true</code>，可从当前格扩展连续矩形。</li>
-                <li><code>cellrangechange</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单明细">订单明细</strong>）：选区改变时在浏览器更新下方的单元格清单。</li>
+                <li><code>cellrangechange</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单明细">订单明细</strong>）：绑定到 <code>onCellRangeChange</code>，选区改变时在浏览器更新下方的单元格清单。</li>
             </ul>
         </section>
     </template>

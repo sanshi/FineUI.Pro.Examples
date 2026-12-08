@@ -22,9 +22,12 @@
                     </f:TreeNode>
                 </f:TreeNode>
             </Nodes>
+            <Listeners>
+                <f:Listener Event="beforenodemove" Handler="onBeforeSavedNodeMove" />
+            </Listeners>
         </f:Tree>
         <br />
-        <f:Button ID="btnSave" Text="保存修改" runat="server" EnablePostBack="false" />
+        <f:Button ID="btnSave" Text="保存修改" runat="server" ClickHandler="onSaveTreeClick" />
         <div role="status">
             <f:Label ID="labResult" EncodeText="true" runat="server" />
         </div>
@@ -35,7 +38,7 @@
         F.ready(function () {
             const tree = F('<%= Tree1.ClientID %>');
             const state = JSON.parse(document.getElementById("savedTreeState").textContent);
-            window.completeTreeSave = bindTreeSave(tree, F('<%= btnSave.ClientID %>'), F('<%= labResult.ClientID %>'), state, function (changes, version, complete) {
+            window.completeTreeSave = prepareTreeSave(tree, F('<%= btnSave.ClientID %>'), F('<%= labResult.ClientID %>'), state, function (changes, version, complete) {
                 F.doPostBack({
                     eventName: 'SaveTreeChanges',
                     eventArgument: { version: version },

@@ -23,29 +23,28 @@
             </Nodes>
         </f:Tree>
         <br />
-        <f:Button ID="btnRead" Text="读取修改" runat="server" EnablePostBack="false" CssClass="marginr" />
-        <f:Button ID="btnAccept" Text="接受修改" runat="server" EnablePostBack="false" CssClass="marginr" />
-        <f:Button ID="btnReject" Text="撤销修改" runat="server" EnablePostBack="false" />
+        <f:Button ID="btnRead" Text="读取修改" runat="server" CssClass="marginr" ClickHandler="onReadChangesClick" />
+        <f:Button ID="btnAccept" Text="接受修改" runat="server" CssClass="marginr" ClickHandler="onAcceptChangesClick" />
+        <f:Button ID="btnReject" Text="撤销修改" runat="server" ClickHandler="onRejectChangesClick" />
         <div role="status">
             <f:Label ID="labResult" EncodeText="true" runat="server" />
         </div>
     </form>
     <script>
-        F.ready(function () {
-            const tree = F('<%= Tree1.ClientID %>');
-            const result = F('<%= labResult.ClientID %>');
-            F('<%= btnRead.ClientID %>').on('click', function () {
-                result.setText(JSON.stringify(tree.getModifiedData()));
-            });
-            F('<%= btnAccept.ClientID %>').on('click', function () {
-                tree.commitChanges();
-                result.setText('已接受修改');
-            });
-            F('<%= btnReject.ClientID %>').on('click', function () {
-                tree.rejectChanges();
-                result.setText('已撤销修改');
-            });
-        });
+        function onReadChangesClick(event) {
+            const changes = F('<%= Tree1.ClientID %>').getModifiedData();
+            F('<%= labResult.ClientID %>').setText(JSON.stringify(changes));
+        }
+
+        function onAcceptChangesClick(event) {
+            F('<%= Tree1.ClientID %>').commitChanges();
+            F('<%= labResult.ClientID %>').setText('已接受修改');
+        }
+
+        function onRejectChangesClick(event) {
+            F('<%= Tree1.ClientID %>').rejectChanges();
+            F('<%= labResult.ClientID %>').setText('已撤销修改');
+        }
     </script>
     <template id="example-description">
         <section aria-label="页面描述">

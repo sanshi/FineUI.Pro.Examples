@@ -23,24 +23,28 @@
                 <f:RenderField ColumnID="Remark" DataField="Remark" HeaderText="备注" Width="150px" EnableColumnEdit="false" />
                 <f:RenderField ColumnID="Status" DataField="Status" HeaderText="状态" Width="120px" />
             </Columns>
+            <Listeners>
+                <f:Listener Event="afteredit" Handler="onFillAfterEdit" />
+            </Listeners>
         </f:Grid>
         <br />
         <f:Label ID="labResult" Text="填充记录：等待操作。" runat="server" />
     </form>
     <script>
-        F.ready(function () {
-            let notifications = 0;
+        let notifications = 0;
+
+        function onFillAfterEdit(event, value, params) {
             const actions = { fill: '向下填充', undoFill: '撤销填充', redoFill: '重做填充' };
-            // 一次仓库调整可能写入多格，按整批通知计数，并从 changes 读取实际变动格数。
-            F('<%= Grid1.ClientID %>').on('afteredit', function (event, value, params) {
-                const action = actions[params.source];
-                if (action) {
-                    notifications++;
-                    const message = '填充记录：第 ' + notifications + ' 次通知，' + action + '更新 ' + params.changes.length + ' 个单元格。';
-                    F('<%= labResult.ClientID %>').setText(message);
-                }
-            });
-        });
+            const action = actions[params.source];
+            if (!action) {
+                return;
+            }
+
+            // 一次仓库调整可能写入多格。按批次计数，再从 changes 读取实际变动格数。
+            notifications++;
+            const message = '填充记录：第 ' + notifications + ' 次通知，' + action + '更新 ' + params.changes.length + ' 个单元格。';
+            F('<%= labResult.ClientID %>').setText(message);
+        }
     </script>
 
     <template id="example-description">
