@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html>
 <head runat="server">
-    <title>选择与清空</title>
+    <title>列表选择模式</title>
 </head>
 <body>
     <form id="form1" runat="server">

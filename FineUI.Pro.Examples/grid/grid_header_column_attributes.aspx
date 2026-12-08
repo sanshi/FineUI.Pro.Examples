@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html>
 <head runat="server">
-    <title></title>
+    <title>表头样式（列 Attributes 属性）</title>
     <style>
         .f-grid-colheader[data-header-color=color1] .f-grid-colheader-title {
             font-weight: bold;

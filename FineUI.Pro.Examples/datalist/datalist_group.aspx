@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html>
 <head runat="server">
-    <title>分组与模板</title>
+    <title>分组显示列表项</title>
 </head>
 <body>
     <form id="form1" runat="server">

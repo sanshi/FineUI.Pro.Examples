@@ -4,7 +4,7 @@
 <!DOCTYPE html>
 <html>
 <head runat="server">
-    <title></title>
+    <title>表头自动换行</title>
     <style>
         .f-grid-colheader-Major .f-grid-colheader-text {
             white-space: normal;

@@ -1,0 +1,50 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="grid_multirangecopy.aspx.cs" Inherits="FineUI.Pro.Examples.gridclipboard.grid_multirangecopy" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <meta name="sourcefiles" content="~/gridclipboard/CellRangeOrders.cs" />
+    <title>复制不连续选区</title>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <f:PageManager ID="PageManager1" runat="server" />
+        <f:Grid ID="Grid1" runat="server" Title="订单交接" DataIDField="Id" IsFluid="true"
+            ShowHeader="true" ShowBorder="true" EnableCellRangeSelection="true"
+            ShowSelectedRow="false" ShowSelectedCell="true" ShowSelectionMessage="true" EnableCellCopy="true">
+            <Columns>
+                <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
+                <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="85px" />
+                <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="金额" Width="135px" FieldType="Double" Renderer="Number" RendererArgument="N2" />
+                <f:RenderField ColumnID="Remark" DataField="Remark" HeaderText="备注" Width="200px" />
+                <f:RenderField ColumnID="Warehouse" DataField="Warehouse" HeaderText="仓库" Width="130px" />
+            </Columns>
+        </f:Grid>
+        <br />
+        <div style="display:flex; flex-direction:column;">
+            <f:TextArea ID="txaCopyResult" Label="粘贴结果" LabelAlign="Top" runat="server"
+                Width="520px" Height="130px" CssStyle="max-width:100%;" />
+        </div>
+    </form>
+    <template id="example-description">
+        <section aria-label="页面描述">
+            <p>从不同订单摘取数量、金额和一条备注，把宽度不同的选区一起复制到交接记录。</p>
+            <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>摘取交接资料</h3>
+            <ol>
+                <li>在<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单交接">订单交接</strong>中，从第一行数量 <code>2</code> 拖至第二行金额 <code>0.00</code>。<br />结果：前两笔订单的数量和金额组成一个四格选区。</li>
+                <li>在该选区内右击并选择<strong>追加选区</strong>，再单击第三行备注“自提”。<br />结果：在保留四格的同时单独选中“自提”。也可以直接按住 Ctrl（macOS 使用 ⌘）单击这条备注。</li>
+            </ol>
+            <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>核对有无表头的交接记录</h3>
+            <ol>
+                <li>在选区内右击选择<strong>复制 2 个选区</strong>，然后在表格下方的<strong class="example-control-reference" data-example-control='<%= txaCopyResult.ClientID %>' title="粘贴结果">粘贴结果</strong>按 Ctrl+V（macOS 使用 ⌘V）。<br />结果：前两行各有数量和金额，第三行只有“自提”；各选区之间没有空行。</li>
+                <li>在任一选区内右击选择<strong>复制（含表头）</strong>，在<strong class="example-control-reference" data-example-control='<%= txaCopyResult.ClientID %>' title="粘贴结果">粘贴结果</strong>全选原内容并粘贴。<br />结果：第一行是“数量”和“金额”，第四行是第二个选区的标题“备注”，第五行是“自提”。</li>
+            </ol>
+            <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+            <ul class="example-description-properties">
+                <li><code>EnableCellRangeSelection</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单交接">订单交接</strong>）：初始为 <code>true</code>，允许在现有选区外追加一格或一个矩形。</li>
+                <li><code>EnableCellCopy</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单交接">订单交接</strong>）：初始为 <code>true</code>，按选取先后逐块复制显示文本，各块各用自己的列标题。</li>
+            </ul>
+        </section>
+    </template>
+</body>
+</html>

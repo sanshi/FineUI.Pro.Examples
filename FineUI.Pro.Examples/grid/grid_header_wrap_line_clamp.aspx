@@ -4,7 +4,7 @@
 <!DOCTYPE html>
 <html>
 <head runat="server">
-    <title></title>
+    <title>表头自动换行（多行文本省略）</title>
     <style>
         /* https://stackoverflow.com/questions/3922739/limit-text-length-to-n-lines-using-css */
         /* 最多显示 3 行文字，超出则显示省略号 */

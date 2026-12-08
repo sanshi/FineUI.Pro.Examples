@@ -4,7 +4,7 @@
 <!DOCTYPE html>
 <html>
 <head runat="server">
-    <title></title>
+    <title>表单布局（混排标签、输入框和按钮）</title>
 
 </head>
 <body>

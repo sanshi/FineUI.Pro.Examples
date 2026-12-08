@@ -1,0 +1,47 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="grid_columnmenumove.aspx.cs" Inherits="FineUI.Pro.Examples.grid.grid_columnmenumove" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>列排序（表头菜单）</title>
+    <meta name="sourcefiles" content="~/res/js/grid.js" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <f:PageManager ID="PageManager1" runat="server" />
+        <f:Grid ID="Grid1" runat="server" Title="学生资料" IsFluid="true" DataIDField="Id" EnableColumnMove="true"
+            ColumnMenuMove="true" AllowColumnLocking="true">
+            <Columns>
+                <f:RenderField ColumnID="Name" HeaderText="姓名" DataField="Name" Locked="true" />
+                <f:RenderField ColumnID="Gender" HeaderText="性别" DataField="Gender" RendererFunction="renderGender" />
+                <f:RenderField ColumnID="EntranceYear" HeaderText="入学年份" DataField="EntranceYear" />
+                <f:RenderCheckField ColumnID="AtSchool" HeaderText="是否在校" DataField="AtSchool" RenderAsStaticField="true" />
+                <f:RenderField ColumnID="Major" HeaderText="所学专业" DataField="Major" MinWidth="150px" ExpandUnusedSpace="true" />
+                <f:RenderField ColumnID="Group" HeaderText="分组" DataField="Group" />
+                <f:RenderField ColumnID="LogTime" HeaderText="注册日期" DataField="LogTime" FieldType="Date" Renderer="Date" RendererArgument="yyyy-MM-dd" />
+            </Columns>
+        </f:Grid>
+    </form>
+    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
+    <template id="example-description">
+        <section aria-label="页面描述">
+            <p>点按学生资料的表头菜单，将一列向左或向右移动一格。</p>
+            <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>移动一列</h3>
+            <ol>
+                <li>点击<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="学生资料">学生资料</strong>中的入学年份表头，选择向左移动一列。<br />结果：入学年份与左邻的性别交换位置，正文列一起移动。</li>
+                <li>再次点击入学年份，选择向右移动一列。<br />结果：两列恢复原顺序。</li>
+            </ol>
+            <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>查看边界</h3>
+            <ul>
+                <li>点击性别。性别位于普通区最左侧，左移置灰，右移可用。</li>
+                <li>点击姓名。它是左侧锁定区唯一的一列，两个移动项都显示为灰色。</li>
+            </ul>
+            <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+            <ul class="example-description-properties">
+                <li><code>ColumnMenuMove</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="学生资料">学生资料</strong>）：初始为 <code>true</code>，在表头菜单显示左右移动操作。</li>
+                <li><code>EnableColumnMove</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="学生资料">学生资料</strong>）：初始为 <code>true</code>，启用列换序，供表头菜单和拖动使用。</li>
+            </ul>
+        </section>
+    </template>
+</body>
+</html>

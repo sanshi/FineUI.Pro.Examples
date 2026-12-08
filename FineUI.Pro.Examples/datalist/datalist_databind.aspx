@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html>
 <head runat="server">
-    <title>数据绑定与加载更多</title>
+    <title>分批加载列表项</title>
 </head>
 <body>
     <form id="form1" runat="server">

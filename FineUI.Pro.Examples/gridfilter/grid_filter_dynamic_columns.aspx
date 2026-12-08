@@ -24,7 +24,7 @@
             <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>过滤动态生成的列</h3>
             <ol>
                 <li>在<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>'
-                        title="表格（动态创建的列）">表格（动态创建的列）</strong>的姓名列表头过滤菜单输入<code>张</code>，再点击过滤面板的确定。<br />结果：过滤条件回发，后台按本页匹配规则筛选示例数据并重新绑定，下方同步显示过滤参数。姓名包含张的记录保留。
+                        title="表格（动态创建的列）">表格（动态创建的列）</strong>的姓名列表头过滤菜单输入<code>张</code>，再点击过滤面板的<strong>应用</strong>。<br />结果：过滤条件回发，后台按本页匹配规则筛选示例数据并重新绑定，下方同步显示过滤参数。姓名包含张的记录保留。
                 </li>
                 <li>清除姓名过滤条件并应用。<br />结果：本列不再限制姓名；没有其他条件时重新显示全部学生，下方参数也清除对应条件。</li>
             </ol>

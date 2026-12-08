@@ -4,7 +4,7 @@
 <html>
 <head runat="server">
     <meta name="sourcefiles" content="~/chart/data/RegionSalesData.cs;~/chart/data/ChartDataRows.cs" />
-    <title>Grid 选行联动柱状图</title>
+    <title>点击表格行联动柱状图</title>
 </head>
 <body>
     <form id="form1" runat="server">

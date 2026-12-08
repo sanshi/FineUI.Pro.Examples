@@ -13,6 +13,8 @@ namespace FineUI.Pro.Examples.grid
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            // 明细表在浏览器中创建，先登记其网址数据源。
+            PageManager1.RequireModules(ClientModule.GridDataUrl);
             if (!IsPostBack)
             {
                 BindGrid();
