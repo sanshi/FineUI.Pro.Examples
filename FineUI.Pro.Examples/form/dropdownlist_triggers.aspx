@@ -1,0 +1,65 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="dropdownlist_triggers.aspx.cs" Inherits="FineUI.Pro.Examples.form.dropdownlist_triggers" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>下拉列表追加操作</title>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <f:PageManager ID="PageManager1" runat="server" />
+        <f:SimpleForm runat="server" ID="SimpleForm1" IsFluid="true" BodyPadding="10" Title="下拉列表追加操作" ShowHeader="true">
+            <Items>
+                <f:DropDownList runat="server" ID="ddlDepartment" Label="部门" AutoShowClearIcon="true">
+                    <Items>
+                        <f:ListItem Text="研发部" Value="D01" Selected="true"></f:ListItem>
+                        <f:ListItem Text="财务部" Value="D02"></f:ListItem>
+                    </Items>
+                    <Triggers>
+                        <f:Trigger Name="Add" IconFont="Plus" ToolTip="新增部门" ClickHandler="addDepartment"></f:Trigger>
+                    </Triggers>
+                </f:DropDownList>
+            </Items>
+        </f:SimpleForm>
+    </form>
+    <script>
+        const departments = [
+            ['D01', '研发部'],
+            ['D02', '财务部']
+        ];
+
+        function addDepartment() {
+            const field = this;
+            F.prompt({
+                title: '新增部门',
+                message: '部门名称',
+                ok(value) {
+                    const name = value.trim();
+                    if (!name || departments.some(row => row[1] === name)) {
+                        F.alert('部门名称为空或已存在');
+                        return;
+                    }
+                    // 仅更新当前页面，实际项目应在后台保存成功后使用返回的部门编号。
+                    const key = 'D' + String(departments.length + 1).padStart(2, '0');
+                    departments.push([key, name]);
+                    field.loadData(departments, key);
+                }
+            });
+        }
+    </script>
+    <template id="example-description">
+        <section aria-label="页面描述">
+            <p>在下拉列表原有箭头旁增加新增部门操作。</p>
+            <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>操作与结果</h3>
+            <ol>
+                <li>点击新增部门。<br />结果：输入售后服务部并确定，列表选中新部门。再次添加同名部门会提示重复。</li>
+                <li>点下拉箭头仍可选择原部门。取消新增保留选择。<br />结果：清空只取消选中。刷新页面后恢复初始列表。</li>
+            </ol>
+            <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+            <ul class="example-description-properties">
+                <li><code>Triggers</code>（<strong class="example-control-reference" data-example-control="<%= ddlDepartment.ClientID %>" title="部门">部门</strong>）：追加一个名为 <code>Add</code> 的按钮，原下拉和清空按钮保留。</li>
+            </ul>
+        </section>
+    </template>
+</body>
+</html>

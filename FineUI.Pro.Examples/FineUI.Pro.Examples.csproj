@@ -344,6 +344,12 @@
     <Content Include="form\radiobuttonlist_item_renderer.aspx" />
     <Content Include="form\tooltip_position.aspx" />
     <Content Include="form\triggerbox_clearicon.aspx" />
+    <Content Include="form\trigger_click.aspx" />
+    <Content Include="form\trigger_position.aspx" />
+    <Content Include="form\dropdownlist_triggers.aspx" />
+    <Content Include="form\textbox_triggers.aspx" />
+    <Content Include="form\numberbox_clearicon.aspx" />
+    <Content Include="form\input_clearicon.aspx" />
     <Content Include="form\twintriggerbox_clearicon.aspx" />
     <Content Include="gridbigdata\bigdata_10000.aspx" />
     <Content Include="gridbigdata\bigdata_5000.aspx" />
@@ -3616,6 +3622,48 @@
     </Compile>
     <Compile Include="form\triggerbox_clearicon.aspx.designer.cs">
       <DependentUpon>triggerbox_clearicon.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="form\trigger_click.aspx.cs">
+      <DependentUpon>trigger_click.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="form\trigger_click.aspx.designer.cs">
+      <DependentUpon>trigger_click.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="form\trigger_position.aspx.cs">
+      <DependentUpon>trigger_position.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="form\trigger_position.aspx.designer.cs">
+      <DependentUpon>trigger_position.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="form\dropdownlist_triggers.aspx.cs">
+      <DependentUpon>dropdownlist_triggers.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="form\dropdownlist_triggers.aspx.designer.cs">
+      <DependentUpon>dropdownlist_triggers.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="form\textbox_triggers.aspx.cs">
+      <DependentUpon>textbox_triggers.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="form\textbox_triggers.aspx.designer.cs">
+      <DependentUpon>textbox_triggers.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="form\numberbox_clearicon.aspx.cs">
+      <DependentUpon>numberbox_clearicon.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="form\numberbox_clearicon.aspx.designer.cs">
+      <DependentUpon>numberbox_clearicon.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="form\input_clearicon.aspx.cs">
+      <DependentUpon>input_clearicon.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="form\input_clearicon.aspx.designer.cs">
+      <DependentUpon>input_clearicon.aspx</DependentUpon>
     </Compile>
     <Compile Include="form\triggerbox_triggerboxurl.aspx.cs">
       <DependentUpon>triggerbox_triggerboxurl.aspx</DependentUpon>
