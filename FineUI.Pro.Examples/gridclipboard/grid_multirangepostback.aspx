@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="订单复核任务" DataIDField="Id" IsFluid="true"
-            ShowHeader="true" ShowBorder="true" EnableCellRangeSelection="true"
+            ShowHeader="true" ShowBorder="true" CellSelectionMode="Multiple"
             ShowSelectedRow="false" ShowSelectionMessage="true">
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
@@ -36,6 +36,7 @@
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
+                <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单复核任务">订单复核任务</strong>）：初始为 <code>Multiple</code>，允许追加或移除选区。</li>
                 <li><code>SelectedCell</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单复核任务">订单复核任务</strong>）：回发时取得当前活动块的起选行和起选列。</li>
                 <li><code>SelectedCellRanges</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单复核任务">订单复核任务</strong>）：回发时按选取顺序逐个读取矩形，每块保存行标识数组和列标识数组。</li>
             </ul>

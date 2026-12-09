@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="订单明细" DataIDField="Id" IsFluid="true"
-            ShowHeader="true" ShowBorder="true" EnableCellRangeSelection="true"
+            ShowHeader="true" ShowBorder="true" CellSelectionMode="Range"
             ShowSelectedRow="false" ShowSelectedCell="true" ShowSelectionMessage="true" EnableCellCopy="true">
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
@@ -42,7 +42,7 @@
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
                 <li><code>EnableCellCopy</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单明细">订单明细</strong>）：初始为 <code>true</code>，允许用快捷键或正文菜单复制显示文本。</li>
-                <li><code>EnableCellRangeSelection</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单明细">订单明细</strong>）：初始为 <code>true</code>，允许拖选后一次复制多行多列。</li>
+                <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单明细">订单明细</strong>）：初始为 <code>Range</code>，允许拖选后一次复制多行多列。</li>
             </ul>
         </section>
     </template>

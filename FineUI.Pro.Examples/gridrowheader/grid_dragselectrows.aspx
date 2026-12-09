@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="发运队列" IsFluid="true" Height="260px" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            EnableRowHeader="true" EnableCellRangeSelection="true"
+            EnableRowHeader="true" CellSelectionMode="Range"
             ShowSelectedRow="false" ShowSelectedCell="true" ShowSelectionMessage="true">
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
@@ -36,7 +36,7 @@
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
                 <li><code>EnableRowHeader</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="发运队列">发运队列</strong>）：初始为 <code>true</code>，最左侧行号是整批选择的起点。</li>
-                <li><code>EnableCellRangeSelection</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="发运队列">发运队列</strong>）：初始为 <code>true</code>，一次拖动生成覆盖连续订单和全部可见业务列的矩形。</li>
+                <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="发运队列">发运队列</strong>）：初始为 <code>Range</code>，一次拖动生成覆盖连续订单和全部可见业务列的矩形。</li>
                 <li><code>ShowSelectionMessage</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="发运队列">发运队列</strong>）：初始为 <code>true</code>，在底部显示当前选中的业务格数。</li>
             </ul>
         </section>

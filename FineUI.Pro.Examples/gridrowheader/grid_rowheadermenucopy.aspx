@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="交接清单" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            EnableRowHeader="true" EnableCellRangeSelection="true" EnableCellCopy="true"
+            EnableRowHeader="true" CellSelectionMode="Range" EnableCellCopy="true"
             EnableCheckBoxSelect="true" CheckBoxSelectOnly="false"
             ShowSelectedRow="true" ShowSelectedCell="true" ShowSelectionMessage="true">
             <Columns>
@@ -43,7 +43,7 @@
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
                 <li><code>EnableRowHeader</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="交接清单">交接清单</strong>）：初始为 <code>true</code>，从行号右击确定交接的整行范围。</li>
-                <li><code>EnableCellRangeSelection</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="交接清单">交接清单</strong>）：初始为 <code>true</code>，在已选的整行内右击保留多行，右击局部选区中的行号改为单行。</li>
+                <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="交接清单">交接清单</strong>）：初始为 <code>Range</code>，在已选的整行内右击保留多行，右击局部选区中的行号改为单行。</li>
                 <li><code>EnableCellCopy</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="交接清单">交接清单</strong>）：初始为 <code>true</code>，行头菜单可复制选区或一并复制表头。</li>
             </ul>
         </section>

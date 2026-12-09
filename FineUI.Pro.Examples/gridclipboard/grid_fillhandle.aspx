@@ -12,7 +12,7 @@
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" Title="客服排班" IsFluid="true" ShowBorder="true" ShowHeader="true" DataIDField="Id" runat="server"
             ShowSelectedRow="false" ShowSelectedCell="true"
-            AllowCellEditing="true" ClicksToEdit="2" EnableCellRangeSelection="true" EnableCellFillHandle="true">
+            AllowCellEditing="true" ClicksToEdit="2" CellSelectionMode="Range" EnableCellFillHandle="true">
             <Columns>
                 <f:RenderField ColumnID="Day" DataField="Day" HeaderText="日期" Width="100px" EnableColumnEdit="false" />
                 <f:RenderField ColumnID="Shift" DataField="Shift" HeaderText="班次" Width="140px">
@@ -60,7 +60,7 @@
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
                 <li><code>EnableCellFillHandle</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="客服排班">客服排班</strong>）：初始为 <code>true</code>，在单个连续选区的右下角显示填充柄。</li>
-                <li><code>EnableCellRangeSelection</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="客服排班">客服排班</strong>）：初始为 <code>true</code>，将框选的两行两列作为循环来源。</li>
+                <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="客服排班">客服排班</strong>）：初始为 <code>Range</code>，将框选的两行两列作为循环来源。</li>
                 <li><code>AllowCellEditing</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="客服排班">客服排班</strong>）：初始为 <code>true</code>，允许把班次和计划单量写入目标格。</li>
             </ul>
         </section>

@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="订单摘录" DataIDField="Id" IsFluid="true"
-            ShowHeader="true" ShowBorder="true" EnableCellRangeSelection="true"
+            ShowHeader="true" ShowBorder="true" CellSelectionMode="Multiple"
             ShowSelectedRow="false" ShowSelectedCell="true" ShowSelectionMessage="true" EnableCellCopy="true">
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
@@ -37,7 +37,7 @@
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
                 <li><code>EnableCellCopy</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单摘录">订单摘录</strong>）：初始为 <code>true</code>，按各块的列标识和顺序判断能否共用表头。</li>
-                <li><code>EnableCellRangeSelection</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单摘录">订单摘录</strong>）：初始为 <code>true</code>，可追加不相邻订单的字段。</li>
+                <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单摘录">订单摘录</strong>）：初始为 <code>Multiple</code>，可追加不相邻订单的字段。</li>
             </ul>
         </section>
     </template>

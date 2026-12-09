@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="发货交接" DataIDField="Id" IsFluid="true"
-            ShowHeader="true" ShowBorder="true" EnableCellRangeSelection="true"
+            ShowHeader="true" ShowBorder="true" CellSelectionMode="Range"
             ShowSelectedRow="false" ShowSelectedCell="true" ShowSelectionMessage="true" EnableCellCopy="true">
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
@@ -53,7 +53,7 @@
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>EnableCellRangeSelection</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="发货交接">发货交接</strong>）：初始为 <code>true</code>，可框选要交接的订单及字段。</li>
+                <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="发货交接">发货交接</strong>）：初始为 <code>Range</code>，可框选要交接的订单及字段。</li>
                 <li><code>EnableCellCopy</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="发货交接">发货交接</strong>）：初始为 <code>true</code>，交接按钮可调用浏览器端的 <code>copySelectedCells(true)</code>，把所选列的标题一同写入剪贴板。</li>
             </ul>
         </section>

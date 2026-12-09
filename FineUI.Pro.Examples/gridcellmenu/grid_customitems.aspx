@@ -11,7 +11,7 @@
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="订单交接" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
             ShowSelectedCell="true" ShowSelectedRow="false" EnableCellCopy="true"
-            EnableCellRangeSelection="true" CellContextMenuItemsFunction="orderMenuItems">
+            CellSelectionMode="Range" CellContextMenuItemsFunction="orderMenuItems">
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
                 <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="85px" FieldType="Int" />

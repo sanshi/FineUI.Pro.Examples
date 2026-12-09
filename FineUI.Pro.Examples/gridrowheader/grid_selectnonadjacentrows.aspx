@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="发运复核" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            EnableRowHeader="true" EnableCellRangeSelection="true" EnableRowHeaderRangeAppend="true" Height="270px"
+            EnableRowHeader="true" CellSelectionMode="Multiple" EnableRowHeaderRangeAppend="true" Height="270px"
             EnableCheckBoxSelect="true" CheckBoxSelectOnly="true"
             ShowSelectedRow="true" ShowSelectedCell="true" ShowSelectionMessage="true">
             <Columns>
@@ -38,7 +38,7 @@
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
                 <li><code>EnableRowHeaderRangeAppend</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="发运复核">发运复核</strong>）：初始为 <code>true</code>，开启行头和单元格选区后，支持按修饰键追加或移除整行。</li>
-                <li><code>EnableCellRangeSelection</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="发运复核">发运复核</strong>）：初始为 <code>true</code>，不同订单的业务格可保留为多个选区。</li>
+                <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="发运复核">发运复核</strong>）：初始为 <code>Multiple</code>，不同订单的业务格可保留为多个选区。</li>
             </ul>
         </section>
     </template>
