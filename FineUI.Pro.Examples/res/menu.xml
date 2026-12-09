@@ -1526,15 +1526,13 @@
 			</TreeNode>
 			<TreeNode Text="点击行号选中整行单元格" NavigateUrl="~/gridrowheader/grid_selectrowcells.aspx" IsEnterprise="true">
 			</TreeNode>
-			<TreeNode Text="复制整行时保留行勾选" NavigateUrl="~/gridrowheader/grid_copyrowpreservingselection.aspx" IsEnterprise="true">
+			<TreeNode Text="复制整行时保留行勾选（行选择）" NavigateUrl="~/gridrowheader/grid_copyrowpreservingselection.aspx" IsEnterprise="true">
 			</TreeNode>
 			<TreeNode Text="拖动行号选择连续多行" NavigateUrl="~/gridrowheader/grid_dragselectrows.aspx" IsEnterprise="true">
 			</TreeNode>
 			<TreeNode Text="右击行号复制整行" NavigateUrl="~/gridrowheader/grid_rowheadermenucopy.aspx" IsEnterprise="true">
 			</TreeNode>
 			<TreeNode Text="选择不连续的整行单元格" NavigateUrl="~/gridrowheader/grid_selectnonadjacentrows.aspx" IsEnterprise="true">
-			</TreeNode>
-			<TreeNode Text="高亮选区对应的表头" NavigateUrl="~/gridclipboard/grid_selectionheaderhighlight.aspx" IsEnterprise="true">
 			</TreeNode>
 			<TreeNode Text="点击列头追加整列" NavigateUrl="~/gridclipboard/grid_appendcolumnbyheader.aspx" IsEnterprise="true">
 			</TreeNode>

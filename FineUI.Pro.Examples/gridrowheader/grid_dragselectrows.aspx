@@ -10,8 +10,11 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="发运队列" IsFluid="true" Height="260px" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            EnableRowHeader="true" EnableColumnLines="true" CellSelectionMode="Range"
+            EnableRowHeader="true" HighlightCellSelectionHeaders="true" EnableColumnLines="true" CellSelectionMode="Range"
             ShowSelectedRow="false" ShowSelectedCell="true" ShowSelectionMessage="true">
+            <Listeners>
+                <f:Listener Event="beforerowclick" Handler="cancelExampleGridRowClick" />
+            </Listeners>
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
                 <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="85px" FieldType="Int" />
@@ -21,13 +24,14 @@
             </Columns>
         </f:Grid>
     </form>
+    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <template id="example-description">
         <section aria-label="页面描述">
             <p>从连续的发运订单中拖选整行，在同一批次中核对所有业务字段。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-expand" aria-hidden="true"></i>上下拖选同一批订单</h3>
             <ol>
                 <li>在<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="发运队列">发运队列</strong>中按住行号 <code>2</code>，向下拖到行号 <code>3</code> 后放开。<br />结果：这两笔订单的编号、数量、仓库、备注和状态一起高亮，底部显示选中了 10 个单元格。</li>
-                <li>从行号 <code>3</code> 向上拖到行号 <code>1</code> 后放开。<br />结果：选区替换为第 1 至第 3 笔订单，底部格数变成 12。</li>
+                <li>从行号 <code>3</code> 向上拖到行号 <code>1</code> 后放开。<br />结果：选区替换为第 1 至第 3 笔订单，底部格数变成 15。</li>
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-down" aria-hidden="true"></i>继续选择下方订单</h3>
             <ol>

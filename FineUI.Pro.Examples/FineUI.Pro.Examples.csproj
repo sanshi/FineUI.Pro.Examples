@@ -658,7 +658,6 @@
     <Content Include="gridclipboard\grid_filldown.aspx" />
     <Content Include="gridclipboard\grid_selectcolumn.aspx" />
     <Content Include="gridclipboard\grid_selectcolumnbyheader.aspx" />
-    <Content Include="gridclipboard\grid_selectionheaderhighlight.aspx" />
     <Content Include="gridclipboard\grid_appendcolumnbyheader.aspx" />
     <Content Include="gridrowpinning\grid_pinsinglerow.aspx" />
     <Compile Include="gridrowpinning\grid_pinsinglerow.aspx.cs">
@@ -1941,10 +1940,6 @@
       <DependentUpon>grid_selectcolumnbyheader.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="gridclipboard\grid_selectionheaderhighlight.aspx.cs">
-      <DependentUpon>grid_selectionheaderhighlight.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
     <Compile Include="gridclipboard\grid_appendcolumnbyheader.aspx.cs">
       <DependentUpon>grid_appendcolumnbyheader.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1987,9 +1982,6 @@
     </Compile>
     <Compile Include="gridclipboard\grid_selectcolumnbyheader.aspx.designer.cs">
       <DependentUpon>grid_selectcolumnbyheader.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="gridclipboard\grid_selectionheaderhighlight.aspx.designer.cs">
-      <DependentUpon>grid_selectionheaderhighlight.aspx</DependentUpon>
     </Compile>
     <Compile Include="gridclipboard\grid_appendcolumnbyheader.aspx.designer.cs">
       <DependentUpon>grid_appendcolumnbyheader.aspx</DependentUpon>

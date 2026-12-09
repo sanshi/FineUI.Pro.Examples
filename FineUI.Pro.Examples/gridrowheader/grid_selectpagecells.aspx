@@ -10,9 +10,11 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="分批核单" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            EnableRowHeader="true" EnableColumnLines="true" CellSelectionMode="Range" EnableCellSelectAll="true" AllowPaging="true" PageSize="8" EnableCellCopy="true"
-            EnableCheckBoxSelect="true" CheckBoxSelectOnly="false"
-            ShowSelectedRow="true" ShowSelectedCell="true" ShowSelectionMessage="true">
+            EnableRowHeader="true" HighlightCellSelectionHeaders="true" EnableColumnLines="true" CellSelectionMode="Range" EnableCellSelectAll="true" AllowPaging="true" PageSize="8" EnableCellCopy="true"
+            ShowSelectedRow="false" ShowSelectedCell="true" ShowSelectionMessage="true">
+            <Listeners>
+                <f:Listener Event="beforerowclick" Handler="cancelExampleGridRowClick" />
+            </Listeners>
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
                 <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="85px" FieldType="Int" />
@@ -27,14 +29,12 @@
                 Width="530px" Height="145px" CssStyle="max-width:100%;" />
         </div>
     </form>
+    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <template id="example-description">
         <section aria-label="页面描述">
-            <p>勾选需要审核的订单后，用左上角的按钮一次选中当前页的业务格，或复制整页交接清单。</p>
-            <h3><i class="f-icon f-iconfont f-iconfont-check" aria-hidden="true"></i>分别选择待审记录与本页数据</h3>
-            <ol>
-                <li>在<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="分批核单">分批核单</strong>中勾选订单 <code>00105</code> 和 <code>00109</code> 的复选框。<br />结果：第一笔、第三笔订单进入待审清单。</li>
-                <li>单击左上角的<strong>选中本页全部单元格</strong>按钮。<br />结果：本页 8 笔订单的 5 列业务数据共 40 格高亮，第二笔的复选框仍为空。</li>
-            </ol>
+            <p>用左上角的按钮一次选中当前页的业务格，或复制整页交接清单。</p>
+            <h3><i class="f-icon f-iconfont f-iconfont-check" aria-hidden="true"></i>选中当前页数据</h3>
+            <p>单击左上角的<strong>选中本页全部单元格</strong>按钮。<br />结果：本页 8 笔订单的 5 列业务数据共 40 格高亮，当前页的行号和业务列头同时高亮。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-file" aria-hidden="true"></i>翻页并复制新的整页清单</h3>
             <ol>
                 <li>单击分页栏的<strong>下一页</strong>，再右击左上角的<strong>选中本页全部单元格</strong>按钮。<br />结果：选区覆盖本页的 00209 至 00216 的八笔订单，出现复制菜单。</li>

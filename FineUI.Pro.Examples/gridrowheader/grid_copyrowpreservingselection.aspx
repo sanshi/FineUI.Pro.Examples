@@ -4,13 +4,13 @@
 <html>
 <head runat="server">
     <meta name="sourcefiles" content="~/gridcellmenu/CellMenuOrders.cs" />
-    <title>复制整行时保留行勾选</title>
+    <title>复制整行时保留行勾选（行选择）</title>
 </head>
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="待审订单" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            EnableRowHeader="true" EnableColumnLines="true" CellSelectionMode="Range" EnableCellCopy="true" ClickOnContextMenu="false"
+            EnableRowHeader="true" HighlightCellSelectionHeaders="true" EnableColumnLines="true" CellSelectionMode="Range" EnableCellCopy="true" ClickOnContextMenu="false"
             EnableCheckBoxSelect="true" CheckBoxSelectOnly="false"
             ShowSelectedRow="true" ShowSelectedCell="true" ShowSelectionMessage="true">
             <Columns>

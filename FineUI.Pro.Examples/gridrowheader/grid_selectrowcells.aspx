@@ -10,8 +10,11 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="订单交接" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            EnableRowHeader="true" EnableColumnLines="true" CellSelectionMode="Range" EnableCellCopy="true" ClickOnContextMenu="false"
+            EnableRowHeader="true" HighlightCellSelectionHeaders="true" EnableColumnLines="true" CellSelectionMode="Range" EnableCellCopy="true" ClickOnContextMenu="false"
             ShowSelectedRow="false" ShowSelectedCell="true" ShowSelectionMessage="true">
+            <Listeners>
+                <f:Listener Event="beforerowclick" Handler="cancelExampleGridRowClick" />
+            </Listeners>
             <Columns>
                 <f:RowNumberField ColumnID="OrderRowNumber" Width="64px" />
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
@@ -27,6 +30,7 @@
                 Width="530px" Height="145px" CssStyle="max-width:100%;" />
         </div>
     </form>
+    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <template id="example-description">
         <section aria-label="页面描述">
             <p>用左侧行号选中一笔订单的全部业务字段，复制到本页文本框供交接时核对。</p>
