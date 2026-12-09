@@ -1464,8 +1464,6 @@
 			</TreeNode>
 			<TreeNode Text="选中本列单元格" NavigateUrl="~/gridclipboard/grid_selectcolumn.aspx" IsEnterprise="true">
 			</TreeNode>
-			<TreeNode Text="追加整列到选区" NavigateUrl="~/gridclipboard/grid_appendcolumn.aspx" IsEnterprise="true">
-			</TreeNode>
 			<TreeNode Text="行选择与单元格选区并用" NavigateUrl="~/gridclipboard/grid_cellrangerowselection.aspx" IsEnterprise="true">
 			</TreeNode>
 			<TreeNode Text="后台读取当前选区" NavigateUrl="~/gridclipboard/grid_cellrangepostback.aspx" IsEnterprise="true">
@@ -1477,7 +1475,15 @@
 				</TreeNode>
 			</TreeNode>
 			<TreeNode Text="不连续选区" IsEnterprise="true">
+				<TreeNode Text="选择不连续的整行单元格" NavigateUrl="~/gridrowheader/grid_selectnonadjacentrows.aspx" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="追加整列到选区" NavigateUrl="~/gridclipboard/grid_appendcolumn.aspx" IsEnterprise="true">
+				</TreeNode>
 				<TreeNode Text="不连续选区统计" NavigateUrl="~/gridclipboard/grid_multirangestatistics.aspx" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="复制不连续选区" NavigateUrl="~/gridclipboard/grid_multirangecopy.aspx" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="多个选区共用一份表头" NavigateUrl="~/gridclipboard/grid_multirangecopyheaders.aspx" IsEnterprise="true">
 				</TreeNode>
 				<TreeNode Text="后台读取全部选区" NavigateUrl="~/gridclipboard/grid_multirangepostback.aspx" IsEnterprise="true">
 				</TreeNode>
@@ -1489,13 +1495,9 @@
 				</TreeNode>
 				<TreeNode Text="复制连续选区" NavigateUrl="~/gridclipboard/grid_cellcopyrange.aspx" IsEnterprise="true">
 				</TreeNode>
-				<TreeNode Text="复制不连续选区" NavigateUrl="~/gridclipboard/grid_multirangecopy.aspx" IsEnterprise="true">
-				</TreeNode>
 				<TreeNode Text="复制选区（含表头）" NavigateUrl="~/gridclipboard/grid_cellcopywithheaders.aspx" IsEnterprise="true">
 				</TreeNode>
 				<TreeNode Text="复制选区（含分组表头）" NavigateUrl="~/gridcellmenu/grid_copywithgroupheaders.aspx" IsEnterprise="true">
-				</TreeNode>
-				<TreeNode Text="多个选区共用一份表头" NavigateUrl="~/gridclipboard/grid_multirangecopyheaders.aspx" IsEnterprise="true">
 				</TreeNode>
 			</TreeNode>
 			<TreeNode Text="剪切单元格" NavigateUrl="~/gridcellmenu/grid_cellcut.aspx" IsEnterprise="true">
@@ -1531,8 +1533,6 @@
 			<TreeNode Text="右击行号复制整行" NavigateUrl="~/gridrowheader/grid_rowheadermenucopy.aspx" IsEnterprise="true">
 			</TreeNode>
 			<TreeNode Text="选中本页全部单元格" NavigateUrl="~/gridrowheader/grid_selectpagecells.aspx" IsEnterprise="true">
-			</TreeNode>
-			<TreeNode Text="选择不连续的整行单元格" NavigateUrl="~/gridrowheader/grid_selectnonadjacentrows.aspx" IsEnterprise="true">
 			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="单元格右键菜单" IsEnterprise="true">
