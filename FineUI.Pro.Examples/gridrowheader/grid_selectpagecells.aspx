@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="分批核单" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            EnableRowHeader="true" HighlightCellSelectionHeaders="true" EnableColumnLines="true" CellSelectionMode="Range" EnableCellSelectAll="true" AllowPaging="true" PageSize="8" EnableCellCopy="true"
+            EnableRowHeader="true" SelectCellsOnColumnHeaderClick="true" HighlightCellSelectionHeaders="true" EnableColumnLines="true" CellSelectionMode="Range" EnableCellSelectAll="true" AllowPaging="true" PageSize="8" EnableCellCopy="true"
             ShowSelectedRow="false" ShowSelectedCell="true" ShowSelectionMessage="true">
             <Listeners>
                 <f:Listener Event="beforerowclick" Handler="cancelExampleGridRowClick" />

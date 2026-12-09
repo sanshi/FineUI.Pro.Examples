@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="订单金额核对" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            CellSelectionMode="Range" SelectCellsOnHeaderClick="true"
+            CellSelectionMode="Range" SelectCellsOnColumnHeaderClick="true"
             AllowSorting="true" OnSort="Grid1_Sort" ShowSelectedRow="false" ShowSelectedCell="true" ShowSelectionMessage="true">
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
@@ -35,7 +35,7 @@
             <p>点击列名<strong>数量</strong>。该列已关闭菜单，十笔订单按数量升序排列，编号 <code>00109</code> 的订单（数量 <code>1</code>）排在首行。点击列名旁的空白处，十个数量格全部选中，排序顺序保持不变。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>SelectCellsOnHeaderClick</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单金额核对">订单金额核对</strong>）：初始为 <code>true</code>，点击业务列的列头空白处选中本页该列的单元格。</li>
+                <li><code>SelectCellsOnColumnHeaderClick</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单金额核对">订单金额核对</strong>）：初始为 <code>true</code>，点击业务列的列头空白处选中本页该列的单元格。</li>
                 <li><code>AllowSorting</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单金额核对">订单金额核对</strong>）：初始为 <code>true</code>，数量列和金额列均可按数值排序。</li>
                 <li><code>EnableHeaderMenu</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单金额核对">订单金额核对</strong>的数量列）：初始为 <code>false</code>，点击可排序的列名时执行排序。</li>
             </ul>
