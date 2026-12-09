@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="发运复核" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            EnableRowHeader="true" CellSelectionMode="Multiple" EnableRowHeaderRangeAppend="true" Height="270px"
+            EnableRowHeader="true" EnableColumnLines="true" CellSelectionMode="Multiple" EnableRowHeaderRangeAppend="true" Height="270px"
             EnableCheckBoxSelect="true" CheckBoxSelectOnly="true"
             ShowSelectedRow="true" ShowSelectedCell="true" ShowSelectionMessage="true">
             <Columns>

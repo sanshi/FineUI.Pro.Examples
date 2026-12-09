@@ -1,0 +1,45 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="grid_selectcolumnbyheader.aspx.cs" Inherits="FineUI.Pro.Examples.gridclipboard.grid_selectcolumnbyheader" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <meta name="sourcefiles" content="~/gridclipboard/CellRangeOrders.cs" />
+    <title>点击列头选中本列单元格</title>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <f:PageManager ID="PageManager1" runat="server" />
+        <f:Grid ID="Grid1" runat="server" Title="订单金额核对" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
+            CellSelectionMode="Range" SelectCellsOnHeaderClick="true"
+            AllowSorting="true" OnSort="Grid1_Sort" ShowSelectedRow="false" ShowSelectedCell="true" ShowSelectionMessage="true">
+            <Columns>
+                <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
+                <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="85px" FieldType="Int" SortField="Quantity" EnableHeaderMenu="false" />
+                <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="金额" Width="135px" FieldType="Double" Renderer="Number" RendererArgument="N2" SortField="Amount" />
+                <f:RenderField ColumnID="Warehouse" DataField="Warehouse" HeaderText="仓库" Width="130px" />
+                <f:RenderField ColumnID="Remark" DataField="Remark" HeaderText="备注" Width="150px" />
+                <f:RenderField ColumnID="Status" DataField="Status" HeaderText="报价状态" Width="120px" />
+            </Columns>
+        </f:Grid>
+    </form>
+    <template id="example-description">
+        <section aria-label="页面描述">
+            <p>点击列头空白处可选中本页整列。「金额」列保留了列名菜单和排序图标，「数量」列关闭了菜单，点击列名即可排序。</p>
+            <h3><i class="f-icon f-iconfont f-iconfont-list" aria-hidden="true"></i>选取并排序金额</h3>
+            <ol>
+                <li>点击<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单金额核对">订单金额核对</strong>的<strong>金额</strong>列头中列名旁的空白处。<br />结果：十笔订单的金额全部选中，底部显示已选择 10 个单元格，订单顺序与点击前相同。</li>
+                <li>点击<strong>金额</strong>列头的排序图标。<br />结果：后台按金额升序重新绑定订单，编号 <code>00118</code> 的零金额订单位于首行。</li>
+                <li>将鼠标移到列名<strong>金额</strong>上，再点击文字。<br />结果：列菜单显示升序、降序等命令，仍可通过菜单管理这列。</li>
+            </ol>
+            <h3><i class="f-icon f-iconfont f-iconfont-list" aria-hidden="true"></i>用列名排序</h3>
+            <p>点击列名<strong>数量</strong>。该列已关闭菜单，十笔订单按数量升序排列，编号 <code>00109</code> 的订单（数量 <code>1</code>）排在首行。点击列名旁的空白处，十个数量格全部选中，排序顺序保持不变。</p>
+            <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+            <ul class="example-description-properties">
+                <li><code>SelectCellsOnHeaderClick</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单金额核对">订单金额核对</strong>）：初始为 <code>true</code>，点击业务列的列头空白处选中本页该列的单元格。</li>
+                <li><code>AllowSorting</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单金额核对">订单金额核对</strong>）：初始为 <code>true</code>，数量列和金额列均可按数值排序。</li>
+                <li><code>EnableHeaderMenu</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单金额核对">订单金额核对</strong>的数量列）：初始为 <code>false</code>，点击可排序的列名时执行排序。</li>
+            </ul>
+        </section>
+    </template>
+</body>
+</html>

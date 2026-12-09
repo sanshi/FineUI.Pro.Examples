@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="订单明细" DataIDField="Id" IsFluid="true"
-            ShowHeader="true" ShowBorder="true" CellSelectionMode="Range"
+            ShowHeader="true" ShowBorder="true" CellSelectionMode="Range" SelectCellsOnHeaderClick="true"
             ShowSelectedRow="false" ShowSelectionMessage="true">
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
@@ -33,6 +33,7 @@
                 <li>在<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单明细">订单明细</strong>单击第三行“金额”，按住 Shift 单击第一行“数量”。<br />结果：得到三行两列的选区。</li>
                 <li>点击<strong class="example-control-reference" data-example-control='<%= btnReadSelection.ClientID %>' title="后台读取选区">后台读取选区</strong>，<strong class="example-control-reference" data-example-control='<%= labResult.ClientID %>' title="读取结果">读取结果</strong>显示起始单元格 <code>109 / Amount</code>、选区数量 <code>1</code>，并在选区 1 中列出 6 格。例如 <code>105 / Quantity</code> 表示行 ID 为 <code>105</code>、列 ID 为 <code>Quantity</code> 的单元格。后台只需使用回发的位置标识。</li>
             </ol>
+            <p>也可以点击<strong>金额</strong>列头的空白处，提交后可读到一个包含本页八个金额的选区。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
                 <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单明细">订单明细</strong>）：初始为 <code>Range</code>，可从当前格扩展一个连续矩形，新选区会替换原选区。</li>

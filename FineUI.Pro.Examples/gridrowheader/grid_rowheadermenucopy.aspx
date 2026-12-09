@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="交接清单" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            EnableRowHeader="true" CellSelectionMode="Range" EnableCellCopy="true"
+            EnableRowHeader="true" EnableColumnLines="true" CellSelectionMode="Range" EnableCellCopy="true"
             EnableCheckBoxSelect="true" CheckBoxSelectOnly="false"
             ShowSelectedRow="true" ShowSelectedCell="true" ShowSelectionMessage="true">
             <Columns>
