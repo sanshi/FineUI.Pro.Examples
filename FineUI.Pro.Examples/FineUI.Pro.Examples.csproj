@@ -651,7 +651,6 @@
     <Content Include="gridnav\grid_showselectedcell.aspx" />
     <Content Include="gridrowheader\grid_fixedrowheader.aspx" />
     <Content Include="gridrowheader\grid_selectrowcells.aspx" />
-    <Content Include="gridrowheader\grid_selectpagecells.aspx" />
     <Content Include="gridrowheader\grid_appendrowandcolumnranges.aspx" />
     <Content Include="gridrowheader\grid_rowheadermenucopy.aspx" />
     <Content Include="gridclipboard\grid_appendcolumn.aspx" />
@@ -1911,10 +1910,6 @@
       <DependentUpon>grid_selectrowcells.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="gridrowheader\grid_selectpagecells.aspx.cs">
-      <DependentUpon>grid_selectpagecells.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
     <Compile Include="gridrowheader\grid_appendrowandcolumnranges.aspx.cs">
       <DependentUpon>grid_appendrowandcolumnranges.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1956,9 +1951,6 @@
     </Compile>
     <Compile Include="gridrowheader\grid_selectrowcells.aspx.designer.cs">
       <DependentUpon>grid_selectrowcells.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="gridrowheader\grid_selectpagecells.aspx.designer.cs">
-      <DependentUpon>grid_selectpagecells.aspx</DependentUpon>
     </Compile>
     <Compile Include="gridrowheader\grid_appendrowandcolumnranges.aspx.designer.cs">
       <DependentUpon>grid_appendrowandcolumnranges.aspx</DependentUpon>
