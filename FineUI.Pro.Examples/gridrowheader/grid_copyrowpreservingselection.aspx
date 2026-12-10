@@ -12,7 +12,7 @@
         <f:Grid ID="Grid1" runat="server" Title="待审订单" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
             EnableRowHeader="true" EnableColumnLines="true" CellSelectionMode="Range" EnableCellCopy="true" ClickOnContextMenu="false"
             EnableCheckBoxSelect="true" CheckBoxSelectOnly="false"
-            ShowSelectedRow="true" ShowSelectedCell="true" ShowSelectionMessage="true">
+            ShowSelectedRow="true" ShowSelectionMessage="true">
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
                 <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="85px" FieldType="Int" />
