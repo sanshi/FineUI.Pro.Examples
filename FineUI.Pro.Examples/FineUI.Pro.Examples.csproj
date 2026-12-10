@@ -655,8 +655,6 @@
     <Content Include="gridrowheader\grid_rowheadermenucopy.aspx" />
     <Content Include="gridclipboard\grid_appendcolumn.aspx" />
     <Content Include="gridclipboard\grid_filldown.aspx" />
-    <Content Include="gridclipboard\grid_selectcolumn.aspx" />
-    <Content Include="gridclipboard\grid_selectcolumnbyheader.aspx" />
     <Content Include="gridrowpinning\grid_pinsinglerow.aspx" />
     <Compile Include="gridrowpinning\grid_pinsinglerow.aspx.cs">
       <DependentUpon>grid_pinsinglerow.aspx</DependentUpon>
@@ -1926,14 +1924,6 @@
       <DependentUpon>grid_filldown.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="gridclipboard\grid_selectcolumn.aspx.cs">
-      <DependentUpon>grid_selectcolumn.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="gridclipboard\grid_selectcolumnbyheader.aspx.cs">
-      <DependentUpon>grid_selectcolumnbyheader.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
     <Compile Include="gridrowheader\grid_dragselectrows.aspx.cs">
       <DependentUpon>grid_dragselectrows.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1963,12 +1953,6 @@
     </Compile>
     <Compile Include="gridclipboard\grid_filldown.aspx.designer.cs">
       <DependentUpon>grid_filldown.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="gridclipboard\grid_selectcolumn.aspx.designer.cs">
-      <DependentUpon>grid_selectcolumn.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="gridclipboard\grid_selectcolumnbyheader.aspx.designer.cs">
-      <DependentUpon>grid_selectcolumnbyheader.aspx</DependentUpon>
     </Compile>
     <Compile Include="gridrowheader\grid_dragselectrows.aspx.designer.cs">
       <DependentUpon>grid_dragselectrows.aspx</DependentUpon>

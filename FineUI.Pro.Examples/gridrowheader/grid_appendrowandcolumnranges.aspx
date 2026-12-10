@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="待复核订单" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            CellSelectionMode="Multiple" SelectCellsOnColumnHeaderClick="true"
+            CellSelectionMode="Multiple"
             EnableRowHeader="true" EnableColumnLines="true" ShowSelectedRow="false" ShowSelectedCell="true" ShowSelectionMessage="true">
             <Listeners>
                 <f:Listener Event="beforerowclick" Handler="cancelExampleGridRowClick" />
@@ -55,7 +55,6 @@
             <ul class="example-description-properties">
                 <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="待复核订单">待复核订单</strong>）：初始为 <code>Multiple</code>，按 Ctrl 或 ⌘ 点击行号或业务列头的空白处可追加整行或整列，再次点击完整入选的行号或列头空白可移除相应单元格。</li>
                 <li><code>EnableRowHeader</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="待复核订单">待复核订单</strong>）：初始为 <code>true</code>，通过固定行号选择本行的单元格。</li>
-                <li><code>SelectCellsOnColumnHeaderClick</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="待复核订单">待复核订单</strong>）：初始为 <code>true</code>，点击业务列的列头空白处选中本页该列的单元格。</li>
             </ul>
         </section>
     </template>
