@@ -655,22 +655,6 @@
     <Content Include="gridrowheader\grid_rowheadermenucopy.aspx" />
     <Content Include="gridclipboard\grid_appendcolumn.aspx" />
     <Content Include="gridclipboard\grid_filldown.aspx" />
-    <Content Include="gridrowpinning\grid_pinsinglerow.aspx" />
-    <Compile Include="gridrowpinning\grid_pinsinglerow.aspx.cs">
-      <DependentUpon>grid_pinsinglerow.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="gridrowpinning\grid_pinsinglerow.aspx.designer.cs">
-      <DependentUpon>grid_pinsinglerow.aspx</DependentUpon>
-    </Compile>
-    <Content Include="gridrowpinning\grid_pinselectedrows.aspx" />
-    <Compile Include="gridrowpinning\grid_pinselectedrows.aspx.cs">
-      <DependentUpon>grid_pinselectedrows.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="gridrowpinning\grid_pinselectedrows.aspx.designer.cs">
-      <DependentUpon>grid_pinselectedrows.aspx</DependentUpon>
-    </Compile>
     <Content Include="gridrowheader\grid_dragselectrows.aspx" />
     <Content Include="gridrowheader\grid_copyrowpreservingselection.aspx" />
     <Content Include="gridcellmenu\grid_builtincellmenu.aspx" />
