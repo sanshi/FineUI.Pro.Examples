@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" Title="订单排班" IsFluid="true" ShowBorder="true" ShowHeader="true" DataIDField="Id" runat="server"
-            ShowSelectedRow="false" ShowSelectedCell="true"
+            ShowSelectedRow="false"
             AllowCellEditing="true" ClicksToEdit="2" EnableCellPaste="true" CellSelectionMode="Range">
             <Columns>
                 <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="订单号" Width="115px" EnableColumnEdit="false" />
@@ -50,7 +50,7 @@
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单排班">订单排班</strong>）：初始为 <code>Range</code>，可拖出连续的仓库或班次选区。</li>
+                <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单排班">订单排班</strong>）：初始为 <code>Range</code>，可拖选或按住 Shift 扩展目标选区，选中的单元格会自动高亮。</li>
                 <li><code>AllowCellEditing</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单排班">订单排班</strong>）：初始为 <code>true</code>，仓库和班次列配置了编辑器，订单号只读。</li>
                 <li><code>EnableCellPaste</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单排班">订单排班</strong>）：初始为 <code>true</code>，源数据行数能整除选区行数时会重复填满。</li>
             </ul>

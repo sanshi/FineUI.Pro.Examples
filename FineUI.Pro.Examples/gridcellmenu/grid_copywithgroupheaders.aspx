@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="发货清单" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            ShowSelectedCell="true" ShowSelectedRow="false" EnableCellCopy="true"
+ ShowSelectedRow="false" EnableCellCopy="true"
             CellSelectionMode="Range">
             <Columns>
                 <f:GroupField ColumnID="Order" HeaderText="订单">

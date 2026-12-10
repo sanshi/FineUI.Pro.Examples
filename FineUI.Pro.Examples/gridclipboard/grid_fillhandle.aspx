@@ -11,7 +11,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" Title="客服排班" IsFluid="true" ShowBorder="true" ShowHeader="true" DataIDField="Id" runat="server"
-            ShowSelectedRow="false" ShowSelectedCell="true"
+            ShowSelectedRow="false"
             AllowCellEditing="true" ClicksToEdit="2" CellSelectionMode="Range" EnableCellFillHandle="true">
             <Columns>
                 <f:RenderField ColumnID="Day" DataField="Day" HeaderText="日期" Width="100px" EnableColumnEdit="false" />
