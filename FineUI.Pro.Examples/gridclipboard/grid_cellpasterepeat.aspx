@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" Title="订单排班" IsFluid="true" ShowBorder="true" ShowHeader="true" DataIDField="Id" runat="server"
-            ShowSelectedRow="false"
+
             AllowCellEditing="true" ClicksToEdit="2" EnableCellPaste="true" CellSelectionMode="Range">
             <Columns>
                 <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="订单号" Width="115px" EnableColumnEdit="false" />

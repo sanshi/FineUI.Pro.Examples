@@ -11,7 +11,7 @@
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="订单差异核对" DataIDField="Id" IsFluid="true"
             ShowHeader="true" ShowBorder="true" CellSelectionMode="Multiple" EnableCellRangeStatistics="true"
-            ShowSelectedRow="false" ShowSelectionMessage="true">
+ ShowSelectionMessage="true">
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
                 <f:RenderField ColumnID="Quantity" DataField="Quantity" FieldType="Int" HeaderText="数量" Width="85px" />

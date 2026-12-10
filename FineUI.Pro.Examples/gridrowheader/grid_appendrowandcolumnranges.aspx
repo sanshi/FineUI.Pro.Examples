@@ -11,7 +11,7 @@
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="待复核订单" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
             CellSelectionMode="Multiple"
-            EnableRowHeader="true" EnableColumnLines="true" ShowSelectedRow="false" ShowSelectionMessage="true">
+            EnableRowHeader="true" EnableColumnLines="true" ShowSelectionMessage="true">
             <Listeners>
                 <f:Listener Event="beforerowclick" Handler="cancelExampleGridRowClick" />
             </Listeners>

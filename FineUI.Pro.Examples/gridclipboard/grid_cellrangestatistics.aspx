@@ -11,7 +11,7 @@
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="订单明细" DataIDField="Id" IsFluid="true"
             ShowHeader="true" ShowBorder="true" CellSelectionMode="Range" EnableCellRangeStatistics="true"
-            ShowSelectedRow="false" ShowSelectionMessage="true">
+ ShowSelectionMessage="true">
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
                 <f:RenderField ColumnID="Quantity" DataField="Quantity" FieldType="Int" HeaderText="数量" Width="85px" />
@@ -36,7 +36,6 @@
                 <li><code>FieldType</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单明细">订单明细</strong>的数量列、金额列）：初始分别为 <code>Int</code>、<code>Double</code>，用于识别参与计算的数值。</li>
                 <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单明细">订单明细</strong>）：初始为 <code>Range</code>，可以框选多行金额。</li>
                 <li><code>ShowSelectionMessage</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单明细">订单明细</strong>）：初始为 <code>true</code>，在表格底部显示当前选区的统计结果。</li>
-                <li><code>ShowSelectedRow</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单明细">订单明细</strong>）：初始为 <code>false</code>，框选金额时仅突出选中的格。</li>
             </ul>
         </section>
     </template>
