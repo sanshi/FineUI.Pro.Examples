@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="订单浏览" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            EnableRowHeader="true" SelectCellsOnColumnHeaderClick="true" HighlightCellSelectionHeaders="true" EnableColumnLines="true"
+            EnableRowHeader="true" SelectCellsOnColumnHeaderClick="true" EnableColumnLines="true"
             CellSelectionMode="Range" ShowSelectedRow="false" ShowSelectedCell="true">
             <Listeners>
                 <f:Listener Event="beforerowclick" Handler="cancelExampleGridRowClick" />
@@ -35,7 +35,7 @@
             <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>横向查看订单备注</h3>
             <ol>
                 <li>在<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单浏览">订单浏览</strong>中找到左侧行号 <code>2</code>，将表格底部的横向滚动条拖到最右端。若当前已能显示所有列，先缩窄浏览器窗口。<br />结果：编号列移出左侧，行号仍固定在原处，可与本行的备注“等待复核”对照。</li>
-                <li>点击第二行的备注<strong>等待复核</strong>。<br />结果：仅当前单元格进入选区，固定在左侧的行号 2 和备注列头同时高亮。</li>
+                <li>点击第二行的备注<strong>等待复核</strong>。<br />结果：仅当前单元格进入选区，固定在左侧的行号 2 和备注列头同时高亮。当前使用连续选区，默认显示这两处高亮。</li>
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">

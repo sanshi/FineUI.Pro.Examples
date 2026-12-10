@@ -11,6 +11,7 @@
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="订单金额核对" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
             CellSelectionMode="Range" SelectCellsOnColumnHeaderClick="true"
+            EnableHeaderMenuCellSelection="false" HighlightCellSelectionHeaders="false"
             AllowSorting="true" OnSort="Grid1_Sort" ShowSelectedRow="false" ShowSelectedCell="true" ShowSelectionMessage="true">
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
@@ -36,6 +37,8 @@
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
                 <li><code>SelectCellsOnColumnHeaderClick</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单金额核对">订单金额核对</strong>）：初始为 <code>true</code>，点击业务列的列头空白处选中本页该列的单元格。</li>
+                <li><code>EnableHeaderMenuCellSelection</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单金额核对">订单金额核对</strong>）：初始为 <code>false</code>，金额列菜单依然提供排序，此页通过列头空白处选格。</li>
+                <li><code>HighlightCellSelectionHeaders</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单金额核对">订单金额核对</strong>）：初始为 <code>false</code>，选中本列时保留正文选区高亮，列头保持原底色。</li>
                 <li><code>AllowSorting</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单金额核对">订单金额核对</strong>）：初始为 <code>true</code>，数量列和金额列均可按数值排序。</li>
                 <li><code>EnableHeaderMenu</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单金额核对">订单金额核对</strong>的数量列）：初始为 <code>false</code>，点击可排序的列名时执行排序。</li>
             </ul>
