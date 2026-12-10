@@ -1541,10 +1541,6 @@
 			<TreeNode Text="锁定行基础用法" NavigateUrl="~/gridrowpinning/grid_pinsinglerow.aspx" IsEnterprise="true" />
 			<TreeNode Text="批量锁定行" NavigateUrl="~/gridrowpinning/grid_pinselectedrows.aspx" IsEnterprise="true" />
 		</TreeNode>
-		<TreeNode Text="本页查找" IsEnterprise="true">
-			<TreeNode Text="工具栏中的本页查找" NavigateUrl="~/gridfind/grid_toolbar.aspx" IsEnterprise="true" />
-			<TreeNode Text="分页栏中的本页查找" NavigateUrl="~/gridfind/grid_pageitems.aspx" IsEnterprise="true" />
-		</TreeNode>
 		<TreeNode Text="表格过滤" IsEnterprise="true">
 			<TreeNode Text="过滤" NavigateUrl="~/gridfilter/grid_filter.aspx" IsEnterprise="true">
 			</TreeNode>

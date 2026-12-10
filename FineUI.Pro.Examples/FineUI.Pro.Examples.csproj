@@ -841,19 +841,6 @@
     <Content Include="gridmove\grid_rowsort_tree_rules.aspx" />
     <Content Include="gridmove\grid_rowmove_between2grid.aspx" />
     <Content Include="gridmove\grid_rowmove_columnconfig.aspx" />
-    <Compile Include="gridfind\FindStudents.cs" />
-    <Content Include="gridfind\grid_toolbar.aspx" />
-    <Compile Include="gridfind\grid_toolbar.aspx.cs">
-      <DependentUpon>grid_toolbar.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="gridfind\grid_toolbar.aspx.designer.cs"><DependentUpon>grid_toolbar.aspx</DependentUpon></Compile>
-    <Content Include="gridfind\grid_pageitems.aspx" />
-    <Compile Include="gridfind\grid_pageitems.aspx.cs">
-      <DependentUpon>grid_pageitems.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="gridfind\grid_pageitems.aspx.designer.cs"><DependentUpon>grid_pageitems.aspx</DependentUpon></Compile>
     <Content Include="treemove\siblingsort.aspx" />
     <Content Include="treemove\reparent.aspx" />
     <Content Include="treemove\droprestrictions.aspx" />
