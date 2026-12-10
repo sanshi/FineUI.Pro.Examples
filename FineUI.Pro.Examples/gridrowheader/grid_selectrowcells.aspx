@@ -10,13 +10,12 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="订单交接" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            EnableRowHeader="true" EnableColumnLines="true" CellSelectionMode="Range" EnableCellCopy="true" AllowPaging="true" PageSize="8" ClickOnContextMenu="false"
+            EnableRowHeader="true" RowHeaderWidth="64" EnableColumnLines="true" CellSelectionMode="Range" EnableCellCopy="true" AllowPaging="true" PageSize="8" ClickOnContextMenu="false"
  ShowSelectionMessage="true">
             <Listeners>
                 <f:Listener Event="beforerowclick" Handler="cancelExampleGridRowClick" />
             </Listeners>
             <Columns>
-                <f:RowNumberField ColumnID="OrderRowNumber" Width="64px" />
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
                 <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="85px" FieldType="Int" />
                 <f:RenderField ColumnID="Warehouse" DataField="Warehouse" HeaderText="仓库" Width="130px" />
@@ -46,7 +45,8 @@
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>EnableRowHeader</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单交接">订单交接</strong>）：初始为 <code>true</code>，复用已声明、宽度为 <code>64</code> 的 <code>RowNumberField</code> 作为行头。</li>
+                <li><code>EnableRowHeader</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单交接">订单交接</strong>）：初始为 <code>true</code>，在表格最左侧固定显示行号。</li>
+                <li><code>RowHeaderWidth</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单交接">订单交接</strong>）：初始为 <code>64</code>，将行头设为 64 像素。</li>
                 <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单交接">订单交接</strong>）：初始为 <code>Range</code>，点行号选中这笔订单的全部可见业务列。</li>
                 <li><code>EnableCellCopy</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单交接">订单交接</strong>）：初始为 <code>true</code>，允许从正文菜单复制整行业务数据。</li>
             </ul>
