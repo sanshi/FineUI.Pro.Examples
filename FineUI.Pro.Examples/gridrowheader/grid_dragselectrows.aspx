@@ -10,11 +10,9 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="发运队列" IsFluid="true" Height="260px" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            EnableRowHeader="true" EnableColumnLines="true" CellSelectionMode="Range"
+            EnableRowHeader="true" EnableRowSelection="false" EnableColumnLines="true" CellSelectionMode="Range"
  ShowSelectionMessage="true">
-            <Listeners>
-                <f:Listener Event="beforerowclick" Handler="cancelExampleGridRowClick" />
-            </Listeners>
+
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
                 <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="85px" FieldType="Int" />

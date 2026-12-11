@@ -11,7 +11,7 @@
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="订单查询" DataIDField="Id" IsFluid="true"
             ShowHeader="true" ShowBorder="true" CellSelectionMode="Single"
-            ShowSelectedRow="false" ShowSelectedCell="true" ShowSelectionMessage="true" EnableCellCopy="true">
+            EnableRowSelection="false" ShowSelectionMessage="true" EnableCellCopy="true">
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
                 <f:RenderField ColumnID="Remark" DataField="Remark" HeaderText="备注" Width="200px" />

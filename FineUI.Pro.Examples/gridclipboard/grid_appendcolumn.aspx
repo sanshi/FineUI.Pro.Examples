@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="订单字段对照" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            CellSelectionMode="Multiple"
+            CellSelectionMode="Multiple" EnableRowSelection="false"
  ShowSelectionMessage="true">
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />

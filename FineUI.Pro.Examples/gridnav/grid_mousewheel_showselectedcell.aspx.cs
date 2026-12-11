@@ -4,7 +4,6 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
-using System.Text;
 using System.IO;
 
 namespace FineUI.Pro.Examples.gridnav
@@ -32,25 +31,6 @@ namespace FineUI.Pro.Examples.gridnav
 
         #endregion
 
-        #region Event
-
-        /// <summary>
-        /// 选中了哪些行
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        protected void Button1_Click(object sender, EventArgs e)
-        {
-            StringBuilder sb = new StringBuilder();
-            foreach (object[] dataKeys in Grid1.GetSelectedDataKeys())
-            {
-                sb.AppendFormat("用户名:{0}<br />", dataKeys[1]);
-            }
-            labResult.Text = sb.ToString();
-        }
-
-
-        #endregion
 
     }
 }

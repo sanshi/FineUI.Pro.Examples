@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid DataIDField="Id" ID="Grid1" IsFluid="true" ShowBorder="true" ShowHeader="true" Title="表格" runat="server" EnableCollapse="false"
-            ShowSelectedCell="true" ShowSelectedRow="false" EnableRowHoverState="false" TabVerticalNavigate="true">
+            CellSelectionMode="Single" EnableRowSelection="false" EnableRowHoverState="false" TabVerticalNavigate="true">
             <Columns>
                 <f:RowNumberField />
                 <f:RenderField DataField="Name" HeaderText="姓名" />
@@ -48,9 +48,9 @@
             </ul>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>ShowSelectedCell</code>（<strong class="example-control-reference"
+                <li><code>CellSelectionMode</code>（<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>' title="表格">表格</strong>）：初始为
-                    <code>true</code>，开启当前单元格的可见选择边框。
+                    <code>Single</code>，开启当前单元格的可见选择边框。
                 </li>
                 <li><code>TabVerticalNavigate</code>（<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>' title="表格">表格</strong>）：初始为 <code>true</code>，初始为

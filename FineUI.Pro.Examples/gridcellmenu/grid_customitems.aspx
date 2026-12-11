@@ -22,7 +22,7 @@
         </f:Grid>
         <br />
         <f:Grid ID="Grid2" runat="server" Title="订单详情查询" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            ShowSelectedCell="true" ShowSelectedRow="false" CellContextMenuItemsFunction="orderMenuItems">
+            CellSelectionMode="Single" EnableRowSelection="false" CellContextMenuItemsFunction="orderMenuItems">
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
                 <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="85px" FieldType="Int" />

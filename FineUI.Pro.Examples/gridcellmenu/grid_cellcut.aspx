@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="配送调整" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            CellSelectionMode="Range"
+            CellSelectionMode="Range" EnableRowSelection="false"
             AllowCellEditing="true" ClicksToEdit="2" EnableCellCut="true"
             EnableCellPaste="true">
             <Columns>

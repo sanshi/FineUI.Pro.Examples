@@ -11,7 +11,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" Title="订单明细" IsFluid="true" ShowBorder="true" ShowHeader="true" DataIDField="Id" runat="server"
-            ShowSelectedRow="false" ShowSelectedCell="true"
+            EnableRowSelection="false" CellSelectionMode="Single"
             AllowCellEditing="true" ClicksToEdit="2" EnableCellPaste="true" EnableAfterEditEvent="true" OnAfterEdit="Grid1_AfterEdit">
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="110px">

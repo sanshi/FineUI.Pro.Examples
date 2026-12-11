@@ -3,14 +3,14 @@
 <!DOCTYPE html>
 <html>
 <head runat="server">
-    <title>显示选中单元格（关闭行高亮）</title>
+    <title>仅选中单元格</title>
 
 </head>
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid DataIDField="Id" ID="Grid1" IsFluid="true" ShowBorder="true" ShowHeader="true" Title="表格" runat="server" EnableCollapse="false"
-            ShowSelectedCell="true" ShowSelectedRow="false" EnableRowHoverState="false">
+            CellSelectionMode="Single" EnableRowSelection="false" EnableRowHoverState="false">
             <Columns>
                 <f:RowNumberField />
                 <f:RenderField DataField="Name" HeaderText="姓名" />
@@ -40,18 +40,18 @@
                 <li>方向键改变选中的单元格</li>
                 <li>Tab键转到当前行的下一个单元格（如果当前位于某一行的最后一个单元格，则会跳转到下一行的第一个单元格）</li>
                 <li>Shift+Tab键回退到当前行的上一个单元格（如果当前位于某一行的第一个单元格，则会跳转到上一行的最后一个单元格）</li>
-                <li>ShowSelectedRow=false：禁用表格行的选中样式</li>
+                <li>EnableRowSelection=false：关闭记录选择</li>
                 <li>EnableRowHoverState=false：禁用表格行的鼠标焦点样式</li>
             </ul>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>ShowSelectedCell</code>（<strong class="example-control-reference"
+                <li><code>CellSelectionMode</code>（<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>' title="表格">表格</strong>）：初始为
-                    <code>true</code>，开启当前单元格的可见选择边框。
+                    <code>Single</code>，开启当前单元格的可见选择边框。
                 </li>
-                <li><code>ShowSelectedRow</code>（<strong class="example-control-reference"
+                <li><code>EnableRowSelection</code>（<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>' title="表格">表格</strong>）：初始为 <code>false</code>，初始为
-                    <code>false</code>，不显示普通整行选中高亮。
+                    <code>false</code>，关闭记录选择。
                 </li>
                 <li><code>EnableRowHoverState</code>（<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>' title="表格">表格</strong>）：初始为 <code>false</code>，初始为

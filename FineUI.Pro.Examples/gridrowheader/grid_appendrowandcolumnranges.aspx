@@ -11,10 +11,8 @@
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="待复核订单" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
             CellSelectionMode="Multiple"
-            EnableRowHeader="true" EnableColumnLines="true" ShowSelectionMessage="true">
-            <Listeners>
-                <f:Listener Event="beforerowclick" Handler="cancelExampleGridRowClick" />
-            </Listeners>
+            EnableRowHeader="true" EnableRowSelection="false" EnableColumnLines="true" ShowSelectionMessage="true">
+
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
                 <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="85px" FieldType="Int" />

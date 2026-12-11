@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" Title="库存盘点" IsFluid="true" ShowBorder="true" ShowHeader="true" DataIDField="Id" runat="server"
-            ShowSelectedRow="false" ShowSelectedCell="true"
+            EnableRowSelection="false" CellSelectionMode="Single"
             AllowCellEditing="true" ClicksToEdit="2" EnableCellPaste="true">
             <Columns>
                 <f:RenderField ColumnID="Product" DataField="Product" HeaderText="商品" Width="120px" EnableColumnEdit="false" />

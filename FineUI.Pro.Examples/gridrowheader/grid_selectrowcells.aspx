@@ -10,11 +10,9 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="订单交接" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            EnableRowHeader="true" RowHeaderWidth="64" EnableColumnLines="true" CellSelectionMode="Range" EnableCellCopy="true" AllowPaging="true" PageSize="8" ClickOnContextMenu="false"
+            EnableRowHeader="true" EnableRowSelection="false" RowHeaderWidth="64" EnableColumnLines="true" CellSelectionMode="Range" EnableCellCopy="true" AllowPaging="true" PageSize="8" ClickOnContextMenu="false"
  ShowSelectionMessage="true">
-            <Listeners>
-                <f:Listener Event="beforerowclick" Handler="cancelExampleGridRowClick" />
-            </Listeners>
+
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
                 <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="85px" FieldType="Int" />

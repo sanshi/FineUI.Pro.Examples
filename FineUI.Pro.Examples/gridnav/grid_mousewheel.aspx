@@ -11,7 +11,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" IsFluid="true" Title="表格" EnableCollapse="false" ShowBorder="true" ShowHeader="true" runat="server" EnableCheckBoxSelect="true"
-            DataKeyNames="Id,Name" DataIDField="Id" ShowSelectedCell="true" MouseWheelSelection="true">
+            DataKeyNames="Id,Name" DataIDField="Id" CellSelectionMode="Single" MouseWheelSelection="true">
             <Columns>
                 <f:RowNumberField />
                 <f:RenderField DataField="Name" HeaderText="姓名" />
@@ -44,9 +44,9 @@
             <p>注：选中表格的某一行，滚动鼠标滚轮，观察选中行的改变。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>ShowSelectedCell</code>（<strong class="example-control-reference"
+                <li><code>CellSelectionMode</code>（<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>' title="表格">表格</strong>）：初始为
-                    <code>true</code>，开启当前单元格的可见选择边框。
+                    <code>Single</code>，开启当前单元格的可见选择边框。
                 </li>
                 <li><code>MouseWheelSelection</code>（<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>' title="表格">表格</strong>）：初始为 <code>true</code>，初始为

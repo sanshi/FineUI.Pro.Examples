@@ -41,9 +41,9 @@ namespace FineUI.Pro.Examples.grid
             string message = String.Format("你单击了第 {0} 行，行ID：{1}，姓名：{2}", e.RowIndex + 1, keys[0], keys[1]);
 
             // 选中单元格所在的行
-            if (Grid1.SelectedCell != null && Grid1.SelectedCell.Length > 0)
+            if (!String.IsNullOrEmpty(e.ColumnID))
             {
-                message += String.Format("，列：{0}", Grid1.SelectedCell[1]);
+                message += String.Format("，列：{0}", e.ColumnID);
             }
 
             ShowNotify(message);

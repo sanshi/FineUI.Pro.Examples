@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="启用右键菜单的订单" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            ShowSelectedCell="true" ShowSelectedRow="false" EnableCellCopy="true">
+            CellSelectionMode="Single" EnableRowSelection="false" EnableCellCopy="true">
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
                 <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="85px" FieldType="Int" />
@@ -21,7 +21,7 @@
         </f:Grid>
         <br />
         <f:Grid ID="Grid2" runat="server" Title="关闭右键菜单的订单" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            ShowSelectedCell="true" ShowSelectedRow="false" ShowCellContextMenu="false"
+            CellSelectionMode="Single" EnableRowSelection="false" ShowCellContextMenu="false"
             EnableCellCopy="true">
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />

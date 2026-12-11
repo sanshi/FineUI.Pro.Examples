@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid DataIDField="Id" ID="Grid1" IsFluid="true" ShowBorder="true" ShowHeader="true" Title="表格" runat="server" EnableCollapse="false"
-            ShowSelectedCell="true">
+            CellSelectionMode="Single">
             <Columns>
                 <f:RowNumberField />
                 <f:RenderField DataField="Name" HeaderText="姓名" />
@@ -40,13 +40,13 @@
                 <li>方向键改变选中的单元格</li>
                 <li>Tab键转到当前行的下一个单元格（如果当前位于某一行的最后一个单元格，则会跳转到下一行的第一个单元格）</li>
                 <li>Shift+Tab键回退到当前行的上一个单元格（如果当前位于某一行的第一个单元格，则会跳转到上一行的最后一个单元格）</li>
-                <li>ShowSelectedCell：显式选中单元格样式</li>
+                <li>CellSelectionMode：显式选中单元格样式</li>
             </ul>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>ShowSelectedCell</code>（<strong class="example-control-reference"
+                <li><code>CellSelectionMode</code>（<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>' title="表格">表格</strong>）：初始为
-                    <code>true</code>，开启当前单元格的可见选择边框。
+                    <code>Single</code>，开启当前单元格的可见选择边框。
                 </li>
             </ul>
         </section>

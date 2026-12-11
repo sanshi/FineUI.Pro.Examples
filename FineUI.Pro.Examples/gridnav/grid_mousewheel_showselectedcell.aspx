@@ -10,8 +10,8 @@
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
-        <f:Grid ID="Grid1" IsFluid="true" Title="表格" EnableCollapse="false" ShowBorder="true" ShowHeader="true" runat="server" EnableCheckBoxSelect="true"
-            DataKeyNames="Id,Name" DataIDField="Id" ShowSelectedCell="true" ShowSelectedRow="false" EnableRowHoverState="false" MouseWheelSelection="true">
+        <f:Grid ID="Grid1" IsFluid="true" Title="表格" EnableCollapse="false" ShowBorder="true" ShowHeader="true" runat="server"
+            DataKeyNames="Id,Name" DataIDField="Id" CellSelectionMode="Single" EnableRowSelection="false" EnableRowHoverState="false" MouseWheelSelection="true">
             <Columns>
                 <f:RowNumberField />
                 <f:RenderField DataField="Name" HeaderText="姓名" />
@@ -22,7 +22,6 @@
             </Columns>
         </f:Grid>
         <br />
-        <f:Button ID="Button1" runat="server" CssClass="marginr" Text="选中了哪些行" OnClick="Button1_Click">
         </f:Button>
         <br />
         <br />
@@ -44,17 +43,17 @@
             <p>注：选中表格的某一个单元格，滚动鼠标滚轮，观察选中单元格的改变。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>ShowSelectedCell</code>（<strong class="example-control-reference"
+                <li><code>CellSelectionMode</code>（<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>' title="表格">表格</strong>）：初始为
-                    <code>true</code>，开启当前单元格的可见选择边框。
+                    <code>Single</code>，开启当前单元格的可见选择边框。
                 </li>
                 <li><code>MouseWheelSelection</code>（<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>' title="表格">表格</strong>）：初始为 <code>true</code>，初始为
                     <code>true</code>，滚轮用于移动当前行选择。
                 </li>
-                <li><code>ShowSelectedRow</code>（<strong class="example-control-reference"
+                <li><code>EnableRowSelection</code>（<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>' title="表格">表格</strong>）：初始为 <code>false</code>，初始为
-                    <code>false</code>，不显示普通整行选中高亮。
+                    <code>false</code>，关闭记录选择。
                 </li>
                 <li><code>EnableRowHoverState</code>（<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>' title="表格">表格</strong>）：初始为 <code>false</code>，初始为
