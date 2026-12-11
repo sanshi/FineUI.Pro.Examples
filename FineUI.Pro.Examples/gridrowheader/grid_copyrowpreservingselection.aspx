@@ -11,8 +11,8 @@
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="待审订单" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
             EnableRowHeader="true" EnableColumnLines="true" CellSelectionMode="Range" EnableCellCopy="true" ClickOnContextMenu="false"
-            EnableCheckBoxSelect="true" CheckBoxSelectOnly="false"
-            EnableRowSelection="true" ShowSelectionMessage="true">
+            EnableCheckBoxSelect="true" CheckBoxSelectOnly="false" EnableRowSelection="true"
+            ShowSelectionMessage="true">
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
                 <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="85px" FieldType="Int" />
@@ -41,6 +41,9 @@
             <ul class="example-description-properties">
                 <li><code>EnableRowHeader</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="待审订单">待审订单</strong>）：初始为 <code>true</code>，行号位于复选框之前。</li>
                 <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="待审订单">待审订单</strong>）：初始为 <code>Range</code>，行号单击只选中本行的业务格。</li>
+                <li><code>EnableRowSelection</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="待审订单">待审订单</strong>）：初始为 <code>true</code>，
+                    也是默认值，允许勾选待审订单。
+                </li>
                 <li><code>EnableCheckBoxSelect</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="待审订单">待审订单</strong>）：初始为 <code>true</code>，显示用于管理待审订单的复选框。</li>
                 <li><code>CheckBoxSelectOnly</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="待审订单">待审订单</strong>）：初始为 <code>false</code>，普通业务格单击也能选中记录。</li>
                 <li><code>ClickOnContextMenu</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="待审订单">待审订单</strong>）：初始为 <code>false</code>。

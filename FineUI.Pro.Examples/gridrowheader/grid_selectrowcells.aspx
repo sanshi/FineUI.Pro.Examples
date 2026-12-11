@@ -46,6 +46,9 @@
                 <li><code>EnableRowHeader</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单交接">订单交接</strong>）：初始为 <code>true</code>，在表格最左侧固定显示行号。</li>
                 <li><code>RowHeaderWidth</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单交接">订单交接</strong>）：初始为 <code>64</code>，将行头设为 64 像素。</li>
                 <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单交接">订单交接</strong>）：初始为 <code>Range</code>，点行号选中这笔订单的全部可见业务列。</li>
+                <li><code>EnableRowSelection</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单交接">订单交接</strong>）：初始为 <code>false</code>，
+                    关闭记录选择，单击正文只选中单元格。
+                </li>
                 <li><code>EnableCellCopy</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单交接">订单交接</strong>）：初始为 <code>true</code>，允许从正文菜单复制整行业务数据。</li>
             </ul>
         </section>
