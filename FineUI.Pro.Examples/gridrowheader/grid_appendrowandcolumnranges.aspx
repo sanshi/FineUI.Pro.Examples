@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="待复核订单" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            CellSelectionMode="Multiple"
+            EnableCellSelection="true" CellSelectionMode="Multiple"
             EnableRowHeader="true" EnableRowSelection="false" EnableColumnLines="true" ShowSelectionMessage="true">
 
             <Columns>

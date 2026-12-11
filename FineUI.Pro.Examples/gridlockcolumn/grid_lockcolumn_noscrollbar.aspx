@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid DataIDField="Id" ID="Grid1" IsFluid="true" ShowBorder="true" ShowHeader="true" Title="表格" runat="server" AllowColumnLocking="true"
-            EnableCollapse="false" CellSelectionMode="Single" EnableRowSelection="false">
+            EnableCollapse="false" EnableCellSelection="true" CellSelectionMode="Single" EnableRowSelection="false">
             <Columns>
                 <f:RowNumberField />
                 <f:RenderField EnableLock="true" Locked="true" DataField="Name" HeaderText="姓名" />
@@ -33,7 +33,7 @@
         <br />
         本实例综合考察如下几个条件：
         <ul>
-            <li>启用单元格选中样式：CellSelectionMode=Single</li>
+            <li>启用单元格选择：EnableCellSelection=true，CellSelectionMode=Single</li>
             <li>关闭行选择：EnableRowSelection=false</li>
             <li>页面加载时不出现横向滚动条</li>
             <li>默认“性别”列处于隐藏状态</li>

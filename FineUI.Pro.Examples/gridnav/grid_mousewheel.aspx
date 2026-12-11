@@ -11,7 +11,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" IsFluid="true" Title="表格" EnableCollapse="false" ShowBorder="true" ShowHeader="true" runat="server" EnableCheckBoxSelect="true"
-            DataKeyNames="Id,Name" DataIDField="Id" CellSelectionMode="Single" MouseWheelSelection="true">
+            DataKeyNames="Id,Name" DataIDField="Id" EnableCellSelection="true" CellSelectionMode="Single" MouseWheelSelection="true">
             <Columns>
                 <f:RowNumberField />
                 <f:RenderField DataField="Name" HeaderText="姓名" />

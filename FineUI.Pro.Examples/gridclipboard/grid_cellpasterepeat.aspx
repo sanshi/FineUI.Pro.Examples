@@ -11,7 +11,7 @@
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" Title="订单排班" IsFluid="true" ShowBorder="true" ShowHeader="true" DataIDField="Id" runat="server"
 
-            AllowCellEditing="true" ClicksToEdit="2" EnableCellPaste="true" CellSelectionMode="Range" EnableRowSelection="false">
+            AllowCellEditing="true" ClicksToEdit="2" EnableCellPaste="true" EnableCellSelection="true" CellSelectionMode="Range" EnableRowSelection="false">
             <Columns>
                 <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="订单号" Width="115px" EnableColumnEdit="false" />
                 <f:RenderField ColumnID="Warehouse" DataField="Warehouse" HeaderText="仓库" Width="150px">

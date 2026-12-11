@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="发运仓库调整" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            CellSelectionMode="Range" EnableRowSelection="false" AllowCellEditing="true" ClicksToEdit="2" EnableCellFillDown="true"
+            EnableCellSelection="true" CellSelectionMode="Range" EnableRowSelection="false" AllowCellEditing="true" ClicksToEdit="2" EnableCellFillDown="true"
  ShowSelectionMessage="true">
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" EnableColumnEdit="false" />

@@ -23,7 +23,7 @@
                     </Items>
                 </f:Panel>
 
-                <f:Grid runat="server" ID="Grid1" CellSelectionMode="Single" Block="12" BlockMD="6" Height="220" Title="表格（Grid）" ShowHeader="true" ShowBorder="true" DataIDField="Id"
+                <f:Grid runat="server" ID="Grid1" EnableCellSelection="true" CellSelectionMode="Single" Block="12" BlockMD="6" Height="220" Title="表格（Grid）" ShowHeader="true" ShowBorder="true" DataIDField="Id"
                     DataTextField="Name" EnableCheckBoxSelect="true" EnableMultiSelect="true" SelectedRowIDArray="a,b"
                     RowDataBoundFunction="onGridRowDataBound">
                     <Columns>

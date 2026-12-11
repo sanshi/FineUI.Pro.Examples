@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="订单交接" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            EnableRowHeader="true" EnableRowSelection="false" RowHeaderWidth="64" EnableColumnLines="true" CellSelectionMode="Range" EnableCellCopy="true" AllowPaging="true" PageSize="8"
+            EnableRowHeader="true" EnableRowSelection="false" RowHeaderWidth="64" EnableColumnLines="true" EnableCellSelection="true" CellSelectionMode="Range" EnableCellCopy="true" AllowPaging="true" PageSize="8"
  ShowSelectionMessage="true">
 
             <Columns>

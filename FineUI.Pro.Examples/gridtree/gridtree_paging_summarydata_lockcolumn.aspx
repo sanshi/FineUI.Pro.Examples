@@ -18,7 +18,7 @@
         <f:Grid ID="Grid1" IsFluid="true" ShowBorder="true" ShowHeader="true" Title="树表格" Height="400px" runat="server" EnableCollapse="false"
             EnableCheckBoxSelect="true" EnableTree="true" TreeColumn="Name" DataIDField="Id" DataParentIDField="ParentId" OnRowDataBound="Grid1_RowDataBound"
             AllowPaging="true" IsDatabasePaging="true" PageSize="2" OnPageIndexChanged="Grid1_PageIndexChanged" EnableSummary="true" SummaryPosition="Bottom"
-            AllowColumnLocking="true" CellSelectionMode="Single">
+            AllowColumnLocking="true" EnableCellSelection="true" CellSelectionMode="Single">
             <Columns>
                 <f:RowNumberField />
                 <f:RenderField EnableLock="true" ColumnID="Name" ExpandUnusedSpace="true" MinWidth="150px" DataField="Name" HeaderText="名称" />

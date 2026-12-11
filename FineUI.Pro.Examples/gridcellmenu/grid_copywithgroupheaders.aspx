@@ -11,7 +11,7 @@
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid ID="Grid1" runat="server" Title="发货清单" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
  EnableCellCopy="true"
-            CellSelectionMode="Range" EnableRowSelection="false">
+            EnableCellSelection="true" CellSelectionMode="Range" EnableRowSelection="false">
             <Columns>
                 <f:GroupField ColumnID="Order" HeaderText="订单">
                     <Columns>

@@ -10,7 +10,7 @@
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
-        <f:Grid ID="Grid1" IsFluid="true" Title="表格（跨页选中行）" EnableCollapse="false" PageSize="5" ShowBorder="true" ShowHeader="true" AllowPaging="true" CellSelectionMode="Single"
+        <f:Grid ID="Grid1" IsFluid="true" Title="表格（跨页选中行）" EnableCollapse="false" PageSize="5" ShowBorder="true" ShowHeader="true" AllowPaging="true" EnableCellSelection="true" CellSelectionMode="Single"
             IsDatabasePaging="false" runat="server" EnableCheckBoxSelect="true" DataTextField="Name" KeepCurrentSelection="true" DataIDField="Id"
             ClearSelectionBeforePaging="false" KeepPagedSelection="true">
             <Columns>

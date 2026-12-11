@@ -16,7 +16,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid DataIDField="Id" ID="Grid1" IsFluid="true" ShowBorder="true" ShowHeader="true" Title="表格（进入编辑状态后，从弹出窗体中选择用户）" EnableCollapse="false"
-            Height="350px" runat="server" AllowCellEditing="true" CellSelectionMode="Single" ClicksToEdit="1">
+            Height="350px" runat="server" AllowCellEditing="true" EnableCellSelection="true" CellSelectionMode="Single" ClicksToEdit="1">
             <Toolbars>
                 <f:Toolbar ID="Toolbar1" runat="server">
                     <Items>

@@ -10,7 +10,7 @@
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Grid DataIDField="Id" ID="Grid1" IsFluid="true" ShowBorder="true" ShowHeader="true" Title="表格" runat="server" EnableCollapse="false"
-            CellSelectionMode="Single" EnableRowSelection="false" EnableRowHoverState="false">
+            EnableCellSelection="true" CellSelectionMode="Single" EnableRowSelection="false" EnableRowHoverState="false">
             <Columns>
                 <f:RowNumberField />
                 <f:RenderField DataField="Name" HeaderText="姓名" />
