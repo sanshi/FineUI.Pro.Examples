@@ -1486,7 +1486,7 @@
 			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="单元格剪贴板" IsEnterprise="true">
-			<TreeNode Text="复制" IsEnterprise="true">
+			<TreeNode Text="复制与剪切" IsEnterprise="true">
 				<TreeNode Text="复制单个单元格" NavigateUrl="~/gridclipboard/grid_cellcopysingle.aspx" IsEnterprise="true">
 				</TreeNode>
 				<TreeNode Text="复制连续选区" NavigateUrl="~/gridclipboard/grid_cellcopyrange.aspx" IsEnterprise="true">
@@ -1495,8 +1495,8 @@
 				</TreeNode>
 				<TreeNode Text="复制选区（含分组表头）" NavigateUrl="~/gridcellmenu/grid_copywithgroupheaders.aspx" IsEnterprise="true">
 				</TreeNode>
-			</TreeNode>
-			<TreeNode Text="剪切单元格" NavigateUrl="~/gridcellmenu/grid_cellcut.aspx" IsEnterprise="true">
+				<TreeNode Text="剪切单元格" NavigateUrl="~/gridcellmenu/grid_cellcut.aspx" IsEnterprise="true">
+				</TreeNode>
 			</TreeNode>
 			<TreeNode Text="粘贴" IsEnterprise="true">
 				<TreeNode Text="从 Excel 粘贴数据" NavigateUrl="~/gridclipboard/grid_cellpastefromexcel.aspx" IsEnterprise="true">
