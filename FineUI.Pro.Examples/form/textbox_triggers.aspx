@@ -12,15 +12,17 @@
             <Items>
                 <f:TextBox runat="server" ID="tbxCustomer" Label="客户" AutoShowClearIcon="true">
                     <Triggers>
-                        <f:Trigger Name="Search" IconFont="Search" ToolTip="查询客户" ClickHandler="searchCustomer"></f:Trigger>
-                        <f:Trigger Name="Add" IconFont="Plus" ToolTip="新增客户" ClickHandler="addCustomer"></f:Trigger>
-                        <f:Trigger Name="Details" IconFont="Info" ToolTip="查看客户详情" ClickHandler="showCustomer" Enabled="false"></f:Trigger>
+                        <f:Trigger Name="Search" IconFont="Search" ToolTip="查询客户" ClickHandler="onSearchCustomerClick"></f:Trigger>
+                        <f:Trigger Name="Add" IconFont="Plus" ToolTip="新增客户" ClickHandler="onAddCustomerClick"></f:Trigger>
+                        <f:Trigger Name="Details" IconFont="Info" ToolTip="查看客户详情" ClickHandler="onShowCustomerClick" Enabled="false"></f:Trigger>
                     </Triggers>
                 </f:TextBox>
             </Items>
         </f:SimpleForm>
     </form>
     <script>
+        var tbxCustomerClientID = '<%= tbxCustomer.ClientID %>';
+
         const customers = [
             ['C101', '华东商贸'],
             ['C102', '华北机电']
@@ -29,14 +31,14 @@
 
         function selectCustomer(customer) {
             currentCustomer = customer;
-            const field = F.ui['<%= tbxCustomer.ClientID %>'];
+            const field = F(tbxCustomerClientID);
             field.getTrigger('Details').setEnabled(!!customer);
             if (customer) {
                 field.setValue(customer[1]);
             }
         }
 
-        function searchCustomer() {
+        function onSearchCustomerClick(event) {
             const keyword = this.getValue().trim();
             const matches = customers.filter(row => row[1].includes(keyword));
             selectCustomer(matches.length === 1 ? matches[0] : null);
@@ -45,7 +47,7 @@
             }
         }
 
-        function addCustomer() {
+        function onAddCustomerClick(event) {
             F.prompt({
                 title: '新增客户',
                 message: '客户名称',
@@ -62,17 +64,18 @@
             });
         }
 
-        function showCustomer() {
+        function onShowCustomerClick(event) {
             if (currentCustomer) {
                 F.alert(F.htmlEncode(currentCustomer.join(' ')));
             }
         }
 
-        F.ready(function () {
-            const field = F.ui['<%= tbxCustomer.ClientID %>'];
+        F.ready(function() {
+            const field = F(tbxCustomerClientID);
             field.on('input', () => selectCustomer(null));
             field.on('cleariconclick', () => selectCustomer(null));
         });
+
     </script>
     <template id="example-description">
         <section aria-label="页面描述">
@@ -85,7 +88,8 @@
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>Triggers</code>（<strong class="example-control-reference" data-example-control="<%= tbxCustomer.ClientID %>" title="客户">客户</strong>）：按声明顺序添加查询、新增和详情，详情初始禁用。</li>
+                <li><code>Triggers</code>（<strong class="example-control-reference" data-example-control="<%= tbxCustomer.ClientID %>"
+                        title="客户">客户</strong>）：按声明顺序添加查询、新增和详情，详情初始禁用。</li>
             </ul>
         </section>
     </template>

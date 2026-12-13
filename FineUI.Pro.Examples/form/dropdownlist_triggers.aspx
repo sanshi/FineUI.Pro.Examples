@@ -16,7 +16,7 @@
                         <f:ListItem Text="财务部" Value="D02"></f:ListItem>
                     </Items>
                     <Triggers>
-                        <f:Trigger Name="Add" IconFont="Plus" ToolTip="新增部门" ClickHandler="addDepartment"></f:Trigger>
+                        <f:Trigger Name="Add" IconFont="Plus" ToolTip="新增部门" ClickHandler="onAddDepartmentClick"></f:Trigger>
                     </Triggers>
                 </f:DropDownList>
             </Items>
@@ -28,7 +28,7 @@
             ['D02', '财务部']
         ];
 
-        function addDepartment() {
+        function onAddDepartmentClick(event) {
             const field = this;
             F.prompt({
                 title: '新增部门',
@@ -46,6 +46,7 @@
                 }
             });
         }
+
     </script>
     <template id="example-description">
         <section aria-label="页面描述">
@@ -57,7 +58,8 @@
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>Triggers</code>（<strong class="example-control-reference" data-example-control="<%= ddlDepartment.ClientID %>" title="部门">部门</strong>）：追加一个名为 <code>Add</code> 的按钮，原下拉和清空按钮保留。</li>
+                <li><code>Triggers</code>（<strong class="example-control-reference" data-example-control="<%= ddlDepartment.ClientID %>"
+                        title="部门">部门</strong>）：追加一个名为 <code>Add</code> 的按钮，原下拉和清空按钮保留。</li>
             </ul>
         </section>
     </template>
