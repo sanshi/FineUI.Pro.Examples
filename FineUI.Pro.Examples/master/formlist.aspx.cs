@@ -152,18 +152,8 @@ namespace FineUI.Pro.Examples.master
 
         }
 
-        protected void ttbSearch_Trigger1Click(object sender, EventArgs e)
+        protected void tbxSearch_Search(object sender, EventArgs e)
         {
-            ttbSearch.Text = String.Empty;
-            ttbSearch.ShowTrigger1 = false;
-
-            ShowNotify("尚未实现！");
-        }
-
-        protected void ttbSearch_Trigger2Click(object sender, EventArgs e)
-        {
-            ttbSearch.ShowTrigger1 = true;
-
             ShowNotify("尚未实现！");
         }
 

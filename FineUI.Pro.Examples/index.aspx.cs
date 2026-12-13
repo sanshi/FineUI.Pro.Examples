@@ -284,10 +284,9 @@ namespace FineUI.Pro.Examples
         {
             if (!String.IsNullOrEmpty(_searchText))
             {
-                ttbxSearch.Text = _searchText;
-                ttbxSearch.ShowTrigger1 = true;
-                ttbxSearch.Width = 200;
-                ttbxSearch.CssClass = "searchbox expanded";
+                tbxSearch.Text = _searchText;
+                tbxSearch.Width = 200;
+                tbxSearch.CssClass = "searchbox expanded";
             }
         }
 

@@ -78,8 +78,8 @@ namespace FineUI.Pro.Examples.dropdownbox
             DataView view2 = table2.DefaultView;
             view2.Sort = String.Format("{0} {1}", sortField, sortDirection);
 
-            string searchKeyword = ttbSearch.Text.Trim();
-            if (!String.IsNullOrEmpty(searchKeyword) && ttbSearch.ShowTrigger1)
+            string searchKeyword = tbxSearch.Text.Trim();
+            if (!String.IsNullOrEmpty(searchKeyword))
             {
                 // RowFilter的用法：http://www.csharp-examples.net/dataview-rowfilter/
                 view2.RowFilter = String.Format("Name LIKE '*{0}*'", DataSourceUtil.EscapeLikeValue(searchKeyword));
@@ -110,18 +110,8 @@ namespace FineUI.Pro.Examples.dropdownbox
         }
 
 
-        protected void ttbSearch_Trigger1Click(object sender, EventArgs e)
+        protected void tbxSearch_Search(object sender, EventArgs e)
         {
-            ttbSearch.Text = String.Empty;
-            ttbSearch.ShowTrigger1 = false;
-
-            BindGrid();
-        }
-
-        protected void ttbSearch_Trigger2Click(object sender, EventArgs e)
-        {
-            ttbSearch.ShowTrigger1 = true;
-
             BindGrid();
         }
 

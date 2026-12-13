@@ -166,13 +166,13 @@ namespace FineUI.Pro.Examples.form {
         protected global::FineUI.Pro.FormRow fromSelectVehicle;
         
         /// <summary>
-        /// ttb_SelectVehicle control.
+        /// tbxSelectVehicle control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::FineUI.Pro.TwinTriggerBox ttb_SelectVehicle;
+        protected global::FineUI.Pro.TriggerBox tbxSelectVehicle;
         
         /// <summary>
         /// txtRemark control.

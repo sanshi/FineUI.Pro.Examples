@@ -81,19 +81,10 @@ namespace FineUI.Pro.Examples.iframe
             AutoBindGrid();
         }
 
-        protected void ttbSearch_Trigger1Click(object sender, EventArgs e)
+        protected void tbxSearch_Search(object sender, EventArgs e)
         {
             AutoBindGrid();
 
-            ttbSearch.Text = String.Empty;
-            ttbSearch.ShowTrigger1 = false;
-        }
-
-        protected void ttbSearch_Trigger2Click(object sender, EventArgs e)
-        {
-            AutoBindGrid();
-
-            ttbSearch.ShowTrigger1 = true;
         }
     }
 }

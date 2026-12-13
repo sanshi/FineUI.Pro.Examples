@@ -67,13 +67,13 @@ namespace FineUI.Pro.Examples.dropdownbox {
         protected global::FineUI.Pro.Form Form5;
         
         /// <summary>
-        /// ttbSearch control.
+        /// tbxSearch control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::FineUI.Pro.TwinTriggerBox ttbSearch;
+        protected global::FineUI.Pro.TriggerBox tbxSearch;
         
         /// <summary>
         /// rblAtSchool control.

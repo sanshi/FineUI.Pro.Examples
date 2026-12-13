@@ -21,10 +21,10 @@
                                     <Rows>
                                         <f:FormRow>
                                             <Items>
-                                                <f:TwinTriggerBox Width="300px" runat="server" EmptyText="在姓名中查找" ShowLabel="false" ID="ttbSearch"
-                                                    ShowTrigger1="false" OnTrigger1Click="ttbSearch_Trigger1Click" OnTrigger2Click="ttbSearch_Trigger2Click"
-                                                    Trigger1Icon="Clear" Trigger2Icon="Search">
-                                                </f:TwinTriggerBox>
+                                                <f:TriggerBox Width="300px" runat="server" EmptyText="在姓名中查找" ShowLabel="false" ID="tbxSearch"
+                                                    OnClearIconClick="tbxSearch_Search" OnTriggerClick="tbxSearch_Search" AutoShowClearIcon="true"
+                                                    TriggerIcon="Search">
+                                                </f:TriggerBox>
                                                 <f:RadioButtonList ID="rblAtSchool" Label="是否在校" OnSelectedIndexChanged="rblAtSchool_SelectedIndexChanged"
                                                     runat="server">
                                                     <f:RadioItem Text="全部" Value="-1" Selected="true" />
@@ -69,7 +69,7 @@
             <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>筛选后选择人员</h3>
             <ol>
                 <li>
-                    展开面板后的<strong class="example-control-reference" data-example-control="<%= ttbSearch.ClientID %>"
+                    展开面板后的<strong class="example-control-reference" data-example-control="<%= tbxSearch.ClientID %>"
                         title="在姓名中查找">在姓名中查找</strong>输入框中输入<code>陈</code>，点击搜索图标。<br />
                     结果：后台按姓名过滤表格，只显示匹配“陈”的记录，分页回到第一页。
                 </li>

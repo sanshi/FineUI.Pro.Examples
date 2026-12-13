@@ -15,10 +15,9 @@
                     <Rows>
                         <f:FormRow runat="server">
                             <Items>
-                                <f:TwinTriggerBox runat="server" EmptyText="在姓名中搜索" ShowLabel="false" ID="ttbSearch" ShowTrigger1="false"
-                                    OnTrigger1Click="ttbSearch_Trigger1Click" OnTrigger2Click="ttbSearch_Trigger2Click" Trigger1Icon="Clear"
-                                    Trigger2Icon="Search">
-                                </f:TwinTriggerBox>
+                                <f:TriggerBox runat="server" EmptyText="在姓名中搜索" ShowLabel="false" ID="tbxSearch" OnClearIconClick="tbxSearch_Search"
+                                    OnTriggerClick="tbxSearch_Search" AutoShowClearIcon="true" TriggerIcon="Search">
+                                </f:TriggerBox>
                                 <f:RadioButtonList ID="rblAtSchool" ShowLabel="false" MarginLeft="20px"
                                     OnSelectedIndexChanged="RadioButtonList1_SelectedIndexChanged" runat="server">
                                     <f:RadioItem Text="全部" Value="all" Selected="true" />

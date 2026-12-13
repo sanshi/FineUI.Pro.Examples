@@ -64,8 +64,8 @@
                         </f:FormRow>
                         <f:FormRow runat="server" ID="fromSelectVehicle">
                             <Items>
-                                <f:TwinTriggerBox ID="ttb_SelectVehicle" Label="选择车辆" ShowTrigger1="false" Trigger2Icon="Search" runat="server"
-                                    EnableEdit="false" ShowRedStar="true"></f:TwinTriggerBox>
+                                <f:TriggerBox ID="tbxSelectVehicle" Label="选择车辆" TriggerIcon="Search" runat="server" EnableEdit="false" ShowRedStar="true">
+                                </f:TriggerBox>
                             </Items>
                         </f:FormRow>
                         <f:FormRow runat="server">
@@ -131,7 +131,7 @@
                 <li>
                     在<strong class="example-control-reference" data-example-control="<%= Panel_CurrentApproval.ClientID %>"
                         title="当前审批">当前审批</strong>中选择<code>驳回</code>。<br />
-                    结果：意见变化后回发，后台隐藏上方<strong class="example-control-reference" data-example-control="<%= ttb_SelectVehicle.ClientID %>"
+                    结果：意见变化后回发，后台隐藏上方<strong class="example-control-reference" data-example-control="<%= tbxSelectVehicle.ClientID %>"
                         title="选择车辆">选择车辆</strong>整行。
                 </li>
                 <li>

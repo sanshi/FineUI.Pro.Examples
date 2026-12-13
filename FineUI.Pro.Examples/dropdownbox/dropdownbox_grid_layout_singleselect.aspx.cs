@@ -80,8 +80,8 @@ namespace FineUI.Pro.Examples.dropdownbox
 
             List<string> filters = new List<string>();
 
-            string searchKeyword = ttbSearch.Text.Trim();
-            if (!String.IsNullOrEmpty(searchKeyword) && ttbSearch.ShowTrigger1)
+            string searchKeyword = tbxSearch.Text.Trim();
+            if (!String.IsNullOrEmpty(searchKeyword))
             {
                 // RowFilter的用法：http://www.csharp-examples.net/dataview-rowfilter/
                 filters.Add(String.Format("Name LIKE '*{0}*'", DataSourceUtil.EscapeLikeValue(searchKeyword)));
@@ -124,18 +124,8 @@ namespace FineUI.Pro.Examples.dropdownbox
         }
 
 
-        protected void ttbSearch_Trigger1Click(object sender, EventArgs e)
+        protected void tbxSearch_Search(object sender, EventArgs e)
         {
-            ttbSearch.Text = String.Empty;
-            ttbSearch.ShowTrigger1 = false;
-
-            BindGrid();
-        }
-
-        protected void ttbSearch_Trigger2Click(object sender, EventArgs e)
-        {
-            ttbSearch.ShowTrigger1 = true;
-
             BindGrid();
         }
 

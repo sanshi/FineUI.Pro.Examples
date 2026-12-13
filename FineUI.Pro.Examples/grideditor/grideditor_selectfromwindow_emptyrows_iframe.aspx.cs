@@ -30,7 +30,7 @@ namespace FineUI.Pro.Examples.grideditor
 
             List<string> filters = new List<string>();
             
-            string searchKeyword = ttbSearch.Text.Trim();
+            string searchKeyword = tbxSearch.Text.Trim();
             if (!String.IsNullOrEmpty(searchKeyword))
             {
                 filters.Add(String.Format("Name LIKE '*{0}*'", DataSourceUtil.EscapeLikeValue(searchKeyword)));
@@ -63,18 +63,8 @@ namespace FineUI.Pro.Examples.grideditor
         }
 
 
-        protected void ttbSearch_Trigger1Click(object sender, EventArgs e)
+        protected void tbxSearch_Search(object sender, EventArgs e)
         {
-            ttbSearch.Text = String.Empty;
-            ttbSearch.ShowTrigger1 = false;
-
-            BindGrid();
-        }
-
-        protected void ttbSearch_Trigger2Click(object sender, EventArgs e)
-        {
-            ttbSearch.ShowTrigger1 = true;
-
             BindGrid();
         }
 

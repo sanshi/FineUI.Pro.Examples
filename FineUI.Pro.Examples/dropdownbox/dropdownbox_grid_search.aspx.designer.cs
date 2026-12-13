@@ -67,13 +67,13 @@ namespace FineUI.Pro.Examples.dropdownbox {
         protected global::System.Web.UI.WebControls.Label Label1;
         
         /// <summary>
-        /// ttbSearch 控件。
+        /// tbxSearch 控件。
         /// </summary>
         /// <remarks>
         /// 自动生成的字段。
         /// 若要进行修改，请将字段声明从设计器文件移到代码隐藏文件。
         /// </remarks>
-        protected global::FineUI.Pro.TwinTriggerBox ttbSearch;
+        protected global::FineUI.Pro.TriggerBox tbxSearch;
         
         /// <summary>
         /// btnGetSelection 控件。
