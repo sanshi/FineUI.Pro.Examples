@@ -11,7 +11,7 @@ namespace FineUI.Pro.Examples.config
         protected global::FineUI.Pro.Grid Grid1;
         protected global::FineUI.Pro.Toolbar ToolbarFilters;
         protected global::FineUI.Pro.DropDownList ddlCategory;
-        protected global::FineUI.Pro.TriggerBox tbxSearch;
+        protected global::FineUI.Pro.TextBox tbxSearch;
         protected global::FineUI.Pro.Toolbar ToolbarOptions;
         protected global::FineUI.Pro.Label labResultCount;
     }

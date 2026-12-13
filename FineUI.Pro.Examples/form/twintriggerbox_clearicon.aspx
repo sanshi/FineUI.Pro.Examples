@@ -11,8 +11,8 @@
         <f:PageManager ID="PageManager1" runat="server" />
         <f:SimpleForm ID="SimpleForm1" IsFluid="true" BodyPadding="10" EnableCollapse="false" Title="表单" ShowHeader="true" runat="server">
             <Items>
-                <f:TwinTriggerBox ID="TwinTriggerBox1" ShowLabel="false" Trigger1Icon="Clear" EmptyText="搜索用户名" Trigger2Icon="Search"
-                    OnTrigger1Click="TwinTriggerBox1_Trigger1Click" OnTrigger2Click="TwinTriggerBox1_Trigger2Click" AutoShowClearIcon="true" runat="server">
+                <f:TwinTriggerBox ID="TwinTriggerBox1" ShowLabel="false" EmptyText="搜索用户名" Trigger2Icon="Search"
+                    OnClearIconClick="TwinTriggerBox1_ClearIconClick" OnTrigger2Click="TwinTriggerBox1_Trigger2Click" AutoShowClearIcon="true" runat="server">
                     <Listeners>
                         <f:Listener Event="change" Handler="onTwinTriggerBox1Change"></f:Listener>
                     </Listeners>
@@ -87,7 +87,7 @@
             <ul class="example-description-properties">
                 <li><code>AutoShowClearIcon</code>（<strong class="example-control-reference" data-example-control="<%= TwinTriggerBox1.ClientID %>"
                         title="搜索用户名">搜索用户名</strong>）：初始为 <code>true</code>，有内容时显示清空图标。</li>
-                <li><code>OnTrigger1Click</code>（<strong class="example-control-reference" data-example-control="<%= TwinTriggerBox1.ClientID %>"
+                <li><code>OnClearIconClick</code>（<strong class="example-control-reference" data-example-control="<%= TwinTriggerBox1.ClientID %>"
                         title="搜索用户名">搜索用户名</strong>）：处理清空图标点击，后台显示取消搜索提示。</li>
                 <li><code>OnTrigger2Click</code>（<strong class="example-control-reference" data-example-control="<%= TwinTriggerBox1.ClientID %>"
                         title="搜索用户名">搜索用户名</strong>）：处理搜索图标点击，后台读取当前关键词并显示提示。</li>

@@ -10,7 +10,7 @@
         <f:PageManager ID="PageManager1" runat="server" />
         <f:SimpleForm ID="SimpleForm1" IsFluid="true" BodyPadding="10px" EnableCollapse="false" ShowBorder="true" Title="表单" ShowHeader="true" runat="server">
             <Items>
-                <f:TriggerBox ID="tbxMyBox1" ShowLabel="false" runat="server" Text="默认值" TriggerIcon="Clear" AutoShowClearIcon="true">
+                <f:TriggerBox ID="tbxMyBox1" ShowLabel="false" runat="server" Text="默认值" AutoShowClearIcon="true">
                 </f:TriggerBox>
                 <f:Button ID="btnSubmit" Text="提交表单" OnClick="btnSubmit_Click" runat="server"></f:Button>
             </Items>
@@ -18,7 +18,7 @@
     </form>
     <template id="example-description">
         <section aria-label="页面描述">
-            <p>演示输入框有值时自动显示清空图标，点击后清空内容并隐藏图标。</p>
+            <p>演示输入框有值时自动显示清空图标，点击后清空内容并隐藏图标。独立清空不需要手工指定图标。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-close" aria-hidden="true"></i>清空再读取</h3>
             <ol>
                 <li>
@@ -26,7 +26,7 @@
                     结果：浏览器立即清空输入，清空图标随之隐藏。
                 </li>
                 <li>
-                    关闭提示后重新输入文字。<br />
+                    重新输入文字。<br />
                     结果：清空图标再次出现，可以继续清空。
                 </li>
             </ol>

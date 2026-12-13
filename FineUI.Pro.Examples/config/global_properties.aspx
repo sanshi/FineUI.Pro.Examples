@@ -35,12 +35,11 @@
                                 <f:Listener runat="server" Event="change" Handler="onConfigQueryChange" />
                             </Listeners>
                         </f:DropDownList>
-                        <f:TriggerBox runat="server" ID="tbxSearch" Label="搜索配置项" LabelAlign="Top" BoxFlex="3" EmptyText="名称、含义或可选值" TriggerIcon="Clear"
-                            AutoShowClearIcon="true">
+                        <f:TextBox runat="server" ID="tbxSearch" Label="搜索配置项" LabelAlign="Top" BoxFlex="3" EmptyText="名称、含义或可选值" AutoShowClearIcon="true">
                             <Listeners>
                                 <f:Listener runat="server" Event="change" Handler="onConfigQueryChange" />
                             </Listeners>
-                        </f:TriggerBox>
+                        </f:TextBox>
                     </Items>
                 </f:Toolbar>
                 <f:Toolbar runat="server" ID="ToolbarOptions" Position="Top">
