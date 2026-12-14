@@ -1,74 +1,28 @@
 using System;
-using System.Collections.Generic;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace FineUI.Pro.Examples.form
 {
     public partial class twintriggerbox_blur : PageBase
     {
-        protected void Page_Load(object sender, EventArgs e)
+        protected void Search(object sender, EventArgs e)
         {
-            if (!IsPostBack)
+            var keyword = TwinTriggerBox1.Text?.Trim();
+            // 删除全部文字后失焦也会执行第二个按钮，此时应取消上次搜索。
+            if (string.IsNullOrEmpty(keyword))
             {
-
+                CancelSearch(sender, e);
+                return;
             }
+
+            TwinTriggerBox1.ShowTrigger1 = true;
+            ShowNotify("在关键词“" + keyword + "”中搜索");
         }
 
-        protected void Page_CustomEvent(object sender, CustomEventArgs e)
+        protected void CancelSearch(object sender, EventArgs e)
         {
-            if (e.EventName == "TwinTriggerBox1Blur")
-            {
-                if (!String.IsNullOrEmpty(TwinTriggerBox1.Text))
-                {
-                    TwinTriggerBox1_Trigger2Click(null, null);
-                }
-                else
-                {
-                    TwinTriggerBox1_Trigger1Click(null, null);
-                }
-            }
-        }
-
-
-        
-        protected void TwinTriggerBox1_Trigger2Click(object sender, EventArgs e)
-        {
-            // 点击 TwinTriggerBox 的搜索按钮
-            if (!String.IsNullOrEmpty(TwinTriggerBox1.Text))
-            {
-                // 执行搜索动作
-                ShowNotify(String.Format("在关键词“{0}”中搜索", TwinTriggerBox1.Text));
-                TwinTriggerBox1.ShowTrigger1 = true;
-
-                UpdateClientJSParameter(TwinTriggerBox1.Text);
-            }
-            else
-            {
-                ShowNotify("请输入你要搜索的关键词！");
-            }
-        }
-
-
-        protected void TwinTriggerBox1_Trigger1Click(object sender, EventArgs e)
-        {
-            // 点击 TwinTriggerBox 的取消按钮
-            ShowNotify("取消搜索！");
-
-            // 执行清空动作
             TwinTriggerBox1.Text = "";
             TwinTriggerBox1.ShowTrigger1 = false;
-
-            UpdateClientJSParameter("");
+            ShowNotify("取消搜索！");
         }
-
-
-        // 更新客户端变量
-        private void UpdateClientJSParameter(string text)
-        {
-            PageContext.RegisterStartupScript(String.Format("updateLastTriggerBoxValue({0});", JsHelper.Enquote(text)));
-        }
-
     }
 }

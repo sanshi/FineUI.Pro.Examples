@@ -601,6 +601,7 @@
     <Content Include="form\textbox_autocomplete.aspx" />
     <Content Include="datepicker\timepicker_clearicon.aspx" />
     <Content Include="form\triggerbox_triggerboxurl.aspx" />
+    <Content Include="form\triggerbox_blur.aspx" />
     <Content Include="form\twintriggerbox_blur.aspx" />
     <Content Include="form\numberbox_commas.aspx" />
     <Content Include="formlayout\layout_multi_section_form_layout.aspx" />
@@ -3583,6 +3584,13 @@
     </Compile>
     <Compile Include="form\twintriggerbox_clearicon.aspx.designer.cs">
       <DependentUpon>twintriggerbox_clearicon.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="form\triggerbox_blur.aspx.cs">
+      <DependentUpon>triggerbox_blur.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="form\triggerbox_blur.aspx.designer.cs">
+      <DependentUpon>triggerbox_blur.aspx</DependentUpon>
     </Compile>
     <Compile Include="form\twintriggerbox_blur.aspx.cs">
       <DependentUpon>twintriggerbox_blur.aspx</DependentUpon>

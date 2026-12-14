@@ -100,9 +100,11 @@
 			</TreeNode>
 			<TreeNode Text="触发器输入框（清空图标）" NavigateUrl="~/form/triggerbox_clearicon.aspx">
 			</TreeNode>
+			<TreeNode Text="触发器输入框（失焦搜索）" NavigateUrl="~/form/triggerbox_blur.aspx">
+			</TreeNode>
 			<TreeNode Text="两个触发器输入框" NavigateUrl="~/form/twintriggerbox.aspx">
 			</TreeNode>
-			<TreeNode Text="两个触发器输入框（失去焦点事件）" NavigateUrl="~/form/twintriggerbox_blur.aspx">
+			<TreeNode Text="两个触发器输入框（失焦搜索）" NavigateUrl="~/form/twintriggerbox_blur.aspx">
 			</TreeNode>
 			<TreeNode Text="两个触发器输入框（清空图标）" NavigateUrl="~/form/twintriggerbox_clearicon.aspx">
 			</TreeNode>
