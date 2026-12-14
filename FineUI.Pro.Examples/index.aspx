@@ -76,8 +76,8 @@
                                         <div class="breadcrumb-inner">
                                         </div>
                                         <div class="breadcrumb-icons">
-                                            <a data-qtip="查看页面描述和源代码" href="javascript:onToolSourceCodeClick();"><i
-                                                    class="f-icon f-iconfont f-iconfont-code"></i></a>
+                                            <button type="button" class="f-tool f-tool-icon-only" data-source-code-toggle data-bind-source-click aria-label="页面描述和源代码" aria-pressed="false" data-qtip="查看页面描述和源代码"><i
+                                                    class="f-icon f-iconfont f-iconfont-code"></i></button>
                                             <a data-qtip="刷新本页" href="javascript:onToolRefreshClick();"><i class="f-icon f-iconfont f-iconfont-refresh"></i></a>
                                             <a data-qtip="在新标签页中打开" href="javascript:onToolNewWindowClick();"><i
                                                     class="f-icon f-iconfont f-iconfont-new-tab"></i></a>
@@ -240,7 +240,7 @@
                                         </f:Tab>
                                     </Tabs>
                                     <Tools>
-                                        <f:Tool runat="server" IconFont="_Code" CssClass="tabtool viewcode" ToolTip="查看页面描述和源代码" ID="toolSourceCode"
+                                        <f:Tool runat="server" IconFont="_Code" CssClass="tabtool viewcode" ToolTip="查看页面描述和源代码" ID="toolSourceCode" EnablePress="true" TabIndex="0"
                                             ClickHandler="onToolSourceCodeClick"></f:Tool>
                                         <f:Tool runat="server" IconFont="_Refresh" CssClass="tabtool" ToolTip="刷新本页" ID="toolRefresh"
                                             ClickHandler="onToolRefreshClick">
@@ -295,6 +295,7 @@
         var PARAMS = {
             mainPanel: '<%= mainPanel.ClientID %>',
             mainTabStrip: '<%= mainTabStrip.ClientID %>',
+            toolSourceCode: '<%= toolSourceCode.ClientID %>',
             treeMenu: '<%= treeMenu.ClientID %>',
             sidebarRegion: '<%= sidebarRegion.ClientID %>',
             btnCollapseSidebar: '<%= btnCollapseSidebar.ClientID %>',

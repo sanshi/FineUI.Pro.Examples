@@ -1486,6 +1486,7 @@
     <Content Include="window\window_minwidth.aspx" />
     <Content Include="panel\panel_disabled.aspx" />
     <Content Include="panel\panel_tools_text.aspx" />
+    <Content Include="panel\panel_tools_pressed.aspx" />
     <Content Include="panel\panel_tools_custom_expand.aspx" />
     <Content Include="window\window_maximized_fixed.aspx" />
     <Content Include="window\window_maximized_script.aspx" />
@@ -10906,6 +10907,13 @@
     </Compile>
     <Compile Include="panel\panel_tools_text.aspx.designer.cs">
       <DependentUpon>panel_tools_text.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="panel\panel_tools_pressed.aspx.cs">
+      <DependentUpon>panel_tools_pressed.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="panel\panel_tools_pressed.aspx.designer.cs">
+      <DependentUpon>panel_tools_pressed.aspx</DependentUpon>
     </Compile>
     <Compile Include="panel\panel_tools_custom_expand.aspx.cs">
       <DependentUpon>panel_tools_custom_expand.aspx</DependentUpon>
