@@ -18,7 +18,7 @@
     <meta name="sourcefiles" content="/res/css/layout-preview.css;/res/js/layout-preview.js" />
 </head>
 <body class="f-body-darkerbg">
-    <nested_responsive_form id="_form1" runat="server">
+    <form id="_form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
         <div class="layout-preview" data-layout-preview data-layout-targets="<%= FineUI.Pro.ControlUtil.FindControl("PanelExample1").ClientID %>">
             <div class="layout-preview-tools">
@@ -133,7 +133,7 @@
                 </Items>
             </f:Panel>
         </div>
-    </nested_responsive_form>
+    </form>
     <script src="../res/js/layout-preview.js"></script>
     <template id="example-description">
         <section aria-label="页面描述">
