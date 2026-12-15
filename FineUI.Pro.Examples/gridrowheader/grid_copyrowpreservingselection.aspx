@@ -21,9 +21,7 @@
             </Columns>
         </f:Grid>
         <br />
-        <div style="display:flex; flex-direction:column;">
-            <f:TextArea ID="txaCopyResult" runat="server" Label="粘贴结果" LabelAlign="Top" Width="530px" Height="145px" CssStyle="max-width:100%;" />
-        </div>
+        <f:TextArea ID="txaCopyResult" runat="server" Label="粘贴结果" LabelAlign="Top" Width="530px" Height="145px" CssStyle="max-width:100%;" />
     </form>
     <template id="example-description">
         <section aria-label="页面描述">

@@ -23,10 +23,7 @@
         <br />
         <f:Button ID="btnCopyHandover" Text="复制交接单（含表头）" ClickHandler="onCopyHandoverClick" runat="server" />
         <br />
-        <div style="display:flex; flex-direction:column;">
-            <f:TextArea ID="txaCopyResult" Label="粘贴结果" LabelAlign="Top" runat="server"
-                Width="520px" Height="130px" CssStyle="max-width:100%;" />
-        </div>
+        <f:TextArea ID="txaCopyResult" Label="粘贴结果" LabelAlign="Top" runat="server" Width="520px" Height="130px" CssStyle="max-width:100%;" />
     </form>
     <script>
         function onCopyHandoverClick(event) {

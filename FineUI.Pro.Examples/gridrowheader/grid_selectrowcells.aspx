@@ -22,10 +22,7 @@
             </Columns>
         </f:Grid>
         <br />
-        <div style="display:flex; flex-direction:column;">
-            <f:TextArea ID="txaCopyResult" runat="server" Label="粘贴结果" LabelAlign="Top"
-                Width="530px" Height="145px" CssStyle="max-width:100%;" />
-        </div>
+        <f:TextArea ID="txaCopyResult" runat="server" Label="粘贴结果" LabelAlign="Top" Width="530px" Height="145px" CssStyle="max-width:100%;" />
     </form>
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <template id="example-description">
