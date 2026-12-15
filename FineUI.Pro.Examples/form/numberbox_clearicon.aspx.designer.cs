@@ -9,8 +9,5 @@ namespace FineUI.Pro.Examples.form
         protected global::FineUI.Pro.NumberBox nbxPrice;
         protected global::FineUI.Pro.NumberBox nbxDiscount;
         protected global::FineUI.Pro.NumberBox nbxCount;
-        protected global::FineUI.Pro.Button btnSpin;
-        protected global::FineUI.Pro.Button btnClear;
-        protected global::FineUI.Pro.Button btnTotal;
     }
 }

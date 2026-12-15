@@ -7,7 +7,7 @@ namespace FineUI.Pro.Examples.form
         protected global::FineUI.Pro.PageManager PageManager1;
         protected global::FineUI.Pro.SimpleForm SimpleForm1;
         protected global::FineUI.Pro.TextBox tbxOrder;
-        protected global::FineUI.Pro.Button btnCancelShipment;
-        protected global::FineUI.Pro.Button btnFind;
+        protected global::FineUI.Pro.CheckBox cbxVisible;
+        protected global::FineUI.Pro.CheckBox cbxEnabled;
     }
 }

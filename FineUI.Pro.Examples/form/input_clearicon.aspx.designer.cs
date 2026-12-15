@@ -10,8 +10,5 @@ namespace FineUI.Pro.Examples.form
         protected global::FineUI.Pro.NumberBox nbxAmount;
         protected global::FineUI.Pro.TextArea taNotes;
         protected global::FineUI.Pro.DatePicker dpDelivery;
-        protected global::FineUI.Pro.Button btnToggle;
-        protected global::FineUI.Pro.Button btnSubmit;
-        protected global::FineUI.Pro.Button btnReset;
     }
 }

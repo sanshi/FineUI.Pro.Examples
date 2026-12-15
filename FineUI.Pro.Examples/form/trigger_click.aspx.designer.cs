@@ -6,7 +6,6 @@ namespace FineUI.Pro.Examples.form
         protected global::System.Web.UI.HtmlControls.HtmlForm form1;
         protected global::FineUI.Pro.PageManager PageManager1;
         protected global::FineUI.Pro.SimpleForm SimpleForm1;
-        protected global::FineUI.Pro.TextBox tbxBill;
-        protected global::FineUI.Pro.Button btnSubmit;
+        protected global::FineUI.Pro.TextBox tbxProduct;
     }
 }
