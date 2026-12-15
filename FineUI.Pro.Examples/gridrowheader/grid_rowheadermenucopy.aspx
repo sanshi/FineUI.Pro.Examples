@@ -22,7 +22,7 @@
             </Columns>
         </f:Grid>
         <br />
-        <f:TextArea ID="txaCopyResult" runat="server" Label="粘贴结果" LabelAlign="Top" Width="530px" Height="145px" CssStyle="max-width:100%;" />
+        <f:TextArea ID="txaCopyResult" runat="server" Label="粘贴结果" LabelAlign="Top" Width="530px" Height="145px" />
     </form>
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <template id="example-description">

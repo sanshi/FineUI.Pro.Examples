@@ -21,7 +21,7 @@
             </Columns>
         </f:Grid>
         <br />
-        <f:TextArea ID="txaCopyResult" Label="粘贴结果" LabelAlign="Top" runat="server" Width="520px" Height="130px" CssStyle="max-width:100%;" />
+        <f:TextArea ID="txaCopyResult" Label="粘贴结果" LabelAlign="Top" runat="server" Width="520px" Height="130px" />
     </form>
     <template id="example-description">
         <section aria-label="页面描述">

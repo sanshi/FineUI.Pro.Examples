@@ -38,8 +38,7 @@
             </Columns>
         </f:Grid>
         <br />
-        <f:TextArea ID="txaPasteSource" Label="待粘贴的订单明细" LabelAlign="Top" Readonly="true" runat="server" Width="520px" Height="106px"
-            CssStyle="max-width:100%;" />
+        <f:TextArea ID="txaPasteSource" Label="待粘贴的订单明细" LabelAlign="Top" Readonly="true" runat="server" Width="520px" Height="106px" />
     </form>
     <template id="example-description">
         <section aria-label="页面描述">

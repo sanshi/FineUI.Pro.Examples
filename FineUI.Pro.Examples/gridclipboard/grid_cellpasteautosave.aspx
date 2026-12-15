@@ -40,8 +40,7 @@
         <br />
         <f:Label ID="labResult" EncodeText="true" Text="保存结果：等待订单修改。" runat="server" />
         <br />
-        <f:TextArea ID="txaPasteSource" Label="待粘贴的五笔订单" LabelAlign="Top" Readonly="true" runat="server" Width="520px" Height="150px"
-            CssStyle="max-width:100%;" />
+        <f:TextArea ID="txaPasteSource" Label="待粘贴的五笔订单" LabelAlign="Top" Readonly="true" runat="server" Width="520px" Height="150px" />
     </form>
     <template id="example-description">
         <section aria-label="页面描述">
