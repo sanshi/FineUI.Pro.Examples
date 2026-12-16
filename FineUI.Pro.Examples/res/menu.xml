@@ -59,6 +59,10 @@
 				</TreeNode>
 				<TreeNode Text="按钮分组（按下状态分组）" NavigateUrl="~/button/button_buttongroup_pressgroup.aspx">
 				</TreeNode>
+				<TreeNode Text="按钮分组（按下状态，垂直显示）" NavigateUrl="~/button/button_buttongroup_pressgroup_vertical.aspx">
+				</TreeNode>
+				<TreeNode Text="按钮分组（分段显示）" NavigateUrl="~/button/button_buttongroup_segmented.aspx">
+				</TreeNode>
 				<TreeNode Text="按钮分组（布局）" NavigateUrl="~/button/button_buttongroup_layout.aspx">
 				</TreeNode>
 				<TreeNode Text="按钮分组（改变按钮文本）" NavigateUrl="~/button/button_buttongroup_changetext.aspx">

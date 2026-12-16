@@ -157,6 +157,8 @@
     <Content Include="button\button_client_disable.aspx" />
     <Content Include="button\button_buttongroup.aspx" />
     <Content Include="button\button_buttongroup_vertical.aspx" />
+    <Content Include="button\button_buttongroup_segmented.aspx" />
+    <Content Include="button\button_buttongroup_pressgroup_vertical.aspx" />
     <Content Include="button\button_buttongroup_pressgroup.aspx" />
     <Content Include="calendar\calendar_monthrange_confirmbutton.aspx" />
     <Content Include="calendar\calendar_timerange_confirmbutton.aspx" />
@@ -1778,8 +1780,22 @@
       <DependentUpon>button_buttongroup_vertical.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="button\button_buttongroup_segmented.aspx.cs">
+      <DependentUpon>button_buttongroup_segmented.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="button\button_buttongroup_pressgroup_vertical.aspx.cs">
+      <DependentUpon>button_buttongroup_pressgroup_vertical.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="button\button_buttongroup_vertical.aspx.designer.cs">
       <DependentUpon>button_buttongroup_vertical.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="button\button_buttongroup_segmented.aspx.designer.cs">
+      <DependentUpon>button_buttongroup_segmented.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="button\button_buttongroup_pressgroup_vertical.aspx.designer.cs">
+      <DependentUpon>button_buttongroup_pressgroup_vertical.aspx</DependentUpon>
     </Compile>
     <Compile Include="button\button_buttongroup_pressgroup.aspx.cs">
       <DependentUpon>button_buttongroup_pressgroup.aspx</DependentUpon>
