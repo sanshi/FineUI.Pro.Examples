@@ -10,14 +10,14 @@
         <f:PageManager ID="PageManager1" runat="server" />
         <f:SimpleForm runat="server" ID="SimpleForm1" IsFluid="true" BodyPadding="10" Title="触发按钮点击事件" ShowHeader="true">
             <Items>
-                <f:TextBox runat="server" ID="tbxProduct" Label="商品编号">
+                <f:TriggerBox runat="server" ID="tbxProduct" Label="商品编号">
                     <Triggers>
-                        <f:Trigger Name="Search" IconFont="_Search" ToolTip="查询"
+                        <f:Trigger Name="Search" IsDefault="true" IconFont="_Search" ToolTip="查询"
                             ClickHandler="onCheckProductClick" OnClick="tbxProduct_Search_Click" />
                         <f:Trigger Name="Details" IconFont="_Info" ToolTip="详情"
                             ClickHandler="onCheckProductClick" OnClick="tbxProduct_Details_Click" />
                     </Triggers>
-                </f:TextBox>
+                </f:TriggerBox>
             </Items>
         </f:SimpleForm>
     </form>
@@ -48,8 +48,12 @@
                     结果：详情事件回发一次，后台读取新编号并提示<code>详情：P202</code>。
                 </li>
             </ol>
+            <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>回车执行查询</h3>
+            <p>在<strong class="example-control-reference" data-example-control="<%= tbxProduct.ClientID %>" title="商品编号">商品编号</strong>中输入 <code>P303</code>，按回车。<br />
+                结果：页面回发一次，后台提示<code>查询：P303</code>，不会执行详情操作。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
+                <li><code>IsDefault</code>（<strong class="example-control-reference" data-example-control="<%= tbxProduct.ClientID %>" title="商品编号">商品编号</strong>的查询按钮）：设为 <code>true</code>，将查询指定为输入框的默认操作。多个按钮只能指定一个默认操作。</li>
                 <li>
                     <code>ClickHandler</code>（<strong class="example-control-reference"
                         data-example-control="<%= tbxProduct.ClientID %>" title="商品编号">商品编号</strong>的两个触发按钮）：

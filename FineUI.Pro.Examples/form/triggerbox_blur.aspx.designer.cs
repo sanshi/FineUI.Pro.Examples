@@ -47,5 +47,6 @@ namespace FineUI.Pro.Examples.form {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::FineUI.Pro.TriggerBox TriggerBox1;
+        protected global::FineUI.Pro.TriggerBox tbxNamed;
     }
 }
