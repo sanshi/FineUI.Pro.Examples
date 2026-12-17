@@ -288,17 +288,17 @@ namespace FineUI.Pro.Examples
         /// <param name="message"></param>
         public virtual void ShowNotify(string message)
         {
-            ShowNotify(message, MessageBoxIcon.Information);
+            ShowNotify(message, MessageBoxKind.Information);
         }
 
         /// <summary>
         /// 显示通知对话框（普通文本，HTML 转义）
         /// </summary>
         /// <param name="message"></param>
-        /// <param name="messageIcon"></param>
-        public virtual void ShowNotify(string message, MessageBoxIcon messageIcon)
+        /// <param name="messageKind"></param>
+        public virtual void ShowNotify(string message, MessageBoxKind messageKind)
         {
-            Notify n = CreateNotify(messageIcon);
+            Notify n = CreateNotify(messageKind);
             n.Message = message;
             n.Show();
         }
@@ -309,27 +309,27 @@ namespace FineUI.Pro.Examples
         /// <param name="message"></param>
         public virtual void ShowNotify(RawHtml message)
         {
-            ShowNotify(message, MessageBoxIcon.Information);
+            ShowNotify(message, MessageBoxKind.Information);
         }
 
         /// <summary>
         /// 显示通知对话框（可信 HTML，原样输出不转义）
         /// </summary>
         /// <param name="message"></param>
-        /// <param name="messageIcon"></param>
-        public virtual void ShowNotify(RawHtml message, MessageBoxIcon messageIcon)
+        /// <param name="messageKind"></param>
+        public virtual void ShowNotify(RawHtml message, MessageBoxKind messageKind)
         {
-            Notify n = CreateNotify(messageIcon);
+            Notify n = CreateNotify(messageKind);
             n.MessageRawHtml = message;
             n.Show();
         }
 
         // 构建统一配置的通知框（消息由调用方分别按普通文本 / 可信 HTML 设置）
-        private Notify CreateNotify(MessageBoxIcon messageIcon)
+        private Notify CreateNotify(MessageBoxKind messageKind)
         {
             Notify n = new Notify();
             n.Target = Target.Top;
-            n.MessageBoxIcon = messageIcon;
+            n.MessageBoxKind = messageKind;
             n.PositionX = Position.Center;
             n.PositionY = Position.Top;
             n.DisplayMilliseconds = 3000;

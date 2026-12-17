@@ -84,7 +84,7 @@
             if (!F(Grid2ClientID).hasSelection()) {
                 F.alert({
                     message: '请至少选择一项！',
-                    messageIcon: 'information'
+                    messageKind: 'information'
                 });
                 return false;
             };
@@ -108,7 +108,7 @@
             var selectedRows = grid.getSelectedRows();
             F.confirm({
                 message: F.rawHtml('你确定要删除选中的&nbsp;<b>' + selectedRows.length + '</b>&nbsp;项吗？'),
-                messageIcon: 'warning',
+                messageKind: 'warning',
                 ok: function() {
                     F.customEvent('Grid2_DeleteRows', {
                         selectedRows: selectedRows

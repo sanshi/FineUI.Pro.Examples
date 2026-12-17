@@ -20,11 +20,11 @@ namespace FineUI.Pro.Examples.mobile.window
             if (tbxUserName.Text == "admin" && tbxPassword.Text == "admin")
             {
                 Window1.Hidden = true;
-                ShowNotify("成功登录！", MessageBoxIcon.Success);
+                ShowNotify("成功登录！", MessageBoxKind.Success);
             }
             else
             {
-                ShowNotify("用户名或密码错误！", MessageBoxIcon.Error);
+                ShowNotify("用户名或密码错误！", MessageBoxKind.Error);
             }
         }
 

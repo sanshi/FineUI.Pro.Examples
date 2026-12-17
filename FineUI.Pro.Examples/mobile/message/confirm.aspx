@@ -37,7 +37,7 @@
                 titleAlign: 'center',
                 closable: false,
                 buttonPlain: true,
-                messageIcon: '',
+                messageKind: 'none',
                 buttons: [{
                     buttonId: 'cancel',
                     text: '不退出'
@@ -66,7 +66,7 @@
                 titleAlign: 'center',
                 closable: false,
                 buttonPlain: true,
-                messageIcon: '',
+                messageKind: 'none',
                 buttons: [{
                     buttonId: 'cancel',
                     text: '取消',

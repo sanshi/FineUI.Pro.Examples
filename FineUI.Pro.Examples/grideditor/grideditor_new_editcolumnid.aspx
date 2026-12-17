@@ -92,7 +92,7 @@
                 ok: function() {
                     F(Grid1ClientID).rejectChanges();
                 },
-                messageIcon: 'question'
+                messageKind: 'question'
             });
         }
 

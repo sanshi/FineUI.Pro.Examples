@@ -28,7 +28,7 @@
                 ok: function() {
                     F.customEvent('Operation2Confirm');
                 },
-                messageIcon: 'question'
+                messageKind: 'question'
             });
         }
 
@@ -41,7 +41,7 @@
                 cancel: function() {
                     F.customEvent('Operation3Cancel');
                 },
-                messageIcon: 'question'
+                messageKind: 'question'
             });
         }
 

@@ -24,7 +24,7 @@ namespace FineUI.Pro.Examples.message
             Notify n = new Notify();
             n.ID = notifyId;
             n.MessageRawHtml = new RawHtml("<div class=\"addtabcontainer\"><a href=\"javascript:openExampleHello('" + notifyId + "');\">向父页面添加选项卡</a></div>");
-            n.MessageBoxIcon = MessageBoxIcon.None;
+            n.MessageBoxKind = MessageBoxKind.None;
             n.PositionX = Position.Right;
             n.PositionY = Position.Bottom;
             n.DisplayMilliseconds = 0;

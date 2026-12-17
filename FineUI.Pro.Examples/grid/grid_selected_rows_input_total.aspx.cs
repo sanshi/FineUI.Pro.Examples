@@ -55,7 +55,7 @@ namespace FineUI.Pro.Examples.grid
             sb.AppendFormat("共 {0} 件商品，总计 ¥{1}", Request.Form["TOTAL_NUMBER"], Request.Form["TOTAL_PRICE"]);
 
             // 这里拼的是 HTML（有序列表 + 分隔线），要按可信 HTML 传，否则标签会被转义、原样显示给用户
-            ShowNotify(new RawHtml(sb.ToString()), MessageBoxIcon.Information);
+            ShowNotify(new RawHtml(sb.ToString()), MessageBoxKind.Information);
         }
 
 

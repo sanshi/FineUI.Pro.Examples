@@ -59,7 +59,7 @@
             if (!F(Grid1ClientID).hasSelection()) {
                 F.alert({
                     message: '没有选中项！',
-                    messageIcon: 'information',
+                    messageKind: 'information',
                     target: '_top'
                 });
                 return false;

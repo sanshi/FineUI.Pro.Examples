@@ -18,7 +18,7 @@ namespace FineUI.Pro.Examples.message
             Alert alert = new Alert();
             alert.Message = tbxMessage.Text;
             alert.Title = tbxTitle.Text;
-            alert.MessageBoxIcon = (MessageBoxIcon)Enum.Parse(typeof(MessageBoxIcon), rblMessageBoxIcon.SelectedValue, true);
+            alert.MessageBoxKind = (MessageBoxKind)Enum.Parse(typeof(MessageBoxKind), rblMessageBoxKind.SelectedValue, true);
             alert.Target = (Target)Enum.Parse(typeof(Target), rblTarget.SelectedValue, true);
 
 

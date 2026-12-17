@@ -18,7 +18,7 @@ namespace FineUI.Pro.Examples.message
             Prompt prompt = new Prompt();
             prompt.Message = tbxMessage.Text;
             prompt.Title = tbxTitle.Text;
-            prompt.MessageBoxIcon = (MessageBoxIcon)Enum.Parse(typeof(MessageBoxIcon), rblMessageBoxIcon.SelectedValue, true);
+            prompt.MessageBoxKind = (MessageBoxKind)Enum.Parse(typeof(MessageBoxKind), rblMessageBoxKind.SelectedValue, true);
             prompt.Target = (Target)Enum.Parse(typeof(Target), rblTarget.SelectedValue, true);
 
             if (cbxIsMultiLine.Checked)

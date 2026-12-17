@@ -15,12 +15,12 @@ namespace FineUI.Pro.Examples.basic
 
         protected void btnHello_Click(object sender, EventArgs e)
         {
-            Alert.Show("你好 FineUI.Pro！", MessageBoxIcon.Warning);
+            Alert.Show("你好 FineUI.Pro！", MessageBoxKind.Warning);
         }
 
         protected void btnHello2_Click(object sender, EventArgs e)
         {
-            Alert.ShowInTop("你好 FineUI.Pro！", MessageBoxIcon.Information);
+            Alert.ShowInTop("你好 FineUI.Pro！", MessageBoxKind.Information);
         }
     }
 }

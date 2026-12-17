@@ -110,7 +110,7 @@
             // 自定义提示框
             F.alert({
                 message: F.rawHtml(alertHtml.join('')),
-                messageIcon: '',
+                messageKind: 'none',
                 header: false,
                 buttonPlain: true,
                 ok: function() {

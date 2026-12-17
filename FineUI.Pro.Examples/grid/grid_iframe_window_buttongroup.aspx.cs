@@ -33,7 +33,7 @@ namespace FineUI.Pro.Examples.grid
             // 2. 关闭本窗体，然后回发父窗体
             //PageContext.RegisterStartupScript(ActiveWindow.GetHidePostBackReference());
 
-            PageContext.RegisterStartupScript("F.notify({message:'添加成功！',messageIcon:'information',target:'_top',header:false,displayMilliseconds:3000,positionX:'center',positionY:'top'});" + ActiveWindow.GetHidePostBackReference());
+            PageContext.RegisterStartupScript("F.notify({message:'添加成功！',messageKind:'information',target:'_top',header:false,displayMilliseconds:3000,positionX:'center',positionY:'top'});" + ActiveWindow.GetHidePostBackReference());
         }
 
         protected void btnSaveRefresh_Click(object sender, EventArgs e)

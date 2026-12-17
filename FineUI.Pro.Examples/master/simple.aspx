@@ -34,7 +34,7 @@
         function onButton1Click(event) {
             F.notify({
                 message: '你点击了内容页中的按钮',
-                messageIcon: 'information',
+                messageKind: 'information',
                 target: '_top',
                 header: false,
                 displayMilliseconds: 2000,

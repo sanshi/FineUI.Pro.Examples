@@ -127,7 +127,7 @@
 
                 F.confirm({
                     message: '删除选中行？',
-                    messageIcon: 'warning',
+                    messageKind: 'warning',
                     target: '_top',
                     ok: function() {
                         F.customEvent('Grid1_CustomDelete', {

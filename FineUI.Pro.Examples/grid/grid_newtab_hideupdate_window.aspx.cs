@@ -28,7 +28,7 @@ namespace FineUI.Pro.Examples.grid
 
         protected void btnCloseRefresh_Click(object sender, EventArgs e)
         {
-            FineUI.Pro.Alert.Show("保存成功！", String.Empty, Alert.DefaultMessageBoxIcon,
+            FineUI.Pro.Alert.Show("保存成功！", String.Empty, MessageBoxKind.Information,
                 "parent.activeTabAndUpdate('" + Request.QueryString["parenttabid"] + "', '" + DatePicker1.Text + "');");
         }
     }

@@ -6,7 +6,7 @@ function initControlInfo(infoClientID, options) {
 function showControlInfo(infoClientID) {
     F.notify({
         message: '当前控件信息：' + F(infoClientID).getValue(),
-        messageIcon: 'information',
+        messageKind: 'information',
         target: '_top',
         header: false,
         displayMilliseconds: 2000,

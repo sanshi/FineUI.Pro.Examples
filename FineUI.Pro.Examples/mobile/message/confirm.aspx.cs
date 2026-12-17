@@ -33,7 +33,7 @@ namespace FineUI.Pro.Examples.mobile.message
             Confirm confirm = new Confirm();
             confirm.Message = "您真的要执行删除操作吗？";
             confirm.Title = "确认操作";
-            confirm.MessageBoxIcon = MessageBoxIcon.Question;
+            confirm.MessageBoxKind = MessageBoxKind.Question;
             confirm.Show();
         }
 

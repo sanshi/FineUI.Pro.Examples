@@ -19,11 +19,11 @@ namespace FineUI.Pro.Examples.multilang
         {
             if (tbxUserName.Text == "admin" && tbxPassword.Text == "admin")
             {
-                ShowNotify(GetLocalResourceObject("LoginSuccessMessage").ToString(), MessageBoxIcon.Success);
+                ShowNotify(GetLocalResourceObject("LoginSuccessMessage").ToString(), MessageBoxKind.Success);
             }
             else
             {
-                ShowNotify(GetLocalResourceObject("LoginFailMessage").ToString(), MessageBoxIcon.Error);
+                ShowNotify(GetLocalResourceObject("LoginFailMessage").ToString(), MessageBoxKind.Error);
             }
         }
 		

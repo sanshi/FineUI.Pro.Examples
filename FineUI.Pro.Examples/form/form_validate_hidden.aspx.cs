@@ -115,7 +115,7 @@ namespace FineUI.Pro.Examples.form
             {
                 PlusLoginFailCount();
                 LoadData();
-                ShowNotify(String.Format("用户名或密码错误！ - （第 {0} 次）", failCount + 1), MessageBoxIcon.Error);
+                ShowNotify(String.Format("用户名或密码错误！ - （第 {0} 次）", failCount + 1), MessageBoxKind.Error);
             }
         }
 

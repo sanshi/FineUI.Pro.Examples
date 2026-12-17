@@ -69,7 +69,7 @@ namespace FineUI.Pro.Examples.basic
             }
             else
             {
-                ShowNotify("用户名或密码错误！", MessageBoxIcon.Error);
+                ShowNotify("用户名或密码错误！", MessageBoxKind.Error);
             }
         }
 

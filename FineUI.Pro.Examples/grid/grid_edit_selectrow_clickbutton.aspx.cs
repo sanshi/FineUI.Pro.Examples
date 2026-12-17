@@ -79,7 +79,7 @@ namespace FineUI.Pro.Examples.grid
 
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
-            Alert.ShowInParent("保存成功！", "提示", MessageBoxIcon.Information);
+            Alert.ShowInParent("保存成功！", "提示", MessageBoxKind.Information);
             return;
         }
 

@@ -229,13 +229,13 @@ namespace FineUI.Pro.Examples.message {
         protected global::FineUI.Pro.NumberBox nbMaxWidth;
         
         /// <summary>
-        /// rblMessageBoxIcon control.
+        /// ddlMessageBoxKind control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::FineUI.Pro.DropDownList rblMessageBoxIcon;
+        protected global::FineUI.Pro.DropDownList ddlMessageBoxKind;
         
         /// <summary>
         /// rblTarget control.

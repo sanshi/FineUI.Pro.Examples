@@ -31,7 +31,7 @@ namespace FineUI.Pro.Examples.iframe
             // 1. 这里放置保存窗体中数据的逻辑
 
             // 2. 先弹出提示对话框，再回发父窗体
-            Alert.ShowInTop("保存成功！", String.Empty, MessageBoxIcon.Success, ActiveWindow.GetHidePostBackReference("参数" + DateTime.Now.Millisecond));
+            Alert.ShowInTop("保存成功！", String.Empty, MessageBoxKind.Success, ActiveWindow.GetHidePostBackReference("参数" + DateTime.Now.Millisecond));
         }
     }
 }

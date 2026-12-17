@@ -61,7 +61,7 @@
             if (!F(Grid1ClientID).hasSelection()) {
                 F.alert({
                     message: '至少选择一项！',
-                    messageIcon: 'information'
+                    messageKind: 'information'
                 });
                 return false;
             };

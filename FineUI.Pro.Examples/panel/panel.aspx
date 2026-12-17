@@ -68,7 +68,7 @@
         function onToolbarButtonClick(event) {
             F.alert({
                 message: '你点击了工具栏按钮',
-                messageIcon: 'information'
+                messageKind: 'information'
             });
         }
 

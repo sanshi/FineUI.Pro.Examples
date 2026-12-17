@@ -29,7 +29,7 @@
         function onClientEventClick(event) {
             F.alert({
                 message: '这是客户端事件',
-                messageIcon: 'information',
+                messageKind: 'information',
                 target: '_top'
             });
         }

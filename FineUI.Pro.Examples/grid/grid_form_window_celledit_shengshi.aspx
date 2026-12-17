@@ -300,7 +300,7 @@
                     // 点击了行删除图标
                     F.confirm({
                         message: '删除选中行？',
-                        messageIcon: 'question',
+                        messageKind: 'question',
                         ok: function() {
                             grid1.deleteRow(rowId);
                         }

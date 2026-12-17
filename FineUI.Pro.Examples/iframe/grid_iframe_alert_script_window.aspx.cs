@@ -32,7 +32,7 @@ namespace FineUI.Pro.Examples.iframe
 
             // 2. 先弹出提示对话框，再回发父窗体
             string scripts = String.Format("closeWindow1('参数{0}');", DateTime.Now.Millisecond);
-            Alert.ShowInTop("保存成功！", String.Empty, MessageBoxIcon.Success, ActiveWindow.GetHideExecuteScriptReference(scripts));
+            Alert.ShowInTop("保存成功！", String.Empty, MessageBoxKind.Success, ActiveWindow.GetHideExecuteScriptReference(scripts));
         }
     }
 }

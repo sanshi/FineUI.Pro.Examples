@@ -91,7 +91,7 @@
         function deleteSelectedRows() {
             F.confirm({
                 message: '删除选中行？',
-                messageIcon: 'question',
+                messageKind: 'question',
                 ok: function() {
                     F(Grid1ClientID).deleteSelectedRows(false);
                 }
@@ -121,7 +121,7 @@
             if (!F(Grid1ClientID).hasSelection()) {
                 F.alert({
                     message: '请至少选择一项！',
-                    messageIcon: 'information'
+                    messageKind: 'information'
                 });
                 return false;
             }
@@ -132,7 +132,7 @@
         function onResetClick(event) {
             F.confirm({
                 message: '确定要重置表格数据？',
-                messageIcon: 'question',
+                messageKind: 'question',
                 ok: function() {
                     F(Grid1ClientID).rejectChanges();
                 }

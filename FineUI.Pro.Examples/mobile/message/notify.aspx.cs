@@ -30,7 +30,7 @@ namespace FineUI.Pro.Examples.mobile.message
         {
             Notify notify = new Notify();
             notify.Message = "正在加载...";
-            notify.MessageBoxIcon = MessageBoxIcon.None;
+            notify.MessageBoxKind = MessageBoxKind.None;
             notify.ShowHeader = false;
             notify.ShowLoading = true;
             notify.PositionX = Position.Center;
@@ -47,7 +47,7 @@ namespace FineUI.Pro.Examples.mobile.message
         {
             Notify notify = new Notify();
             notify.CssClass = "mynotify-notext";
-            notify.MessageBoxIcon = MessageBoxIcon.None;
+            notify.MessageBoxKind = MessageBoxKind.None;
             notify.ShowHeader = false;
             notify.ShowLoading = true;
             notify.PositionX = Position.Center;
@@ -66,7 +66,7 @@ namespace FineUI.Pro.Examples.mobile.message
             notify.CssClass = "mynotify";
             notify.MessageRawHtml = new RawHtml("<div class=\"f-loading\"><div class=\"f-loading-img\"><img src=\"{0}\"/></div></div><div class=\"f-loading-message\">正在加载</div>",
                 PageContext.ResolveUrl("~/res/images/loading/loading-32.gif"));
-            notify.MessageBoxIcon = MessageBoxIcon.None;
+            notify.MessageBoxKind = MessageBoxKind.None;
             notify.ShowHeader = false;
             notify.PositionX = Position.Center;
             notify.PositionY = Position.Center;

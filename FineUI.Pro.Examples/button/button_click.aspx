@@ -35,7 +35,7 @@
         function onOriginalClick(event) {
             F.alert({
                 message: '这是原来的客户端事件',
-                messageIcon: 'information',
+                messageKind: 'information',
                 target: '_top'
             });
         }
@@ -44,7 +44,7 @@
         function onChangedClick(event) {
             F.alert({
                 message: '客户端事件已改变！',
-                messageIcon: 'information',
+                messageKind: 'information',
                 target: '_top'
             });
         }
