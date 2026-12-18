@@ -2032,6 +2032,8 @@
 				</TreeNode>
 			</TreeNode>
 			<TreeNode Text="杂项">
+				<TreeNode Text="搜索树节点" NavigateUrl="~/tree/tree_search.aspx" />
+				<TreeNode Text="搜索树节点（即时过滤）" NavigateUrl="~/tree/tree_search_instant.aspx" />
 				<TreeNode Text="右键菜单（展开全部子节点）" NavigateUrl="~/tree/tree_contextmenu.aspx">
 				</TreeNode>
 				<TreeNode Text="启用文字选择" NavigateUrl="~/tree/tree_textselection.aspx">

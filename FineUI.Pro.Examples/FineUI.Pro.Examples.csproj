@@ -1066,6 +1066,7 @@
     <Content Include="res\js\grid-directory-sort.js" />
     <Content Include="res\js\global-properties.js" />
     <Content Include="res\js\grid-extra.js" />
+    <Content Include="res\js\tree-search.js" />
     <Content Include="res\js\gridcard.js" />
     <Content Include="res\js\index.js" />
     <Content Include="res\js\index-examples.js" />
@@ -1440,6 +1441,8 @@
     <Content Include="tree\databind\tree_datasource.aspx" />
     <Content Include="tree\databind\tree_document.aspx" />
     <Content Include="tree\tree.aspx" />
+    <Content Include="tree\tree_search.aspx" />
+    <Content Include="tree\tree_search_instant.aspx" />
     <Content Include="tree\tree_contextmenu.aspx" />
     <Content Include="tree\tree_nodehyperlink.aspx" />
     <Content Include="tree\tree_singleexpand.aspx" />
@@ -10622,6 +10625,20 @@
     </Compile>
     <Compile Include="tree\select\tree_multiselect.aspx.designer.cs">
       <DependentUpon>tree_multiselect.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="tree\tree_search.aspx.cs">
+      <DependentUpon>tree_search.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="tree\tree_search.aspx.designer.cs">
+      <DependentUpon>tree_search.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="tree\tree_search_instant.aspx.cs">
+      <DependentUpon>tree_search_instant.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="tree\tree_search_instant.aspx.designer.cs">
+      <DependentUpon>tree_search_instant.aspx</DependentUpon>
     </Compile>
     <Compile Include="tree\tree_contextmenu.aspx.cs">
       <DependentUpon>tree_contextmenu.aspx</DependentUpon>
