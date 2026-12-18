@@ -143,6 +143,15 @@ namespace FineUI.Pro.Examples.config
                 example: true);
             Add("EnableFormChangeConfirm", "在离开已修改的表单时请求确认，避免丢失输入。",
                 example: true);
+            Add("MessageBoxColored", "按消息类别设置消息框的底色、边框和主按钮颜色。",
+                example: true,
+                note: "单条消息可用 Colored 覆盖。");
+            Add("MessageBoxCompact", "使用紧凑布局，将消息框标题移到正文上方并去掉分隔线。",
+                example: true,
+                note: "单条消息可用 Compact 覆盖。");
+            Add("MessageBoxShowIcon", "显示消息框的正文图标。隐藏图标后仍保留类别配色。",
+                example: false,
+                note: "单条消息可用 ShowMessageIcon 覆盖。");
             Add("MessageBoxDisplayProgress", "显示通知对话框（Notify）自动关闭前的倒计时进度条。",
                 example: false);
 

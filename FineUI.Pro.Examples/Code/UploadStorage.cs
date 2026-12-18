@@ -87,7 +87,9 @@ namespace FineUI.Pro.Examples
         }
 
         /// <summary>
-        /// 生成防重名的保存文件名（时间戳前缀 + 清理特殊字符）。
+        /// 为每次上传生成独立的保存文件名，保留清理后的原文件名和扩展名。
+        /// 例如两位用户同时上传 hello.txt 时，系统时钟可能返回相同的时间戳。
+        /// 使用不同的 GUID 前缀，避免同时写入同一路径导致文件占用或内容被覆盖。
         /// </summary>
         public static string BuildUploadFileName(string originalName)
         {
@@ -98,7 +100,7 @@ namespace FineUI.Pro.Examples
             {
                 fileName = fileName.Replace(invalid, '_');
             }
-            return DateTime.Now.Ticks.ToString() + "_" + fileName;
+            return Guid.NewGuid().ToString("N") + "_" + fileName;
         }
 
         /// <summary>
