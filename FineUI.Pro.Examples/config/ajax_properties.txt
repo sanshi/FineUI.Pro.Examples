@@ -77,8 +77,14 @@
     "public": true
 },
 {
+    "name": "Tool",
+    "ajax": ["Text", "Icon", "IconUrl", "ToolTip", "OnClientClick", "ConfirmTitle", "ConfirmText", "ConfirmKind", "ConfirmIcon", "ConfirmTarget", "Pressed"],
+    "parent": "Component",
+    "public": true
+},
+{
     "name": "Button",
-    "ajax": ["Text", "Icon", "IconUrl", "ToolTip", "OnClientClick", "ConfirmTitle", "ConfirmText", "ConfirmIcon", "ConfirmTarget", "Badge", "BadgeText", "BadgeType", "BadgeAnimationType", "Pressed"],
+    "ajax": ["Text", "Icon", "IconUrl", "ToolTip", "OnClientClick", "ConfirmTitle", "ConfirmText", "ConfirmKind", "ConfirmIcon", "ConfirmTarget", "Badge", "BadgeText", "BadgeType", "BadgeAnimationType", "Pressed"],
     "parent": "Component",
     "public": true
 },
@@ -108,7 +114,7 @@
 },
 {
     "name": "MenuButton",
-    "ajax": ["ClickScriptFunction"],
+    "ajax": ["ClickScriptFunction", "ConfirmKind", "ConfirmIcon"],
     "parent": "MenuItem",
     "public": true
 },
@@ -192,7 +198,7 @@
 },
 {
     "name": "LinkButton",
-    "ajax": ["Text", "ConfirmText", "ConfirmTitle", "ConfirmIcon", "ConfirmTarget", "OnClientClick"],
+    "ajax": ["Text", "ConfirmText", "ConfirmTitle", "ConfirmKind", "ConfirmIcon", "ConfirmTarget", "OnClientClick"],
     "parent": "Field",
     "public": true
 },

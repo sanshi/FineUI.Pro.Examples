@@ -9,7 +9,7 @@
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
-        <f:Button Text="操作一（ConfirmText）" runat="server" ID="btnOperation1" ConfirmText="确认执行操作一？" ConfirmTarget="Top" OnClick="btnOperation1_Click">
+        <f:Button Text="操作一（ConfirmText）" runat="server" ID="btnOperation1" ConfirmText="确认执行操作一？" ConfirmKind="Question" ConfirmTarget="Top" OnClick="btnOperation1_Click">
         </f:Button>
         <br />
         <br />
@@ -63,6 +63,9 @@
                 <li><code>ConfirmText</code>（<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("btnOperation1").ClientID %>'
                         title="操作一（ConfirmText）">操作一（ConfirmText）</strong>）：初始为 <code>确认执行操作一？</code>，点击后先显示确认内容，确认后才执行操作。</li>
+                <li><code>ConfirmKind</code>（<strong class="example-control-reference"
+                        data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("btnOperation1").ClientID %>'
+                        title="操作一（ConfirmText）">操作一（ConfirmText）</strong>）：初始为 <code>Question</code>，确认框显示问号图标，开启配色时使用信息类别的底色。</li>
                 <li><code>ConfirmTarget</code>（<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("btnOperation1").ClientID %>'
                         title="操作一（ConfirmText）">操作一（ConfirmText）</strong>）：初始为 <code>Top</code>，指定确认框显示在当前页面还是顶层页面。</li>

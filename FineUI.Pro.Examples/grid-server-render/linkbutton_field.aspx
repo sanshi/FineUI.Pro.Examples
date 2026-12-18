@@ -13,7 +13,7 @@
             <Columns>
                 <f:RowNumberField ColumnID="Number" />
                 <f:RenderField ColumnID="Name" DataField="Name" HeaderText="姓名" />
-                <f:LinkButtonField ColumnID="Action" HeaderText="行命令" Text="执行" CommandName="Execute" ConfirmText="执行当前行的操作？" />
+                <f:LinkButtonField ColumnID="Action" HeaderText="行命令" Text="执行" CommandName="Execute" ConfirmText="执行当前行的操作？" ConfirmKind="Question" />
             </Columns>
         </f:Grid>
 
@@ -39,6 +39,9 @@
                 <li><code>ConfirmText</code>（<strong>执行链接列</strong>，位于<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>'
                         title="链接按钮列：行命令与确认">链接按钮列：行命令与确认</strong>）：先显示执行当前行的操作？确认提示，确认后才发送命令。</li>
+                <li><code>ConfirmKind</code>（<strong>执行链接列</strong>，位于<strong class="example-control-reference"
+                        data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>'
+                        title="链接按钮列：行命令与确认">链接按钮列：行命令与确认</strong>）：初始为 <code>Question</code>，点击执行链接后显示询问图标。</li>
             </ul>
         </section>
     </template>

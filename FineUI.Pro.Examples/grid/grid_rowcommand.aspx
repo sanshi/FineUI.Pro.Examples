@@ -34,12 +34,12 @@
                 </f:RenderField>
                 <f:RenderField ColumnID="Action2" Width="60px" TextAlign="Center">
                     <Commands>
-                        <f:Command CommandName="Action2" Icon="Delete" ConfirmText="你确定要这么做么？" ConfirmTarget="Top" />
+                        <f:Command CommandName="Action2" Icon="Delete" ConfirmText="你确定要这么做么？" ConfirmKind="Warning" ConfirmTarget="Top" />
                     </Commands>
                 </f:RenderField>
                 <f:RenderField ColumnID="Deleteit" Width="60px" TextAlign="Center">
                     <Commands>
-                        <f:Command CommandName="Action3" IconFont="_Close" ConfirmText="确定要删除本行？" ConfirmTarget="Top" />
+                        <f:Command CommandName="Action3" IconFont="_Close" ConfirmText="确定要删除本行？" ConfirmKind="Warning" ConfirmTarget="Top" />
                     </Commands>
                 </f:RenderField>
             </Columns>
@@ -67,6 +67,8 @@
                 <li><code>CommandName</code>（<strong>行命令</strong>，位于<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>' title="表格">表格</strong>）：为各个命令提供独立的业务标识，回调按本次名称区分动作。
                 </li>
+                <li><code>ConfirmKind</code>（<strong>行命令</strong>，位于<strong class="example-control-reference"
+                        data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>' title="表格">表格</strong>）：两个图标命令初始为 <code>Warning</code>，点击后显示警告图标，开启配色时使用警告底色。</li>
                 <li><code>OnRowCommand</code>（<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>' title="表格">表格</strong>）：无需为了回发另写客户端
                     Listener，服务器直接接收本次命令事件。</li>
