@@ -303,7 +303,7 @@
                     <Items>
                         <f:Grid ID="Grid1" CssClass="mygrid responsive-card-grid" BlockMD="12" ShowBorder="true" ShowBorderShadow="true" ShowHeader="true"
                             Title="表格示例" EnableCheckBoxSelect="true" EnableAlternateRowColor="true" EnableRowLines="true" KeepCurrentSelection="true"
-                            ResponsiveCardSize="MD" CardRendererFunction="renderResponsiveCard" runat="server" DataIDField="Id"
+                            ResponsiveCardWidth="560" CardRendererFunction="renderResponsiveCard" runat="server" DataIDField="Id"
                             DataAttributeFields="Name,Gender,Avatar,EntranceYear,Status,Desc">
                             <Columns>
                                 <f:RenderField ColumnID="UserProfile" Width="250" RendererFunction="renderUserProfile" HeaderText="基本信息"></f:RenderField>
@@ -494,9 +494,9 @@
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("ContentPanelExample7").ClientID %>' title="本站统计">本站统计</strong>、<strong
                         class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("PanelExample6").ClientID %>'
                         title="访问来源">访问来源</strong>）：各组分别设为<code>6</code>、<code>12</code>，定义各区域在桌面宽度下的占比。</li>
-                <li><code>ResponsiveCardSize</code>（<strong class="example-control-reference"
+                <li><code>ResponsiveCardWidth</code>（<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>'
-                        title="表格示例">表格示例</strong>）：初始为<code>MD</code>，表格在窄屏使用本页卡片视图。</li>
+                        title="表格示例">表格示例</strong>）：初始为<code>560</code>，表格宽度小于 560 像素时显示卡片，达到或超过该宽度时显示表格。</li>
             </ul>
         </section>
     </template>
