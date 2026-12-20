@@ -4,25 +4,11 @@
 <html>
 <head runat="server">
     <title>搜索树节点（即时过滤）</title>
-    <meta name="sourcefiles" content="~/res/js/tree-search.js" />
 </head>
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
-        <f:Tree ID="Tree1" Title="搜索树节点（即时过滤）" IsFluid="true" ShowHeader="true" EnableCollapse="false" runat="server">
-            <Toolbars>
-                <f:Toolbar runat="server" ID="ToolbarSearch" Position="Top">
-                    <Items>
-                        <f:TextBox runat="server" ID="tbxSearch" ShowLabel="false" EmptyText="输入节点名称" Width="220" AutoShowClearIcon="true"
-                            ChangeEventDelay="300">
-                            <Listeners>
-                                <f:Listener Event="change" Handler="onSearchChange" />
-                            </Listeners>
-                        </f:TextBox>
-                        <f:ToolbarText runat="server" ID="txtSearchResult" />
-                    </Items>
-                </f:Toolbar>
-            </Toolbars>
+        <f:Tree ID="Tree1" Title="搜索树节点（即时过滤）" IsFluid="true" ShowHeader="true" EnableCollapse="false" runat="server" SearchBoxMode="Instant">
             <Nodes>
                 <f:TreeNode Text="中国" NodeID="china" Expanded="true">
                     <f:TreeNode Text="河南省" NodeID="henan" Expanded="true">
@@ -45,38 +31,29 @@
             </Nodes>
         </f:Tree>
     </form>
-    <script src="<%= PageContext.ResolveUrl("~/res/js/tree-search.js") %>"></script>
-    <script>
-        function onSearchChange(event) {
-            const tree = F('<%= Tree1.ClientID %>');
-            const result = F('<%= txtSearchResult.ClientID %>');
-            searchTreeNodes(tree, result, this.getValue());
-        }
-
-    </script>
     <template id="example-description">
         <section aria-label="页面描述">
-            <p>输入节点名称后稍停，浏览器自动筛选已加载的树节点，无需按回车。</p>
-            <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>随输入更新结果</h3>
+            <p>使用树内置的搜索框即时筛选已加载的节点，输入时无需按回车，整个过程在浏览器中完成。</p>
+            <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>连续输入后自动筛选</h3>
             <ol>
-                <li>在<strong class="example-control-reference" data-example-control="<%= tbxSearch.ClientID %>" title="输入节点名称">搜索框</strong>中输入
-                    <code>市</code>，停留约 300 毫秒。<br />
-                    结果：树中显示驻马店市、漯河市、合肥市和它们的上级目录，整个过程不回发。
+                <li>在<strong class="example-control-reference" data-example-control="<%= Tree1.ClientID %>" title="搜索树节点（即时过滤）">搜索树节点（即时过滤）</strong>的搜索框连续输入
+                    <code>陈庄</code>，停下约 300 毫秒。<br />结果：自动展开到陈庄村并高亮陈庄，右侧只有清空图标。
                 </li>
-                <li>直接将关键词改为 <code>陈庄</code>，光标留在输入框内。<br />
-                    结果：停止输入后，浏览器自动展开通往陈庄村的路径。用拼音输入时，选字完成后才开始计时。</li>
-                <li>删除全部文字。<br />
-                    结果：树恢复搜索前的节点和展开状态，驻马店市重新折叠。</li>
+                <li>将文字改为 <code>市</code>。<br />结果：同时显示驻马店市、漯河市和合肥市及其上级，三个市字都高亮。</li>
             </ol>
+            <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>清空条件并恢复原树</h3>
+            <ul>
+                <li>输入 <code>不存在</code>并等待筛选。<br />结果：显示未找到匹配节点。</li>
+                <li>点击清空图标。<br />结果：恢复搜索前的节点和展开状态，高亮消失。</li>
+            </ul>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>ChangeEventDelay</code>（<strong class="example-control-reference" data-example-control="<%= tbxSearch.ClientID %>"
-                        title="输入节点名称">搜索框</strong>）：初始为
-                    <code>300</code>，每次输入后重新等待 300 毫秒，避免连续输入时反复筛选。
-                </li>
-                <li><code>change</code>（<strong class="example-control-reference" data-example-control="<%= tbxSearch.ClientID %>"
-                        title="输入节点名称">搜索框</strong>）：值发生变化时，按当前文字过滤<strong class="example-control-reference" data-example-control="<%= Tree1.ClientID %>"
-                        title="搜索树节点（即时过滤）">树节点</strong>，清空时恢复完整数据。</li>
+                <li><code>SearchBoxMode</code>（<strong class="example-control-reference" data-example-control="<%= Tree1.ClientID %>"
+                        title="搜索树节点（即时过滤）">搜索树节点（即时过滤）</strong>）：初始为 <code>Instant</code>，输入后自动搜索，不显示放大镜。</li>
+                <li><code>SearchDelay</code>（<strong class="example-control-reference" data-example-control="<%= Tree1.ClientID %>"
+                        title="搜索树节点（即时过滤）">搜索树节点（即时过滤）</strong>）：默认值为 <code>300</code> 毫秒，连续输入时从最后一次输入重新计时。</li>
+                <li><code>HighlightSearchText</code>（<strong class="example-control-reference" data-example-control="<%= Tree1.ClientID %>"
+                        title="搜索树节点（即时过滤）">搜索树节点（即时过滤）</strong>）：默认为 <code>true</code>，仅高亮标题里实际匹配的文字。</li>
             </ul>
         </section>
     </template>

@@ -1,0 +1,64 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="tree_search_text.aspx.cs" Inherits="FineUI.Pro.Examples.tree.tree_search_text" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>读取和设置树搜索关键词</title>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <f:PageManager ID="PageManager1" runat="server" />
+        <f:Tree ID="Tree1" Title="读取和设置树搜索关键词" IsFluid="true" ShowHeader="true" EnableCollapse="false" runat="server" SearchBoxMode="Normal" Height="390"
+            SearchText="大学">
+            <Nodes>
+                <f:TreeNode Text="中国" NodeID="china" Expanded="true">
+                    <f:TreeNode Text="河南省" NodeID="henan" Expanded="true">
+                        <f:TreeNode Text="驻马店市" NodeID="zhumadian">
+                            <f:TreeNode Text="遂平县" NodeID="suiping">
+                                <f:TreeNode Text="槐树乡" NodeID="huaishu">
+                                    <f:TreeNode Text="陈庄村" NodeID="chenzhuang" />
+                                </f:TreeNode>
+                            </f:TreeNode>
+                        </f:TreeNode>
+                        <f:TreeNode Text="漯河市" NodeID="luohe" />
+                    </f:TreeNode>
+                    <f:TreeNode Text="安徽省" NodeID="anhui" Expanded="true">
+                        <f:TreeNode Text="合肥市" NodeID="hefei" Expanded="true">
+                            <f:TreeNode Text="金色池塘小区" NodeID="golden" />
+                            <f:TreeNode Text="中国科学技术大学" NodeID="ustc" />
+                        </f:TreeNode>
+                    </f:TreeNode>
+                </f:TreeNode>
+            </Nodes>
+        </f:Tree>
+        <br />
+        <f:Button runat="server" ID="btnRead" Text="读取关键词" CssClass="marginr" OnClick="btnRead_Click" />
+        <f:Button runat="server" ID="btnSet" Text="搜索陈庄" CssClass="marginr" OnClick="btnSet_Click" />
+        <f:Button runat="server" ID="btnClear" Text="清空搜索" OnClick="btnClear_Click" />
+        <br />
+        <f:Label runat="server" ID="labResult" />
+    </form>
+    <template id="example-description">
+        <section aria-label="页面描述">
+            <p>树在浏览器中搜索，只有点击操作按钮才回发，由后台读取或更新已生效的关键词。</p>
+            <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>读取和更新关键词</h3>
+            <ol>
+                <li>在<strong class="example-control-reference" data-example-control="<%= Tree1.ClientID %>" title="读取和设置树搜索关键词">读取和设置树搜索关键词</strong>中将初始的
+                    <code>大学</code> 改为 <code>合肥</code>，直接点击<strong class="example-control-reference" data-example-control="<%= btnRead.ClientID %>"
+                        title="读取关键词">读取关键词</strong>。<br />结果：失焦后应用新条件，后台读取并显示当前关键词为合肥。
+                </li>
+                <li>点击<strong class="example-control-reference" data-example-control="<%= btnSet.ClientID %>"
+                        title="搜索陈庄">搜索陈庄</strong>。<br />结果：后台将关键词设为陈庄，搜索框和结果同步更新，展开到陈庄村。</li>
+                <li>点击<strong class="example-control-reference" data-example-control="<%= btnClear.ClientID %>" title="清空搜索">清空搜索</strong>，再点击<strong
+                        class="example-control-reference" data-example-control="<%= btnRead.ClientID %>" title="读取关键词">读取关键词</strong>。<br />结果：恢复完整树并显示当前关键词为空。
+                </li>
+            </ol>
+            <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+            <ul class="example-description-properties">
+                <li><code>SearchText</code>（<strong class="example-control-reference" data-example-control="<%= Tree1.ClientID %>"
+                        title="读取和设置树搜索关键词">读取和设置树搜索关键词</strong>）：初始为 <code>大学</code>，打开页面时直接显示中国科学技术大学及其上级。</li>
+            </ul>
+        </section>
+    </template>
+</body>
+</html>
