@@ -9,5 +9,8 @@ namespace FineUI.Pro.Examples.tree
         protected global::System.Web.UI.HtmlControls.HtmlForm form1;
         protected global::FineUI.Pro.PageManager PageManager1;
         protected global::FineUI.Pro.Tree Tree1;
+        protected global::FineUI.Pro.TreeFilterBox TreeFilterBox1;
+        protected global::FineUI.Pro.Button btnExpandAll;
+        protected global::FineUI.Pro.Button btnCollapseAll;
     }
 }

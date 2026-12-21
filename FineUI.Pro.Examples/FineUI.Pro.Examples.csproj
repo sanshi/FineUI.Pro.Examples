@@ -1445,7 +1445,6 @@
     <Content Include="tree\tree_search_custom.aspx" />
     <Content Include="tree\tree_search_text.aspx" />
     <Content Include="tree\tree_search_external.aspx" />
-    <Content Include="tree\tree_search_external_instant.aspx" />
     <Content Include="tree\tree_contextmenu.aspx" />
     <Content Include="tree\tree_nodehyperlink.aspx" />
     <Content Include="tree\tree_singleexpand.aspx" />
@@ -10663,13 +10662,6 @@
     </Compile>
     <Compile Include="tree\tree_search_external.aspx.designer.cs">
       <DependentUpon>tree_search_external.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="tree\tree_search_external_instant.aspx.cs">
-      <DependentUpon>tree_search_external_instant.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="tree\tree_search_external_instant.aspx.designer.cs">
-      <DependentUpon>tree_search_external_instant.aspx</DependentUpon>
     </Compile>
     <Compile Include="tree\tree_contextmenu.aspx.cs">
       <DependentUpon>tree_contextmenu.aspx</DependentUpon>

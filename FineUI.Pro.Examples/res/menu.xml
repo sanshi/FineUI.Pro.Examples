@@ -2031,13 +2031,12 @@
 				<TreeNode Text="节点绑定事件（Attributes属性）" NavigateUrl="~/tree/tree_nodedatabound_attributes.aspx">
 				</TreeNode>
 			</TreeNode>
-			<TreeNode Text="节点搜索">
-				<TreeNode Text="搜索树节点" NavigateUrl="~/tree/tree_search.aspx" />
-				<TreeNode Text="搜索树节点（即时过滤）" NavigateUrl="~/tree/tree_search_instant.aspx" />
-				<TreeNode Text="外部搜索框过滤树节点" NavigateUrl="~/tree/tree_search_external.aspx" />
-				<TreeNode Text="外部搜索框过滤树节点（即时过滤）" NavigateUrl="~/tree/tree_search_external_instant.aspx" />
-				<TreeNode Text="按名称或编号搜索树节点" NavigateUrl="~/tree/tree_search_custom.aspx" />
-				<TreeNode Text="读取和设置树搜索关键词" NavigateUrl="~/tree/tree_search_text.aspx" />
+			<TreeNode Text="节点过滤">
+				<TreeNode Text="过滤树节点" NavigateUrl="~/tree/tree_search.aspx" />
+				<TreeNode Text="过滤树节点（即时过滤）" NavigateUrl="~/tree/tree_search_instant.aspx" />
+				<TreeNode Text="按名称或编号过滤树节点" NavigateUrl="~/tree/tree_search_custom.aspx" />
+				<TreeNode Text="读取和设置树过滤条件" NavigateUrl="~/tree/tree_search_text.aspx" />
+				<TreeNode Text="外部输入框过滤树节点" NavigateUrl="~/tree/tree_search_external.aspx" />
 			</TreeNode>
 			<TreeNode Text="杂项">
 				<TreeNode Text="右键菜单（展开全部子节点）" NavigateUrl="~/tree/tree_contextmenu.aspx">
