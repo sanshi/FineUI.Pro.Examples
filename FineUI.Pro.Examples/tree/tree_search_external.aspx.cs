@@ -8,6 +8,8 @@ namespace FineUI.Pro.Examples.tree
         {
             if (!IsPostBack)
             {
+                // 树内没有过滤框，先为外部输入框调用 filterNodes() 准备过滤脚本。
+                PageManager1.RequireModules(ClientModule.TreeFilter);
                 Tree1.SelectedNodeID = "zhumadian";
             }
         }

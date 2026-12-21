@@ -54,6 +54,7 @@
                 </li>
                 <li>点击输入框右侧的清空图标。<br />结果：恢复过滤前的展开状态。</li>
             </ol>
+            <p>树内没有声明过滤框。页面通过 <code>PageManager1.RequireModules(ClientModule.TreeFilter)</code> 预先加载过滤脚本，外部输入框即可调用 <code>filterNodes()</code>。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
                 <li><code>filterNodes()</code>（<strong class="example-control-reference" data-example-control="<%= Tree1.ClientID %>"
