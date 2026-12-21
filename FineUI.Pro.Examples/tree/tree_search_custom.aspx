@@ -8,11 +8,12 @@
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
-        <f:Tree ID="Tree1" Title="按名称或编号过滤树节点" IsFluid="true" ShowHeader="true" EnableCollapse="false" runat="server" FilterFunction="filterRegion" HighlightFilterText="false">
+        <f:Tree ID="Tree1" Title="按名称或编号过滤树节点" IsFluid="true" ShowHeader="true" EnableCollapse="false" runat="server" FilterFunction="filterRegion"
+            HighlightFilterText="false">
             <Toolbars>
                 <f:Toolbar runat="server">
                     <Items>
-                        <f:TreeFilterBox ID="TreeFilterBox1" runat="server" EmptyText="输入地区名称或编号" />
+                        <f:TreeFilterBox ID="TreeFilterBox1" runat="server" Width="300" EmptyText="输入地区名称或编号" />
                     </Items>
                 </f:Toolbar>
             </Toolbars>
@@ -60,7 +61,10 @@
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>Mode</code>（<strong class="example-control-reference" data-example-control="<%= TreeFilterBox1.ClientID %>" title="节点过滤框">节点过滤框</strong>）：初始为 <code>Normal</code>，确认过滤后按自定义规则筛选。</li>
+                <li><code>Width</code>（<strong class="example-control-reference" data-example-control="<%= TreeFilterBox1.ClientID %>"
+                        title="节点过滤框">节点过滤框</strong>）：初始为 <code>300</code> 像素，方便输入较长的地区名称或编号。</li>
+                <li><code>Mode</code>（<strong class="example-control-reference" data-example-control="<%= TreeFilterBox1.ClientID %>"
+                        title="节点过滤框">节点过滤框</strong>）：初始为 <code>Normal</code>，确认过滤后按自定义规则筛选。</li>
                 <li><code>FilterFunction</code>（<strong class="example-control-reference" data-example-control="<%= Tree1.ClientID %>"
                         title="按名称或编号过滤树节点">按名称或编号过滤树节点</strong>）：使用 <code>filterRegion</code> 比较节点名称和编号，忽略英文大小写。</li>
                 <li><code>HighlightFilterText</code>（<strong class="example-control-reference" data-example-control="<%= Tree1.ClientID %>"

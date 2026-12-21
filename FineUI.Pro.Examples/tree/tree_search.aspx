@@ -56,7 +56,10 @@
             </ul>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>Mode</code>（<strong class="example-control-reference" data-example-control="<%= TreeFilterBox1.ClientID %>" title="节点过滤框">节点过滤框</strong>）：初始为 <code>Normal</code>，按回车、点击放大镜或修改后失焦时过滤。</li>
+                <li><code>Width</code>（<strong class="example-control-reference" data-example-control="<%= TreeFilterBox1.ClientID %>"
+                        title="节点过滤框">节点过滤框</strong>）：未指定宽度时默认显示为 <code>220</code> 像素，工具栏较窄时随可用空间缩小。</li>
+                <li><code>Mode</code>（<strong class="example-control-reference" data-example-control="<%= TreeFilterBox1.ClientID %>"
+                        title="节点过滤框">节点过滤框</strong>）：初始为 <code>Normal</code>，按回车、点击放大镜或修改后失焦时过滤。</li>
                 <li><code>HighlightFilterText</code>（<strong class="example-control-reference" data-example-control="<%= Tree1.ClientID %>"
                         title="过滤树节点">过滤树节点</strong>）：初始为 <code>true</code>，仅高亮标题里实际匹配的文字。</li>
             </ul>

@@ -10,10 +10,9 @@
         <f:PageManager ID="PageManager1" runat="server" />
         <f:Tree ID="Tree1" Title="过滤树节点（即时过滤）" IsFluid="true" ShowHeader="true" EnableCollapse="false" runat="server">
             <Toolbars>
-                <f:Toolbar runat="server">
+                <f:Toolbar runat="server" Layout="HBox" BoxConfigSpace="6">
                     <Items>
-                        <f:TreeFilterBox ID="TreeFilterBox1" runat="server" Mode="Instant" />
-                        <f:ToolbarFill runat="server" />
+                        <f:TreeFilterBox ID="TreeFilterBox1" runat="server" Mode="Instant" BoxFlex="1" />
                         <f:Button ID="btnExpandAll" runat="server" IconFont="AngleDoubleDown" ToolTip="展开全部" ClickHandler="onExpandAll" />
                         <f:Button ID="btnCollapseAll" runat="server" IconFont="AngleDoubleUp" ToolTip="折叠全部" ClickHandler="onCollapseAll" />
                     </Items>
@@ -42,32 +41,41 @@
         </f:Tree>
     </form>
     <script>
-        function onExpandAll() {
+        function onExpandAll(event) {
             F('<%= Tree1.ClientID %>').expandAll();
         }
 
-        function onCollapseAll() {
+        function onCollapseAll(event) {
             F('<%= Tree1.ClientID %>').collapseAll();
         }
+
     </script>
     <template id="example-description">
         <section aria-label="页面描述">
             <p>在树的同一条工具栏中即时过滤节点，并展开或折叠过滤结果。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>连续输入后自动过滤</h3>
             <ol>
-                <li>在<strong class="example-control-reference" data-example-control="<%= TreeFilterBox1.ClientID %>" title="节点过滤框">节点过滤框</strong>中连续输入 <code>陈庄</code>，停下约 300 毫秒。<br />结果：浏览器自动展开到陈庄村并高亮陈庄，无需按回车，不会回发。</li>
+                <li>在<strong class="example-control-reference" data-example-control="<%= TreeFilterBox1.ClientID %>" title="节点过滤框">节点过滤框</strong>中连续输入
+                    <code>陈庄</code>，停下约 300 毫秒。<br />结果：浏览器自动展开到陈庄村并高亮陈庄，无需按回车，不会回发。
+                </li>
                 <li>将文字改为 <code>市</code>。<br />结果：驻马店市、漯河市和合肥市及其上级同时显示，三个市字都高亮。</li>
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>调整过滤结果的展开状态</h3>
             <ol>
-                <li>保留 <code>市</code>，点击工具栏最右侧的向上双箭头图标<strong class="example-control-reference" data-example-control="<%= btnCollapseAll.ClientID %>" title="折叠全部">折叠全部</strong>。<br />结果：只显示中国，过滤条件仍在。</li>
-                <li>点击旁边的向下双箭头图标<strong class="example-control-reference" data-example-control="<%= btnExpandAll.ClientID %>" title="展开全部">展开全部</strong>。<br />结果：三个城市重新出现，未命中的分支仍然隐藏。</li>
+                <li>保留 <code>市</code>，点击工具栏最右侧的向上双箭头图标<strong class="example-control-reference" data-example-control="<%= btnCollapseAll.ClientID %>"
+                        title="折叠全部">折叠全部</strong>。<br />结果：只显示中国，过滤条件仍在。</li>
+                <li>点击旁边的向下双箭头图标<strong class="example-control-reference" data-example-control="<%= btnExpandAll.ClientID %>"
+                        title="展开全部">展开全部</strong>。<br />结果：三个城市重新出现，未命中的分支仍然隐藏。</li>
                 <li>点击过滤框的清空图标。<br />结果：恢复过滤前的展开状态。此时两个按钮可以操作整棵树。</li>
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>Mode</code>（<strong class="example-control-reference" data-example-control="<%= TreeFilterBox1.ClientID %>" title="节点过滤框">节点过滤框</strong>）：初始为 <code>Instant</code>，输入后自动过滤，不显示放大镜。</li>
-                <li><code>ChangeEventDelay</code>（<strong class="example-control-reference" data-example-control="<%= TreeFilterBox1.ClientID %>" title="节点过滤框">节点过滤框</strong>）：初始为 <code>300</code> 毫秒，连续输入时从最后一次输入重新计时。</li>
+                <li><code>BoxFlex</code>（<strong class="example-control-reference" data-example-control="<%= TreeFilterBox1.ClientID %>"
+                        title="节点过滤框">节点过滤框</strong>）：初始为 <code>1</code>，在工具栏的 <code>HBox</code> 布局中占用两个图标按钮和间距以外的剩余宽度。</li>
+                <li><code>Mode</code>（<strong class="example-control-reference" data-example-control="<%= TreeFilterBox1.ClientID %>"
+                        title="节点过滤框">节点过滤框</strong>）：初始为 <code>Instant</code>，输入后自动过滤，不显示放大镜。</li>
+                <li><code>ChangeEventDelay</code>（<strong class="example-control-reference" data-example-control="<%= TreeFilterBox1.ClientID %>"
+                        title="节点过滤框">节点过滤框</strong>）：初始为 <code>300</code> 毫秒，连续输入时从最后一次输入重新计时。</li>
                 <li><code>HighlightFilterText</code>（<strong class="example-control-reference" data-example-control="<%= Tree1.ClientID %>"
                         title="过滤树节点（即时过滤）">过滤树节点（即时过滤）</strong>）：初始为 <code>true</code>，仅高亮标题里实际匹配的文字。</li>
             </ul>
