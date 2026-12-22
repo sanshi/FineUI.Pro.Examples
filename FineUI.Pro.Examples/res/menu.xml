@@ -1549,7 +1549,7 @@
 		</TreeNode>
 		<TreeNode Text="本页查找" IsEnterprise="true">
 			<TreeNode Text="工具栏中的本页查找" NavigateUrl="~/gridfind/grid_toolbar.aspx" IsEnterprise="true" />
-			<TreeNode Text="分页栏中的本页查找" NavigateUrl="~/gridfind/grid_pageitems.aspx" IsEnterprise="true" />
+			<TreeNode Text="数据库分页中的本页查找" NavigateUrl="~/gridfind/grid_pageitems.aspx" IsEnterprise="true" />
 		</TreeNode>
 		<TreeNode Text="表格过滤" IsEnterprise="true">
 			<TreeNode Text="过滤" NavigateUrl="~/gridfilter/grid_filter.aspx" IsEnterprise="true">
