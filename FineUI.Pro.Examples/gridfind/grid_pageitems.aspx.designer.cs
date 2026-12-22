@@ -5,12 +5,9 @@ namespace FineUI.Pro.Examples.gridfind
     {
         protected global::System.Web.UI.HtmlControls.HtmlForm form1;
         protected FineUI.Pro.PageManager PageManager1;
-        protected FineUI.Pro.SimpleForm FormQuery;
-        protected FineUI.Pro.TextBox tbxYear;
-        protected FineUI.Pro.Button btnSearch;
-        protected FineUI.Pro.Button btnClear;
         protected FineUI.Pro.HiddenField hfYear;
         protected FineUI.Pro.Grid Grid1;
+        protected FineUI.Pro.TriggerBox tbxYear;
         protected FineUI.Pro.GridFindBox GridFindBox1;
     }
 }
