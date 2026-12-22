@@ -658,6 +658,7 @@
     <Content Include="gridrowheader\grid_rowheadermenucopy.aspx" />
     <Content Include="gridclipboard\grid_appendcolumn.aspx" />
     <Content Include="gridclipboard\grid_filldown.aspx" />
+    <Content Include="gridclipboard\grid_batcheditupdatecells.aspx" />
     <Content Include="gridrowheader\grid_dragselectrows.aspx" />
     <Content Include="gridrowheader\grid_copyrowpreservingselection.aspx" />
     <Content Include="gridcellmenu\grid_builtincellmenu.aspx" />
@@ -1861,6 +1862,10 @@
       <DependentUpon>grid_appendcolumn.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="gridclipboard\grid_batcheditupdatecells.aspx.cs">
+      <DependentUpon>grid_batcheditupdatecells.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="gridclipboard\grid_filldown.aspx.cs">
       <DependentUpon>grid_filldown.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1891,6 +1896,9 @@
     </Compile>
     <Compile Include="gridclipboard\grid_appendcolumn.aspx.designer.cs">
       <DependentUpon>grid_appendcolumn.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="gridclipboard\grid_batcheditupdatecells.aspx.designer.cs">
+      <DependentUpon>grid_batcheditupdatecells.aspx</DependentUpon>
     </Compile>
     <Compile Include="gridclipboard\grid_filldown.aspx.designer.cs">
       <DependentUpon>grid_filldown.aspx</DependentUpon>
