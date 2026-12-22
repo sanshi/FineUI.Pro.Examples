@@ -8,6 +8,6 @@ namespace FineUI.Pro.Examples.gridfind
         protected FineUI.Pro.HiddenField hfYear;
         protected FineUI.Pro.Grid Grid1;
         protected FineUI.Pro.TriggerBox tbxYear;
-        protected FineUI.Pro.GridFindBox GridFindBox1;
+        protected FineUI.Pro.Button btnFind;
     }
 }

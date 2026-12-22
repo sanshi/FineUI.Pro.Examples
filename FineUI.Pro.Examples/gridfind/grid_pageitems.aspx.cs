@@ -9,6 +9,7 @@ namespace FineUI.Pro.Examples.gridfind
         {
             if (!IsPostBack)
             {
+                PageManager1.RequireModules(ClientModule.GridFind);
                 BindPage();
             }
         }

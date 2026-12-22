@@ -836,6 +836,18 @@
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="gridfind\grid_toolbar.aspx.designer.cs"><DependentUpon>grid_toolbar.aspx</DependentUpon></Compile>
+    <Content Include="gridfind\grid_titletool.aspx" />
+    <Compile Include="gridfind\grid_titletool.aspx.cs">
+      <DependentUpon>grid_titletool.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="gridfind\grid_titletool.aspx.designer.cs"><DependentUpon>grid_titletool.aspx</DependentUpon></Compile>
+    <Content Include="gridfind\grid_moremenu.aspx" />
+    <Compile Include="gridfind\grid_moremenu.aspx.cs">
+      <DependentUpon>grid_moremenu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="gridfind\grid_moremenu.aspx.designer.cs"><DependentUpon>grid_moremenu.aspx</DependentUpon></Compile>
     <Content Include="gridfind\grid_pageitems.aspx" />
     <Compile Include="gridfind\grid_pageitems.aspx.cs">
       <DependentUpon>grid_pageitems.aspx</DependentUpon>
