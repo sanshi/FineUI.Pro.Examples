@@ -28,7 +28,7 @@
             </Columns>
             <PageItems>
                 <f:ToolbarFill runat="server" />
-                <f:GridFindItem ID="GridFindItem1" runat="server" />
+                <f:GridFindBox ID="GridFindBox1" runat="server" />
             </PageItems>
         </f:Grid>
     </form>
@@ -37,7 +37,7 @@
             <p>对照翻页和按入学年份查询，核对当前页学生专业中的命中数。入学年份初始为空，首次加载全部 16 条记录中的第一页。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>在不同页定位物理系学生</h3>
             <ol>
-                <li>在分页栏的<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("GridFindItem1").ClientID %>'
+                <li>在分页栏的<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("GridFindBox1").ClientID %>'
                         title="在本页查找">在本页查找</strong>中输入 <code>物理</code>。<br />结果：第一页显示 <code>0 / 0</code>。</li>
                 <li>点击分页栏的下一页。第二页有三处匹配，点击下一处会从唐超跳到杨婷婷。返回第一页后显示 <code>0 / 0</code>，总数仍为 16 条。</li>
                 <li>在<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("tbxYear").ClientID %>'

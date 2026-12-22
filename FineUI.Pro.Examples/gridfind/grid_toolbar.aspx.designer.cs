@@ -39,6 +39,6 @@ namespace FineUI.Pro.Examples.gridfind {
         /// </remarks>
         protected global::FineUI.Pro.Grid Grid1;
 
-        protected global::FineUI.Pro.GridFindItem GridFindItem1;
+        protected global::FineUI.Pro.GridFindBox GridFindBox1;
     }
 }

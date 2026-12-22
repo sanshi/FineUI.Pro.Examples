@@ -11,6 +11,6 @@ namespace FineUI.Pro.Examples.gridfind
         protected FineUI.Pro.Button btnClear;
         protected FineUI.Pro.HiddenField hfYear;
         protected FineUI.Pro.Grid Grid1;
-        protected FineUI.Pro.GridFindItem GridFindItem1;
+        protected FineUI.Pro.GridFindBox GridFindBox1;
     }
 }
