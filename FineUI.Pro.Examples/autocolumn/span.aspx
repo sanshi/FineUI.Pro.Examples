@@ -4,7 +4,9 @@
 <html>
 <head runat="server">
     <title>跨列</title>
-    <link href="../res/css/layout-preview.css" rel="stylesheet" />
+    <asp:PlaceHolder ID="HeadResources" runat="server">
+        <link href="<%= PageContext.ResolveUrl("~/res/css/layout-preview.css") %>" rel="stylesheet" />
+    </asp:PlaceHolder>
     <meta name="sourcefiles" content="~/res/css/layout-preview.css;~/res/js/layout-preview.js" />
 </head>
 <body>

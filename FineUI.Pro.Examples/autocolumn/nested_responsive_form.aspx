@@ -14,7 +14,9 @@
         }
 
     </style>
-    <link href="../res/css/layout-preview.css" rel="stylesheet" />
+    <asp:PlaceHolder ID="HeadResources" runat="server">
+        <link href="<%= PageContext.ResolveUrl("~/res/css/layout-preview.css") %>" rel="stylesheet" />
+    </asp:PlaceHolder>
     <meta name="sourcefiles" content="/res/css/layout-preview.css;/res/js/layout-preview.js" />
 </head>
 <body class="f-body-darkerbg">
@@ -134,7 +136,7 @@
             </f:Panel>
         </div>
     </form>
-    <script src="../res/js/layout-preview.js"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/js/layout-preview.js") %>"></script>
     <template id="example-description">
         <section aria-label="页面描述">
             <p>演示用多层 AutoColumn 保留左侧上下两个表单、右侧一个表单的组合结构，各层独立按自己的正文宽度分列。</p>

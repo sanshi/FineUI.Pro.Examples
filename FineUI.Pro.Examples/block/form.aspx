@@ -14,7 +14,9 @@
         }
 
     </style>
-    <link href="../res/css/layout-preview.css" rel="stylesheet" />
+    <asp:PlaceHolder ID="HeadResources" runat="server">
+        <link href="<%= PageContext.ResolveUrl("~/res/css/layout-preview.css") %>" rel="stylesheet" />
+    </asp:PlaceHolder>
     <meta name="sourcefiles" content="/res/css/layout-preview.css;/res/js/layout-preview.js" />
 </head>
 <body class="f-body-darkerbg">
@@ -128,7 +130,7 @@
             </f:Panel>
         </div>
     </form>
-    <script src="../res/js/layout-preview.js"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/js/layout-preview.js") %>"></script>
     <template id="example-description">
         <section aria-label="页面描述">
             <p>演示在 <code>Block</code> 布局中组织响应式表单，让字段按可用宽度分列或层叠。</p>

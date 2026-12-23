@@ -4,8 +4,10 @@
 <html>
 <head runat="server">
     <title></title>
-    <%-- head 还会追加公共资源，这里使用静态相对地址，避免内嵌代码块使追加失败。 --%>
-    <script src="../res/js/source-code-filter.js"></script>
+    <%-- 让容器单独处理脚本地址，确保页面仍能在 head 中追加公共资源。 --%>
+    <asp:PlaceHolder ID="HeadResources" runat="server">
+        <script src="<%= PageContext.ResolveUrl("~/res/js/source-code-filter.js") %>"></script>
+    </asp:PlaceHolder>
     <%--<link href="<%= PageContext.ResolveUrl("~/res/google-code-prettify/prettify.css") %>" rel="stylesheet" />--%>
     <link type="text/css" rel="stylesheet" id="linkPrettifyTheme" runat="server" />
     <style type="text/css">

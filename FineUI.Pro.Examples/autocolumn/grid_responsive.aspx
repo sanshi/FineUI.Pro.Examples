@@ -12,8 +12,8 @@
         <link href="<%= PageContext.ResolveUrl("~/res/css/responsive-card.css") %>" rel="stylesheet" />
         <style>
         </style>
+        <link href="<%= PageContext.ResolveUrl("~/res/css/layout-preview.css") %>" rel="stylesheet" />
     </asp:PlaceHolder>
-    <link href="../res/css/layout-preview.css" rel="stylesheet" />
 </head>
 <body>
     <form id="form1" runat="server">
