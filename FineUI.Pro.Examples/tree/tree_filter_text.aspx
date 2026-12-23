@@ -1,4 +1,4 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="tree_search_text.aspx.cs" Inherits="FineUI.Pro.Examples.tree.tree_search_text" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="tree_filter_text.aspx.cs" Inherits="FineUI.Pro.Examples.tree.tree_filter_text" %>
 
 <!DOCTYPE html>
 <html>
@@ -8,8 +8,7 @@
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
-        <f:Tree ID="Tree1" Title="读取和设置树过滤条件" IsFluid="true" ShowHeader="true" EnableCollapse="false" runat="server" Height="390"
-            FilterText="大学">
+        <f:Tree ID="Tree1" Title="读取和设置树过滤条件" IsFluid="true" ShowHeader="true" EnableCollapse="false" runat="server" Height="390" FilterText="大学">
             <Toolbars>
                 <f:Toolbar runat="server">
                     <Items>
@@ -51,8 +50,8 @@
             <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>读取和更新关键词</h3>
             <ol>
                 <li>在<strong class="example-control-reference" data-example-control="<%= Tree1.ClientID %>" title="读取和设置树过滤条件">读取和设置树过滤条件</strong>中将初始的
-                    <code>大学</code> 改为 <code>合肥</code>，直接点击<strong class="example-control-reference" data-example-control="<%= btnRead.ClientID %>"
-                        title="读取关键词">读取关键词</strong>。<br />结果：失焦后应用新条件，后台读取并显示当前关键词为合肥。
+                    <code>大学</code> 改为 <code>合肥</code>，等树只显示合肥市和上级路径后，点击<strong class="example-control-reference" data-example-control="<%= btnRead.ClientID %>"
+                        title="读取关键词">读取关键词</strong>。<br />结果：后台读取并显示当前关键词为合肥。
                 </li>
                 <li>点击<strong class="example-control-reference" data-example-control="<%= btnSet.ClientID %>"
                         title="过滤陈庄">过滤陈庄</strong>。<br />结果：后台将关键词设为陈庄，过滤框和结果同步更新，展开到陈庄村。</li>

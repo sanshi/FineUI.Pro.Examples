@@ -4,13 +4,15 @@
 
 namespace FineUI.Pro.Examples.tree
 {
-    public partial class tree_search_instant
+    public partial class tree_filter_text
     {
         protected global::System.Web.UI.HtmlControls.HtmlForm form1;
         protected global::FineUI.Pro.PageManager PageManager1;
         protected global::FineUI.Pro.Tree Tree1;
         protected global::FineUI.Pro.TreeFilterBox TreeFilterBox1;
-        protected global::FineUI.Pro.Button btnExpandAll;
-        protected global::FineUI.Pro.Button btnCollapseAll;
+        protected global::FineUI.Pro.Button btnRead;
+        protected global::FineUI.Pro.Button btnSet;
+        protected global::FineUI.Pro.Button btnClear;
+        protected global::FineUI.Pro.Label labResult;
     }
 }

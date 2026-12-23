@@ -1,18 +1,18 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="tree_search_instant.aspx.cs" Inherits="FineUI.Pro.Examples.tree.tree_search_instant" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="tree_filter.aspx.cs" Inherits="FineUI.Pro.Examples.tree.tree_filter" %>
 
 <!DOCTYPE html>
 <html>
 <head runat="server">
-    <title>过滤树节点（即时过滤）</title>
+    <title>过滤树节点</title>
 </head>
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
-        <f:Tree ID="Tree1" Title="过滤树节点（即时过滤）" IsFluid="true" ShowHeader="true" EnableCollapse="false" runat="server">
+        <f:Tree ID="Tree1" Title="过滤树节点" IsFluid="true" ShowHeader="true" EnableCollapse="false" runat="server">
             <Toolbars>
                 <f:Toolbar runat="server" Layout="HBox" BoxConfigSpace="6">
                     <Items>
-                        <f:TreeFilterBox ID="TreeFilterBox1" runat="server" Mode="Instant" BoxFlex="1" />
+                        <f:TreeFilterBox ID="TreeFilterBox1" runat="server" BoxFlex="1" />
                         <f:Button ID="btnExpandAll" runat="server" IconFont="AngleDoubleDown" ToolTip="展开全部" ClickHandler="onExpandAll" />
                         <f:Button ID="btnCollapseAll" runat="server" IconFont="AngleDoubleUp" ToolTip="折叠全部" ClickHandler="onCollapseAll" />
                     </Items>
@@ -52,12 +52,13 @@
     </script>
     <template id="example-description">
         <section aria-label="页面描述">
-            <p>在树的同一条工具栏中即时过滤节点，并展开或折叠过滤结果。</p>
+            <p>在工具栏输入名称即可过滤已加载的节点。树临时展开匹配路径，清空后恢复原来的展开状态。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>连续输入后自动过滤</h3>
             <ol>
                 <li>在<strong class="example-control-reference" data-example-control="<%= TreeFilterBox1.ClientID %>" title="节点过滤框">节点过滤框</strong>中连续输入
                     <code>陈庄</code>，停下约 300 毫秒。<br />结果：浏览器自动展开到陈庄村，无需按回车，不会回发。
                 </li>
+                <li>将文字改为 <code>不存在</code>。<br />结果：显示未找到匹配节点。按 Esc 恢复原树。</li>
                 <li>将文字改为 <code>市</code>。<br />结果：驻马店市、漯河市和合肥市及其上级同时显示。</li>
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>调整过滤结果的展开状态</h3>
@@ -72,8 +73,6 @@
             <ul class="example-description-properties">
                 <li><code>BoxFlex</code>（<strong class="example-control-reference" data-example-control="<%= TreeFilterBox1.ClientID %>"
                         title="节点过滤框">节点过滤框</strong>）：初始为 <code>1</code>，在工具栏的 <code>HBox</code> 布局中占用两个图标按钮和间距以外的剩余宽度。</li>
-                <li><code>Mode</code>（<strong class="example-control-reference" data-example-control="<%= TreeFilterBox1.ClientID %>"
-                        title="节点过滤框">节点过滤框</strong>）：初始为 <code>Instant</code>，输入后自动过滤，不显示放大镜。</li>
                 <li><code>ChangeEventDelay</code>（<strong class="example-control-reference" data-example-control="<%= TreeFilterBox1.ClientID %>"
                         title="节点过滤框">节点过滤框</strong>）：初始为 <code>300</code> 毫秒，连续输入时从最后一次输入重新计时。</li>
             </ul>

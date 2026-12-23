@@ -1478,11 +1478,11 @@
     <Content Include="tree\databind\tree_datasource.aspx" />
     <Content Include="tree\databind\tree_document.aspx" />
     <Content Include="tree\tree.aspx" />
-    <Content Include="tree\tree_search.aspx" />
-    <Content Include="tree\tree_search_instant.aspx" />
-    <Content Include="tree\tree_search_custom.aspx" />
-    <Content Include="tree\tree_search_text.aspx" />
-    <Content Include="tree\tree_search_external.aspx" />
+    <Content Include="tree\tree_filter.aspx" />
+    <Content Include="tree\tree_filter_external_trigger.aspx" />
+    <Content Include="tree\tree_filter_custom.aspx" />
+    <Content Include="tree\tree_filter_text.aspx" />
+    <Content Include="tree\tree_filter_external_instant.aspx" />
     <Content Include="tree\tree_contextmenu.aspx" />
     <Content Include="tree\tree_nodehyperlink.aspx" />
     <Content Include="tree\tree_singleexpand.aspx" />
@@ -10673,40 +10673,40 @@
     <Compile Include="tree\select\tree_multiselect.aspx.designer.cs">
       <DependentUpon>tree_multiselect.aspx</DependentUpon>
     </Compile>
-    <Compile Include="tree\tree_search.aspx.cs">
-      <DependentUpon>tree_search.aspx</DependentUpon>
+    <Compile Include="tree\tree_filter.aspx.cs">
+      <DependentUpon>tree_filter.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="tree\tree_search.aspx.designer.cs">
-      <DependentUpon>tree_search.aspx</DependentUpon>
+    <Compile Include="tree\tree_filter.aspx.designer.cs">
+      <DependentUpon>tree_filter.aspx</DependentUpon>
     </Compile>
-    <Compile Include="tree\tree_search_instant.aspx.cs">
-      <DependentUpon>tree_search_instant.aspx</DependentUpon>
+    <Compile Include="tree\tree_filter_external_trigger.aspx.cs">
+      <DependentUpon>tree_filter_external_trigger.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="tree\tree_search_instant.aspx.designer.cs">
-      <DependentUpon>tree_search_instant.aspx</DependentUpon>
+    <Compile Include="tree\tree_filter_external_trigger.aspx.designer.cs">
+      <DependentUpon>tree_filter_external_trigger.aspx</DependentUpon>
     </Compile>
-    <Compile Include="tree\tree_search_custom.aspx.cs">
-      <DependentUpon>tree_search_custom.aspx</DependentUpon>
+    <Compile Include="tree\tree_filter_custom.aspx.cs">
+      <DependentUpon>tree_filter_custom.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="tree\tree_search_custom.aspx.designer.cs">
-      <DependentUpon>tree_search_custom.aspx</DependentUpon>
+    <Compile Include="tree\tree_filter_custom.aspx.designer.cs">
+      <DependentUpon>tree_filter_custom.aspx</DependentUpon>
     </Compile>
-    <Compile Include="tree\tree_search_text.aspx.cs">
-      <DependentUpon>tree_search_text.aspx</DependentUpon>
+    <Compile Include="tree\tree_filter_text.aspx.cs">
+      <DependentUpon>tree_filter_text.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="tree\tree_search_text.aspx.designer.cs">
-      <DependentUpon>tree_search_text.aspx</DependentUpon>
+    <Compile Include="tree\tree_filter_text.aspx.designer.cs">
+      <DependentUpon>tree_filter_text.aspx</DependentUpon>
     </Compile>
-    <Compile Include="tree\tree_search_external.aspx.cs">
-      <DependentUpon>tree_search_external.aspx</DependentUpon>
+    <Compile Include="tree\tree_filter_external_instant.aspx.cs">
+      <DependentUpon>tree_filter_external_instant.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="tree\tree_search_external.aspx.designer.cs">
-      <DependentUpon>tree_search_external.aspx</DependentUpon>
+    <Compile Include="tree\tree_filter_external_instant.aspx.designer.cs">
+      <DependentUpon>tree_filter_external_instant.aspx</DependentUpon>
     </Compile>
     <Compile Include="tree\tree_contextmenu.aspx.cs">
       <DependentUpon>tree_contextmenu.aspx</DependentUpon>

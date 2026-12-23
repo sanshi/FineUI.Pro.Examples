@@ -2,7 +2,7 @@ using System;
 
 namespace FineUI.Pro.Examples.tree
 {
-    public partial class tree_search_custom : PageBase
+    public partial class tree_filter : PageBase
     {
         protected void Page_Load(object sender, EventArgs e)
         {

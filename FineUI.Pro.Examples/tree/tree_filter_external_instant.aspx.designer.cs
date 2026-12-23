@@ -4,11 +4,11 @@
 
 namespace FineUI.Pro.Examples.tree
 {
-    public partial class tree_search
+    public partial class tree_filter_external_instant
     {
         protected global::System.Web.UI.HtmlControls.HtmlForm form1;
         protected global::FineUI.Pro.PageManager PageManager1;
         protected global::FineUI.Pro.Tree Tree1;
-        protected global::FineUI.Pro.TreeFilterBox TreeFilterBox1;
+        protected global::FineUI.Pro.TextBox tbxFilter;
     }
 }
