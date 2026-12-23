@@ -24,7 +24,7 @@
                     </ItemTemplate>
                 </f:TemplateField>
                 <f:BoundField DataField="EntranceYear" HeaderText="入学年份" TextAlign="Center" />
-                <f:CheckBoxField RenderAsStaticField="true" DataField="AtSchool" HeaderText="是否在校" />
+                <f:RenderCheckField RenderAsStaticField="true" DataField="AtSchool" HeaderText="是否在校" />
                 <f:HyperLinkField ColumnID="Major" HeaderText="所学专业" DataToolTipField="Major" DataTextField="Major" DataTextFormatString="{0}"
                     DataNavigateUrlFields="Major" DataNavigateUrlFormatString="http://gsa.ustc.edu.cn/search?q={0}" UrlEncode="true" Target="_blank"
                     ExpandUnusedSpace="true" MinWidth="150px" />

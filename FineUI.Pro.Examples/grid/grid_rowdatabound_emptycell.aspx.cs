@@ -42,7 +42,7 @@ namespace FineUI.Pro.Examples.grid
         {
             // e.DataItem  -> System.Data.DataRowView 或者自定义类
             // e.RowIndex -> 当前行序号（从 0 开始）
-            // e.Values -> 当前行每一列渲染后的 HTML 片段
+            // e.Values 同时包含复选框的布尔值和服务器生成的按钮内容。
 
             DataRowView row = e.DataItem as DataRowView;
             int year = Convert.ToInt32(row["EntranceYear"]);

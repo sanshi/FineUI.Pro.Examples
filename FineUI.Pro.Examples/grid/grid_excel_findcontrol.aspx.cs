@@ -94,14 +94,8 @@ namespace FineUI.Pro.Examples.data
                     }
                     else if (column.ColumnID == "cbfAtSchool")
                     {
-                        if (html.Contains("f-checked"))
-                        {
-                            html = "是";
-                        }
-                        else
-                        {
-                            html = "否";
-                        }
+                        // 模板列需要查找控件，复选框列直接读取行中的布尔值。
+                        html = Convert.ToBoolean(row.Values[column.ColumnIndex]) ? "是" : "否";
                     }
                     else if (column.ColumnID == "ifGroup")
                     {

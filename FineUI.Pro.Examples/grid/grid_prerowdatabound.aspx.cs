@@ -33,38 +33,31 @@ namespace FineUI.Pro.Examples.grid
 
         #region Events
 
-        /// <summary>
-        /// 这个事件会在渲染每一行前调用，因此改变了列的属性，那么渲染每一行时此列的属性都发生了变化
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
+        private static bool CanEditRow(DataRowView row)
+        {
+            return Convert.ToInt32(row["EntranceYear"]) >= 2004;
+        }
+
         protected void Grid1_PreRowDataBound(object sender, GridPreRowEventArgs e)
         {
-            // 如果绑定到 DataTable，那么这里的 DataItem 就是 DataRowView
-            DataRowView row = e.DataItem as DataRowView;
+            DataRowView row = (DataRowView)e.DataItem;
+            bool enabled = CanEditRow(row);
 
-            LinkButtonField lbfAction1 = Grid1.FindColumn("lbfAction1") as LinkButtonField;
-            LinkButtonField lbfAction2 = Grid1.FindColumn("lbfAction2") as LinkButtonField;
-            CheckBoxField cbxAtSchool = Grid1.FindColumn("cbxAtSchool") as CheckBoxField;
-            
-            if (Convert.ToInt32(row["EntranceYear"]) >= 2004)
-            {
-                cbxAtSchool.Enabled = true;
-                lbfAction1.Enabled = true;
-                lbfAction2.Enabled = true;
-            }
-            else
-            {
-                cbxAtSchool.Enabled = false;
-                lbfAction1.Enabled = false;
-                lbfAction2.Enabled = false;
-            }
+            // 每行渲染前都重新设置按钮，避免上一行禁用后影响下一行。
+            ((LinkButtonField)Grid1.FindColumn("lbfAction1")).Enabled = enabled;
+            ((LinkButtonField)Grid1.FindColumn("lbfAction2")).Enabled = enabled;
 
-            HyperLinkField linkField = Grid1.FindColumn("hlMajor") as HyperLinkField;
+            HyperLinkField linkField = (HyperLinkField)Grid1.FindColumn("hlMajor");
             linkField.DataTextFormatString = "{0} (" + row["EntranceYear"].ToString() + ")";
+        }
 
-            //linkField.Attributes["data-color"] = "color3";
-
+        protected void Grid1_RowDataBound(object sender, GridRowEventArgs e)
+        {
+            // RenderCheckField 在浏览器绘制。只禁用早于 2004 年的单元格，不修改整列。
+            if (!CanEditRow((DataRowView)e.DataItem))
+            {
+                e.SetCellCssClass("cbxAtSchool", "f-state-disabled f-grid-cell-uneditable");
+            }
         }
 
         protected void Grid1_RowCommand(object sender, GridCommandEventArgs e)

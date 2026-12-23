@@ -1107,8 +1107,6 @@
 				</TreeNode>
 				<TreeNode Text="行扩展列与新增删除行" NavigateUrl="~/grideditor/grideditor_newdelete_rowexpander.aspx">
 				</TreeNode>
-				<TreeNode Text="复选框列（RenderCheckField和CheckBoxField）" NavigateUrl="~/grideditor/grideditor_checkboxfield.aspx">
-				</TreeNode>
 			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="输入控件列">
@@ -1884,7 +1882,7 @@
 		</TreeNode>
 		<TreeNode Text="服务端渲染列（Pro 专属）">
 			<TreeNode Text="绑定列：格式化与空值" NavigateUrl="~/grid-server-render/bound_field.aspx"></TreeNode>
-			<TreeNode Text="复选框列：状态与回发" NavigateUrl="~/grid-server-render/checkbox_field.aspx"></TreeNode>
+			<TreeNode Text="复选框列（已废弃）" NavigateUrl="~/grid-server-render/checkbox_field.aspx"></TreeNode>
 			<TreeNode Text="超链接列：绑定与参数编码" NavigateUrl="~/grid-server-render/hyperlink_field.aspx"></TreeNode>
 			<TreeNode Text="图片列：路径与尺寸" NavigateUrl="~/grid-server-render/image_field.aspx"></TreeNode>
 			<TreeNode Text="链接按钮列：行命令与确认" NavigateUrl="~/grid-server-render/linkbutton_field.aspx"></TreeNode>

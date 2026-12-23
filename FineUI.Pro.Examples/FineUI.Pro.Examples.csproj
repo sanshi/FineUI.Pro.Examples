@@ -811,7 +811,6 @@
     <Content Include="grideditor\grideditor_updatesummary_server.aspx" />
     <Content Include="grideditor\grideditor_textarea.aspx" />
     <Content Include="gridpaging\gridpaging_customicon.aspx" />
-    <Content Include="grideditor\grideditor_checkboxfield.aspx" />
     <Content Include="grid\grid_edit_arrowkey.aspx" />
     <Content Include="grid\grid_column_lines_border.aspx" />
     <Content Include="gridlockcolumn\grid_lockcolumn_savelocked.aspx" />
@@ -6221,13 +6220,6 @@
     </Compile>
     <Compile Include="gridpaging\gridpaging_customicon.aspx.designer.cs">
       <DependentUpon>gridpaging_customicon.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="grideditor\grideditor_checkboxfield.aspx.cs">
-      <DependentUpon>grideditor_checkboxfield.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="grideditor\grideditor_checkboxfield.aspx.designer.cs">
-      <DependentUpon>grideditor_checkboxfield.aspx</DependentUpon>
     </Compile>
     <Compile Include="grid\grid_edit_arrowkey.aspx.cs">
       <DependentUpon>grid_edit_arrowkey.aspx</DependentUpon>

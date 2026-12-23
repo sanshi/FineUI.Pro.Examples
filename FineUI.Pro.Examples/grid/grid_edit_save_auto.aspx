@@ -59,7 +59,7 @@
                             </ItemTemplate>
                         </f:TemplateField>
                         <f:BoundField ColumnID="EntranceYear" DataField="EntranceYear" HeaderText="入学年份" />
-                        <f:CheckBoxField ColumnID="AtSchool" RenderAsStaticField="true" DataField="AtSchool" HeaderText="是否在校" />
+                        <f:RenderCheckField ColumnID="AtSchool" RenderAsStaticField="true" DataField="AtSchool" HeaderText="是否在校" />
                         <f:HyperLinkField HeaderText="所学专业" ColumnID="Major" DataToolTipField="Major" DataTextField="Major" DataTextFormatString="{0}"
                             DataNavigateUrlFields="Major" DataNavigateUrlFormatString="http://gsa.ustc.edu.cn/search?q={0}" UrlEncode="true" Target="_blank"
                             ExpandUnusedSpace="true" MinWidth="150px" />
@@ -95,7 +95,7 @@
                         </f:Label>
                         <f:Label runat="server" ID="labEntranceYear" EncodeText="false" Label="入学年份" Text="">
                         </f:Label>
-                        <f:Label runat="server" ID="labAtSchool" EncodeText="false" Label="是否在校" Text="">
+                        <f:Label runat="server" ID="labAtSchool" Label="是否在校" Text="">
                         </f:Label>
                         <f:Label runat="server" ID="labMajor" EncodeText="false" Label="所学专业" Text="">
                         </f:Label>
@@ -188,7 +188,7 @@
                 F('<%= labName.ClientID %>').setValue(rowValue['Name']);
                 F('<%= labGender.ClientID %>').setValue(rowValue['Gender']);
                 F('<%= labEntranceYear.ClientID %>').setValue(rowValue['EntranceYear']);
-                F('<%= labAtSchool.ClientID %>').setValue(rowValue['AtSchool']);
+                F('<%= labAtSchool.ClientID %>').setValue(rowValue.AtSchool ? '是' : '否');
                 F('<%= labMajor.ClientID %>').setValue(rowValue['Major']);
                 F('<%= labDesc.ClientID %>').setValue(rowValue['Desc']);
 

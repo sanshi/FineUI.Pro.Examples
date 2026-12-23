@@ -79,8 +79,9 @@ namespace FineUI.Pro.Examples.data
             foreach (GridRow row in grid.Rows)
             {
                 sb.Append("<tr>");
-                foreach (object value in row.Values)
+                foreach (GridColumn column in grid.Columns)
                 {
+                    object value = row.Values[column.ColumnIndex];
                     string html = value.ToString();
                     if (html.StartsWith(Grid.TEMPLATE_PLACEHOLDER_PREFIX))
                     {
@@ -89,27 +90,15 @@ namespace FineUI.Pro.Examples.data
                         Control templateCtrl = row.FindControl(templateID);
                         html = GetRenderedHtmlSource(templateCtrl);
                     }
-                    else
+                    else if (column is RenderCheckField)
                     {
-                        // 处理CheckBox
-                        if (html.Contains("f-grid-static-checkbox"))
-                        {
-                            if (!html.Contains("f-checked"))
-                            {
-                                html = "×";
-                            }
-                            else
-                            {
-                                html = "√";
-                            }
-                        }
-
-                        // 处理图片
-                        if (html.Contains("<img"))
-                        {
-                            string prefix = Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "");
-                            html = html.Replace("src=\"", "src=\"" + prefix);
-                        }
+                        // 复选框图标由浏览器绘制，下载时直接把行中的布尔值转成对勾或叉号。
+                        html = Convert.ToBoolean(value) ? "√" : "×";
+                    }
+                    else if (html.Contains("<img"))
+                    {
+                        string prefix = Request.Url.AbsoluteUri.Replace(Request.Url.AbsolutePath, "");
+                        html = html.Replace("src=\"", "src=\"" + prefix);
                     }
 
                     sb.AppendFormat("<td>{0}</td>", html);
