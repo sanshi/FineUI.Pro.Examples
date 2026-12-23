@@ -60,7 +60,7 @@
             var grid1 = F(grid1ClientID),
                 rows = [];
             var currentSelectedRows = grid1.getSelectedRows();
-            grid1.resolveRow(function(rowData) {
+            grid1.forEachRow(function(rowData) {
                 if ((currentSelectedRows || []).indexOf(rowData.id) < 0) {
                     rows.push(rowData.id);
                 }
@@ -72,7 +72,7 @@
             var grid1 = F(grid1ClientID),
                 rows = [];
             var rowIndex = 0;
-            grid1.resolveRow(function(rowData) {
+            grid1.forEachRow(function(rowData) {
                 if (rowIndex % 2 === 0) {
                     rows.push(rowData.id);
                 }
@@ -85,7 +85,7 @@
             var grid1 = F(grid1ClientID),
                 rows = [];
             var rowIndex = 0;
-            grid1.resolveRow(function(rowData) {
+            grid1.forEachRow(function(rowData) {
                 if (rowIndex % 2 !== 0) {
                     rows.push(rowData.id);
                 }
@@ -97,7 +97,7 @@
         function onSelectLargeThan2004(event) {
             var grid1 = F(grid1ClientID),
                 rows = [];
-            grid1.resolveRow(function(rowData) {
+            grid1.forEachRow(function(rowData) {
                 var entranceYear = parseInt(rowData.values['EntranceYear'], 10);
                 if (entranceYear > 2004) {
                     rows.push(rowData.id);
@@ -109,7 +109,7 @@
         function onSelectAtSchool(event) {
             var grid1 = F(grid1ClientID),
                 rows = [];
-            grid1.resolveRow(function(rowData) {
+            grid1.forEachRow(function(rowData) {
                 if (rowData.values['AtSchool'] === true) {
                     rows.push(rowData.id);
                 }

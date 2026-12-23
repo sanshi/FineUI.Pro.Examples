@@ -95,9 +95,9 @@
                 chineseTotal = 0,
                 mathTotal = 0,
                 allTotal = 0;
-            me.getRowEls().each(function(index, tr) {
-                chineseTotal += me.getCellValue(tr, 'ChineseScore');
-                mathTotal += me.getCellValue(tr, 'MathScore');
+            me.forEachPageRow(row => {
+                chineseTotal += row.values.ChineseScore;
+                mathTotal += row.values.MathScore;
             });
 
             // 第三个参数 true，强制更新，不显示左上角的更改标识

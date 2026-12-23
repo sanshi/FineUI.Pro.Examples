@@ -70,11 +70,11 @@
             var checkboxFieldID = this.getAttr('data-tag'),
                 checked = this.getValue();
 
-            // 更新所有行中指定列复选框的值
-            grid1.getRowEls().each(function() {
+            // 更新当前页指定列的复选框
+            grid1.forEachPageRow(row => {
                 // 对象中的键是列 ID，可用同一种写法更新一个或多个单元格。
                 // API：https://fineui.com/js/api/FineUI.Grid.html#updateCellValue
-                grid1.updateCellValue(this, {
+                grid1.updateCellValue(row.id, {
                     [checkboxFieldID]: checked
                 }, true);
             });
@@ -84,8 +84,8 @@
         function onNotifyCheckFieldStatusClick(event) {
             var grid1 = F(Grid1ClientID);
 
-            var rowEls = grid1.getSelectedRowEls();
-            if (!rowEls.length) {
+            const selectedRows = grid1.getSelectedRows(true);
+            if (!selectedRows.length) {
                 F.alert('没有选中项！');
                 return;
             }
@@ -98,9 +98,7 @@
             result.push('<th>是否在校3</th>');
             result.push('<th>是否在校4</th>');
             result.push('</tr>');
-            rowEls.each(function() {
-                var cnode = this;
-                var rowData = grid1.getRowData(cnode);
+            selectedRows.forEach(rowData => {
                 var isChecked2 = rowData.values.CheckBoxField1;
                 var isChecked3 = rowData.values.CheckBoxField2;
                 var isChecked4 = rowData.values.CheckBoxField3;

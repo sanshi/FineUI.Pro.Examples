@@ -74,10 +74,10 @@
 
         function resolveRows(columnId, newValue) {
             var grid = F(gridClientID);
-            grid.getRowEls().each(function() {
+            grid.forEachPageRow(row => {
                 // 对象中的键是列 ID，可用同一种写法更新一个或多个单元格。
                 // API：https://fineui.com/js/api/FineUI.Grid.html#updateCellValue
-                grid.updateCellValue(this, {
+                grid.updateCellValue(row.id, {
                     [columnId]: newValue
                 });
             });
@@ -116,7 +116,7 @@
             </ul>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>getRowEls / updateCellValue</code>（<strong>页面脚本</strong>，作用于<strong class="example-control-reference"
+                <li><code>forEachPageRow / updateCellValue</code>（<strong>页面脚本</strong>，作用于<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>' title="表格（单击编辑）">表格（单击编辑）</strong>）：遍历当前记录，分别按
                     EntranceYear 与 AtSchool 列标识更新；操作在浏览器中完成。</li>
             </ul>

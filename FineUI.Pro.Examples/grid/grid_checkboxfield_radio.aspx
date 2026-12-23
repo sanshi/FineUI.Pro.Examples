@@ -57,14 +57,13 @@
             }
 
             // 同一列只保留刚勾选的行。程序清除其它行时不会再触发勾选事件。
-            const otherRowIds = [];
-            for (const row of Array.from(this.getRowEls())) {
-                const otherId = this.getRowId(row);
-                if (otherId !== rowId) {
-                    otherRowIds.push(otherId);
+            this.forEachPageRow(row => {
+                if (row.id !== rowId) {
+                    this.updateCellValue(row.id, {
+                        [columnId]: false
+                    }, true);
                 }
-            }
-            setGridCheckColumns(this, otherRowIds, [columnId], false);
+            });
         }
 
     </script>
@@ -78,8 +77,8 @@
             </ul>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>checkfieldchange</code>（<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>'
-                        title="表格">表格</strong>）：勾选一行后，清除同一列其它行的勾选。</li>
+                <li><code>checkfieldchange</code>（<strong class="example-control-reference"
+                        data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>' title="表格">表格</strong>）：勾选一行后，清除同一列其它行的勾选。</li>
                 <li><code>DisplayType</code>（<strong>可修改的复选框列</strong>，位于<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>' title="表格">表格</strong>）：三个可勾选列分别显示复选框、开关和单选框。</li>
             </ul>

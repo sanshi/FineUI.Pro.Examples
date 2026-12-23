@@ -73,14 +73,13 @@
             var grid = F(gridClientID);
 
             var msg = [];
-            grid.getRowEls().each(function() {
-                var rowEl = this;
-                var entranceYear = grid.getCellValue(rowEl, 'EntranceYear');
-                var userName = grid.getCellValue(rowEl, 'Name');
+            grid.forEachPageRow(row => {
+                var entranceYear = row.values.EntranceYear;
+                var userName = row.values.Name;
 
                 // 对象中的键是列 ID，可用同一种写法更新一个或多个单元格。
                 // API：https://fineui.com/js/api/FineUI.Grid.html#updateCellValue
-                grid.updateCellValue(rowEl, {
+                grid.updateCellValue(row.id, {
                     EntranceYear: entranceYear + 1
                 });
 

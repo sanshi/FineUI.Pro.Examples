@@ -194,11 +194,11 @@
         function onGridDataLoad(event) {
             var grid = F(grid1ClientID);
 
-            var rowEls = grid.getRowEls();
-            var rowElsCount = rowEls.length;
+            const rows = [];
+            grid.forEachPageRow(row => rows.push(row));
 
             // 最少 1 个空白行，最多 10 个空白行
-            var emptyRowCount = 10 - rowElsCount;
+            var emptyRowCount = 10 - rows.length;
             if (emptyRowCount === 0) {
                 // 不作处理
             } else if (emptyRowCount > 0) {
@@ -216,7 +216,7 @@
                 var rowIdsToRemove = [];
                 var rowsCountToRemove = -emptyRowCount;
                 for (var i = 0; i < rowsCountToRemove; i++) {
-                    var lastRowData = grid.getRowData(rowEls.eq(rowElsCount - i - 1));
+                    var lastRowData = rows[rows.length - i - 1];
                     // 如果本行的姓名为空，则删除
                     if (!lastRowData.values['Name']) {
                         rowIdsToRemove.push(lastRowData.id);

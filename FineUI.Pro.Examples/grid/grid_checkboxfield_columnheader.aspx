@@ -56,10 +56,11 @@
                 var checked = cnode?.classList.contains('f-checked');
                 // 同步本列的图标和开关文字，查询时提交界面上的当前状态。
                 var columnId = cnode?.closest('.f-grid-colheader')?.getAttribute('data-columnid');
-                const rowIDs = Array.from(grid1.getRowEls(), function(row) {
-                    return grid1.getRowData(row).id;
+                grid1.forEachPageRow(row => {
+                    grid1.updateCellValue(row.id, {
+                        [columnId]: checked
+                    }, true);
                 });
-                setGridCheckColumns(grid1, rowIDs, [columnId], checked);
 
             });
 

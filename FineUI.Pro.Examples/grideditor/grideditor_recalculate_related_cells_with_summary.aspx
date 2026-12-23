@@ -170,10 +170,10 @@
                 priceTotal = 0,
                 priceWithTaxTotal = 0,
                 taxTotal = 0;
-            me.getRowEls().each(function(index, tr) {
-                var price = me.getCellValue(tr, 'Price');
-                var priceWithTax = me.getCellValue(tr, 'PriceWithTax');
-                var tax = me.getCellValue(tr, 'Tax');
+            me.forEachPageRow(row => {
+                var price = row.values.Price;
+                var priceWithTax = row.values.PriceWithTax;
+                var tax = row.values.Tax;
 
                 price = isNaN(price) ? 0 : price;
                 priceWithTax = isNaN(priceWithTax) ? 0 : priceWithTax;

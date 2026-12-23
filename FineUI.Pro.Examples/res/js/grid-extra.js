@@ -27,38 +27,42 @@ function renderDisabledCheck(value, params) {
 }
 
 // 复选框点击后已同步行数据，按列标识符读取当前状态并交给后台。
-// columnIds 指定需要提交的复选框列；selectedOnly 为 false 时读取全部行（包括折叠的树节点）。
+// columnIds 指定需要提交的复选框列；selectedOnly 为 false 时读取当前页过滤结果中的全部业务行（包括折叠后代）。
 // 行号和姓名随状态一起提交，后台直接展示即可；使用数组保留选择顺序，避免数字 ID 对象键被重新排序。
 function getGridCheckRows(grid, columnIds, selectedOnly) {
     if (grid.cellEditing) {
         grid.saveEdit();
     }
-    var allRowEls = grid.getRowEls();
-    var rowDataList;
-    if (selectedOnly === false) {
-        rowDataList = [];
-        allRowEls.each(function () {
-            rowDataList.push(grid.getRowData(this));
-        });
-    } else {
-        rowDataList = grid.getSelectedRows(true);
-    }
-
-    var rows = [];
-    rowDataList.forEach(function (rowData) {
-        var rowEl = grid.getRowEl(rowData.id);
-        var values = {
-            id: rowData.id,
-            // 树节点的 index 只表示同级下标；用全部行的位置显示全表行号，折叠节点也占一行。
-            rowNumber: grid.tree ? allRowEls.index(rowEl) + 1 : rowData.index + 1,
-            name: rowData.values.Name,
-            gender: parseInt(rowData.values.Gender, 10)
+    const rows = [];
+    function appendRow(row, rowNumber) {
+        const values = {
+            id: row.id,
+            rowNumber: rowNumber,
+            name: row.values.Name,
+            gender: parseInt(row.values.Gender, 10)
         };
-        columnIds.forEach(function (columnId) {
-            values[columnId] = rowData.values[columnId];
+        columnIds.forEach(columnId => {
+            values[columnId] = row.values[columnId];
         });
         rows.push(values);
-    });
+    }
+
+    // 按本页业务行的顺序编号。仅提交选中行时，在本页内按用户的选择顺序返回结果。
+    if (selectedOnly === false) {
+        grid.forEachPageRow((row, index) => {
+            appendRow(row, index + 1);
+        });
+    } else {
+        const rowNumbers = new Map();
+        grid.forEachPageRow((row, index) => {
+            rowNumbers.set(row.id, index + 1);
+        });
+        grid.getSelectedRows(true).forEach(row => {
+            if (rowNumbers.has(row.id)) {
+                appendRow(row, rowNumbers.get(row.id));
+            }
+        });
+    }
     return rows;
 }
 
