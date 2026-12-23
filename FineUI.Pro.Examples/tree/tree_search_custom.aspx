@@ -8,8 +8,7 @@
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
-        <f:Tree ID="Tree1" Title="按名称或编号过滤树节点" IsFluid="true" ShowHeader="true" EnableCollapse="false" runat="server" FilterFunction="filterRegion"
-            HighlightFilterText="false">
+        <f:Tree ID="Tree1" Title="按名称或编号过滤树节点" IsFluid="true" ShowHeader="true" EnableCollapse="false" runat="server" FilterFunction="filterRegion">
             <Toolbars>
                 <f:Toolbar runat="server">
                     <Items>
@@ -56,7 +55,7 @@
                 <li>在<strong class="example-control-reference" data-example-control="<%= TreeFilterBox1.ClientID %>" title="节点过滤框">节点过滤框</strong>中输入
                     <code>ustc</code> 并按回车。<br />结果：按编号找到中国科学技术大学。
                 </li>
-                <li>改为 <code>大学</code> 并点击放大镜。<br />结果：按名称找到同一节点，标题不高亮。</li>
+                <li>改为 <code>大学</code> 并点击放大镜。<br />结果：按名称找到同一节点。</li>
                 <li>点击清空图标。<br />结果：恢复完整树。</li>
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
@@ -67,8 +66,6 @@
                         title="节点过滤框">节点过滤框</strong>）：初始为 <code>Normal</code>，确认过滤后按自定义规则筛选。</li>
                 <li><code>FilterFunction</code>（<strong class="example-control-reference" data-example-control="<%= Tree1.ClientID %>"
                         title="按名称或编号过滤树节点">按名称或编号过滤树节点</strong>）：使用 <code>filterRegion</code> 比较节点名称和编号，忽略英文大小写。</li>
-                <li><code>HighlightFilterText</code>（<strong class="example-control-reference" data-example-control="<%= Tree1.ClientID %>"
-                        title="按名称或编号过滤树节点">按名称或编号过滤树节点</strong>）：初始为 <code>false</code>，按名称命中时也不高亮。</li>
             </ul>
         </section>
     </template>

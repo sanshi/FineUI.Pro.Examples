@@ -830,6 +830,24 @@
     <Content Include="gridmove\grid_rowmove_between2grid.aspx" />
     <Content Include="gridmove\grid_rowmove_columnconfig.aspx" />
     <Compile Include="gridfind\FindStudents.cs" />
+    <Content Include="treefind\tree_toolbar.aspx" />
+    <Compile Include="treefind\tree_toolbar.aspx.cs">
+      <DependentUpon>tree_toolbar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="treefind\tree_toolbar.aspx.designer.cs"><DependentUpon>tree_toolbar.aspx</DependentUpon></Compile>
+    <Content Include="treefind\tree_titletool.aspx" />
+    <Compile Include="treefind\tree_titletool.aspx.cs">
+      <DependentUpon>tree_titletool.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="treefind\tree_titletool.aspx.designer.cs"><DependentUpon>tree_titletool.aspx</DependentUpon></Compile>
+    <Content Include="treefind\tree_filter.aspx" />
+    <Compile Include="treefind\tree_filter.aspx.cs">
+      <DependentUpon>tree_filter.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="treefind\tree_filter.aspx.designer.cs"><DependentUpon>tree_filter.aspx</DependentUpon></Compile>
     <Content Include="gridfind\grid_toolbar.aspx" />
     <Compile Include="gridfind\grid_toolbar.aspx.cs">
       <DependentUpon>grid_toolbar.aspx</DependentUpon>

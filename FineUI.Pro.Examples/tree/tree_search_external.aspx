@@ -50,7 +50,7 @@
             <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>从树外筛选节点</h3>
             <ol>
                 <li>在树上方的<strong class="example-control-reference" data-example-control="<%= tbxSearch.ClientID %>" title="输入节点名称">输入节点名称</strong>中输入
-                    <code>陈庄</code>，停下约 300 毫秒。<br />结果：树展开到陈庄村并高亮陈庄。
+                    <code>陈庄</code>，停下约 300 毫秒。<br />结果：树展开到陈庄村。
                 </li>
                 <li>点击输入框右侧的清空图标。<br />结果：恢复过滤前的展开状态。</li>
             </ol>

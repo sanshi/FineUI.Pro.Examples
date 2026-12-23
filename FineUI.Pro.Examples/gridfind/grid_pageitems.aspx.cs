@@ -10,6 +10,7 @@ namespace FineUI.Pro.Examples.gridfind
             if (!IsPostBack)
             {
                 PageManager1.RequireModules(ClientModule.GridFind);
+                btnFind.Attributes["aria-label"] = btnFind.ToolTip;
                 BindPage();
             }
         }

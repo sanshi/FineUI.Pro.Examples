@@ -2045,6 +2045,11 @@
 				<TreeNode Text="读取和设置树过滤条件" NavigateUrl="~/tree/tree_search_text.aspx" />
 				<TreeNode Text="外部输入框过滤树节点" NavigateUrl="~/tree/tree_search_external.aspx" />
 			</TreeNode>
+			<TreeNode Text="节点查找" IsEnterprise="true">
+				<TreeNode Text="工具栏中的节点查找" NavigateUrl="~/treefind/tree_toolbar.aspx" IsEnterprise="true" />
+				<TreeNode Text="标题栏中的节点查找" NavigateUrl="~/treefind/tree_titletool.aspx" IsEnterprise="true" />
+				<TreeNode Text="在过滤结果中查找" NavigateUrl="~/treefind/tree_filter.aspx" IsEnterprise="true" />
+			</TreeNode>
 			<TreeNode Text="杂项">
 				<TreeNode Text="右键菜单（展开全部子节点）" NavigateUrl="~/tree/tree_contextmenu.aspx">
 				</TreeNode>
