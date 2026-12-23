@@ -1,31 +1,32 @@
 using System;
 
-namespace FineUI.Pro.Examples.tree
+namespace FineUI.Pro.Examples.gridquickfilter
 {
-    public partial class tree_filter_text : PageBase
+    public partial class grid_text : PageBase
     {
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
-                Tree1.SelectedNodeID = "zhumadian";
+                Grid1.DataSource = Student.GetStudents();
+                Grid1.DataBind();
             }
         }
 
         protected void btnRead_Click(object sender, EventArgs e)
         {
-            string keyword = Tree1.FilterText;
+            string keyword = Grid1.QuickFilterText;
             labResult.Text = "当前关键词：" + (string.IsNullOrEmpty(keyword) ? "（空）" : keyword);
         }
 
         protected void btnSet_Click(object sender, EventArgs e)
         {
-            Tree1.FilterText = "陈庄";
+            Grid1.QuickFilterText = "物理";
         }
 
         protected void btnClear_Click(object sender, EventArgs e)
         {
-            Tree1.FilterText = string.Empty;
+            Grid1.QuickFilterText = string.Empty;
         }
     }
 }

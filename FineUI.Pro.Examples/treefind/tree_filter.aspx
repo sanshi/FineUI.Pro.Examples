@@ -12,7 +12,7 @@
             <Toolbars>
                 <f:Toolbar Position="Top" runat="server">
                     <Items>
-                        <f:TreeFilterBox ID="TreeFilterBox1" runat="server" />
+                        <f:TreeQuickFilterBox ID="TreeQuickFilterBox1" runat="server" />
                         <f:ToolbarFill runat="server" />
                         <f:Button ID="btnFind" ToolTip="在树中查找" IconFont="_TextSearch" ClickHandler="onFindClick" runat="server" />
                     </Items>
@@ -72,7 +72,7 @@
     </script>
     <template id="example-description">
         <section aria-label="页面描述">
-            <p>过滤树节点后，查找只在当前显示的路径中定位文字。清空过滤条件后，查找范围随之恢复。</p>
+            <p>快速过滤树节点后，查找只在当前显示的路径中定位文字。清空过滤条件后，查找范围随之恢复。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-text-search" aria-hidden="true"></i>在不同分支间跳转</h3>
             <ol>
                 <li>点击顶部工具栏右侧的<strong class="example-control-reference" data-example-control='<%= btnFind.ClientID %>' title="在树中查找">在树中查找</strong>图标，输入
@@ -82,7 +82,7 @@
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>在过滤结果中定位</h3>
             <ol>
-                <li>在左侧的<strong class="example-control-reference" data-example-control='<%= TreeFilterBox1.ClientID %>' title="节点过滤框">节点过滤框</strong>中输入
+                <li>在左侧的<strong class="example-control-reference" data-example-control='<%= TreeQuickFilterBox1.ClientID %>' title="节点快速过滤框">节点快速过滤框</strong>中输入
                     <code>大学</code>，停下约 300 毫秒。<br />结果：只显示中国、安徽省、合肥市和中国科学技术大学，查找框中的公园计数变为 <code>0 / 0</code>。
                 </li>
                 <li>将查找词改为 <code>市</code>。<br />结果：合肥市中的“市”高亮，计数为 <code>1 / 1</code>，过滤结果保持不变。</li>
@@ -90,8 +90,8 @@
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>ChangeEventDelay</code>（<strong class="example-control-reference" data-example-control='<%= TreeFilterBox1.ClientID %>'
-                        title="节点过滤框">节点过滤框</strong>）：初始为 <code>300</code> 毫秒，停止输入后自动过滤已加载的节点并临时展开匹配路径。</li>
+                <li><code>ChangeEventDelay</code>（<strong class="example-control-reference" data-example-control='<%= TreeQuickFilterBox1.ClientID %>'
+                        title="节点快速过滤框">节点快速过滤框</strong>）：初始为 <code>300</code> 毫秒，停止输入后自动过滤已加载的节点并临时展开匹配路径。</li>
                 <li><code>showFindBox()</code>（<strong class="example-control-reference" data-example-control='<%= Tree1.ClientID %>'
                         title="在过滤结果中查找">在过滤结果中查找</strong>）：以右侧的图标按钮为定位控件打开查找条。页面通过 <code>ClientModule.TreeFind</code> 加载查找脚本。</li>
                 <li><code>Height</code>（<strong class="example-control-reference" data-example-control='<%= Tree1.ClientID %>'

@@ -1,18 +1,18 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="tree_filter_custom.aspx.cs" Inherits="FineUI.Pro.Examples.tree.tree_filter_custom" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="tree_custom.aspx.cs" Inherits="FineUI.Pro.Examples.treequickfilter.tree_custom" %>
 
 <!DOCTYPE html>
 <html>
 <head runat="server">
-    <title>按名称或编号过滤树节点</title>
+    <title>按名称或编号快速过滤</title>
 </head>
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
-        <f:Tree ID="Tree1" Title="按名称或编号过滤树节点" IsFluid="true" ShowHeader="true" EnableCollapse="false" runat="server" FilterFunction="filterRegion">
+        <f:Tree ID="Tree1" Title="按名称或编号快速过滤" IsFluid="true" ShowHeader="true" EnableCollapse="false" runat="server" QuickFilterFunction="filterRegion">
             <Toolbars>
                 <f:Toolbar runat="server">
                     <Items>
-                        <f:TreeFilterBox ID="TreeFilterBox1" runat="server" Width="300" EmptyText="输入地区名称或编号" />
+                        <f:TreeQuickFilterBox ID="TreeQuickFilterBox1" runat="server" Width="300" EmptyText="输入地区名称或编号" />
                     </Items>
                 </f:Toolbar>
             </Toolbars>
@@ -52,7 +52,7 @@
             <p>用工具栏中的过滤框按地区名称或编号筛选节点，浏览器保留命中的节点和上级路径。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>按两种条件定位同一节点</h3>
             <ol>
-                <li>在<strong class="example-control-reference" data-example-control="<%= TreeFilterBox1.ClientID %>" title="节点过滤框">节点过滤框</strong>中输入
+                <li>在<strong class="example-control-reference" data-example-control="<%= TreeQuickFilterBox1.ClientID %>" title="节点快速过滤框">节点快速过滤框</strong>中输入
                     <code>ustc</code>，停下约 300 毫秒。<br />结果：按编号找到中国科学技术大学。
                 </li>
                 <li>改为 <code>大学</code>。<br />结果：按名称找到同一节点。</li>
@@ -60,10 +60,10 @@
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>Width</code>（<strong class="example-control-reference" data-example-control="<%= TreeFilterBox1.ClientID %>"
-                        title="节点过滤框">节点过滤框</strong>）：初始为 <code>300</code> 像素，方便输入较长的地区名称或编号。</li>
-                <li><code>FilterFunction</code>（<strong class="example-control-reference" data-example-control="<%= Tree1.ClientID %>"
-                        title="按名称或编号过滤树节点">按名称或编号过滤树节点</strong>）：使用 <code>filterRegion</code> 比较节点名称和编号，忽略英文大小写。</li>
+                <li><code>Width</code>（<strong class="example-control-reference" data-example-control="<%= TreeQuickFilterBox1.ClientID %>"
+                        title="节点快速过滤框">节点快速过滤框</strong>）：初始为 <code>300</code> 像素，方便输入较长的地区名称或编号。</li>
+                <li><code>QuickFilterFunction</code>（<strong class="example-control-reference" data-example-control="<%= Tree1.ClientID %>"
+                        title="按名称或编号快速过滤">按名称或编号快速过滤</strong>）：使用 <code>filterRegion</code> 比较节点名称和编号，忽略英文大小写。</li>
             </ul>
         </section>
     </template>

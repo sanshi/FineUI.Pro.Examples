@@ -2,13 +2,15 @@
 // 此文件由设计器维护，重新生成会覆盖手工修改。
 // </auto-generated>
 
-namespace FineUI.Pro.Examples.tree
+namespace FineUI.Pro.Examples.treequickfilter
 {
-    public partial class tree_filter_custom
+    public partial class tree_basic
     {
         protected global::System.Web.UI.HtmlControls.HtmlForm form1;
         protected global::FineUI.Pro.PageManager PageManager1;
         protected global::FineUI.Pro.Tree Tree1;
-        protected global::FineUI.Pro.TreeFilterBox TreeFilterBox1;
+        protected global::FineUI.Pro.TreeQuickFilterBox TreeQuickFilterBox1;
+        protected global::FineUI.Pro.Button btnExpandAll;
+        protected global::FineUI.Pro.Button btnCollapseAll;
     }
 }

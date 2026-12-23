@@ -2,13 +2,13 @@
 // 此文件由设计器维护，重新生成会覆盖手工修改。
 // </auto-generated>
 
-namespace FineUI.Pro.Examples.tree
+namespace FineUI.Pro.Examples.gridquickfilter
 {
-    public partial class tree_filter_external_instant
+    public partial class grid_basic
     {
         protected global::System.Web.UI.HtmlControls.HtmlForm form1;
         protected global::FineUI.Pro.PageManager PageManager1;
-        protected global::FineUI.Pro.Tree Tree1;
-        protected global::FineUI.Pro.TextBox tbxFilter;
+        protected global::FineUI.Pro.Grid Grid1;
+        protected global::FineUI.Pro.GridQuickFilterBox GridQuickFilterBox1;
     }
 }

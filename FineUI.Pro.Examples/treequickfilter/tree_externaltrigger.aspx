@@ -1,4 +1,4 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="tree_filter_external_trigger.aspx.cs" Inherits="FineUI.Pro.Examples.tree.tree_filter_external_trigger" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="tree_externaltrigger.aspx.cs" Inherits="FineUI.Pro.Examples.treequickfilter.tree_externaltrigger" %>
 
 <!DOCTYPE html>
 <html>
@@ -43,7 +43,7 @@
     <script>
         // 回车、点击放大镜或修改后失焦时使用同一个处理函数。清空时传入空字符串，恢复原树。
         function onFilter(event) {
-            F('<%= Tree1.ClientID %>').filterNodes(F('<%= tbxFilter.ClientID %>').getValue());
+            F('<%= Tree1.ClientID %>').setQuickFilterText(F('<%= tbxFilter.ClientID %>').getValue());
         }
 
     </script>
@@ -59,10 +59,10 @@
                 <li>改为 <code>陈庄</code> 后点击树的标题。<br />结果：输入框失焦，树自动展开到陈庄村。</li>
                 <li>点击输入框的清空图标或按 Esc。<br />结果：原来的节点和展开状态立即恢复。</li>
             </ol>
-            <p>树内没有声明过滤框。页面通过 <code>PageManager1.RequireModules(ClientModule.TreeFilter)</code> 预先加载过滤脚本，外部输入框即可调用 <code>filterNodes()</code>。</p>
+            <p>树内没有声明过滤框。页面通过 <code>PageManager1.RequireModules(ClientModule.TreeQuickFilter)</code> 预先加载过滤脚本，外部输入框即可调用 <code>setQuickFilterText()</code>。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>filterNodes()</code>（<strong class="example-control-reference" data-example-control="<%= Tree1.ClientID %>"
+                <li><code>setQuickFilterText()</code>（<strong class="example-control-reference" data-example-control="<%= Tree1.ClientID %>"
                         title="外部输入框回车或失焦过滤">外部输入框回车或失焦过滤</strong>）：接收外部输入框的文字，传入空字符串恢复全部节点。树内无需声明过滤框。</li>
                 <li><code>EnableBlurAction</code>（<strong class="example-control-reference" data-example-control="<%= tbxFilter.ClientID %>"
                         title="输入节点名称">输入节点名称</strong>）：初始为 <code>true</code>，修改文字后离开输入框也会执行默认触发器的过滤操作。</li>

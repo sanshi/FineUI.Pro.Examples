@@ -1478,11 +1478,18 @@
     <Content Include="tree\databind\tree_datasource.aspx" />
     <Content Include="tree\databind\tree_document.aspx" />
     <Content Include="tree\tree.aspx" />
-    <Content Include="tree\tree_filter.aspx" />
-    <Content Include="tree\tree_filter_external_trigger.aspx" />
-    <Content Include="tree\tree_filter_custom.aspx" />
-    <Content Include="tree\tree_filter_text.aspx" />
-    <Content Include="tree\tree_filter_external_instant.aspx" />
+    <Content Include="gridquickfilter\grid_basic.aspx" />
+    <Content Include="gridquickfilter\grid_tree.aspx" />
+    <Content Include="gridquickfilter\grid_memorypaging.aspx" />
+    <Content Include="gridquickfilter\grid_databasepaging.aspx" />
+    <Content Include="gridquickfilter\grid_custom.aspx" />
+    <Content Include="gridquickfilter\grid_text.aspx" />
+    <Content Include="gridquickfilter\grid_external.aspx" />
+    <Content Include="treequickfilter\tree_basic.aspx" />
+    <Content Include="treequickfilter\tree_externaltrigger.aspx" />
+    <Content Include="treequickfilter\tree_custom.aspx" />
+    <Content Include="treequickfilter\tree_text.aspx" />
+    <Content Include="treequickfilter\tree_externalinstant.aspx" />
     <Content Include="tree\tree_contextmenu.aspx" />
     <Content Include="tree\tree_nodehyperlink.aspx" />
     <Content Include="tree\tree_singleexpand.aspx" />
@@ -10673,40 +10680,90 @@
     <Compile Include="tree\select\tree_multiselect.aspx.designer.cs">
       <DependentUpon>tree_multiselect.aspx</DependentUpon>
     </Compile>
-    <Compile Include="tree\tree_filter.aspx.cs">
-      <DependentUpon>tree_filter.aspx</DependentUpon>
+    <Compile Include="gridquickfilter\Student.cs" />
+    <Compile Include="gridquickfilter\grid_basic.aspx.cs">
+      <DependentUpon>grid_basic.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="tree\tree_filter.aspx.designer.cs">
-      <DependentUpon>tree_filter.aspx</DependentUpon>
+    <Compile Include="gridquickfilter\grid_basic.aspx.designer.cs">
+      <DependentUpon>grid_basic.aspx</DependentUpon>
     </Compile>
-    <Compile Include="tree\tree_filter_external_trigger.aspx.cs">
-      <DependentUpon>tree_filter_external_trigger.aspx</DependentUpon>
+    <Compile Include="gridquickfilter\grid_tree.aspx.cs">
+      <DependentUpon>grid_tree.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="tree\tree_filter_external_trigger.aspx.designer.cs">
-      <DependentUpon>tree_filter_external_trigger.aspx</DependentUpon>
+    <Compile Include="gridquickfilter\grid_tree.aspx.designer.cs">
+      <DependentUpon>grid_tree.aspx</DependentUpon>
     </Compile>
-    <Compile Include="tree\tree_filter_custom.aspx.cs">
-      <DependentUpon>tree_filter_custom.aspx</DependentUpon>
+    <Compile Include="gridquickfilter\grid_memorypaging.aspx.cs">
+      <DependentUpon>grid_memorypaging.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="tree\tree_filter_custom.aspx.designer.cs">
-      <DependentUpon>tree_filter_custom.aspx</DependentUpon>
+    <Compile Include="gridquickfilter\grid_memorypaging.aspx.designer.cs">
+      <DependentUpon>grid_memorypaging.aspx</DependentUpon>
     </Compile>
-    <Compile Include="tree\tree_filter_text.aspx.cs">
-      <DependentUpon>tree_filter_text.aspx</DependentUpon>
+    <Compile Include="gridquickfilter\grid_databasepaging.aspx.cs">
+      <DependentUpon>grid_databasepaging.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="tree\tree_filter_text.aspx.designer.cs">
-      <DependentUpon>tree_filter_text.aspx</DependentUpon>
+    <Compile Include="gridquickfilter\grid_databasepaging.aspx.designer.cs">
+      <DependentUpon>grid_databasepaging.aspx</DependentUpon>
     </Compile>
-    <Compile Include="tree\tree_filter_external_instant.aspx.cs">
-      <DependentUpon>tree_filter_external_instant.aspx</DependentUpon>
+    <Compile Include="gridquickfilter\grid_custom.aspx.cs">
+      <DependentUpon>grid_custom.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="tree\tree_filter_external_instant.aspx.designer.cs">
-      <DependentUpon>tree_filter_external_instant.aspx</DependentUpon>
+    <Compile Include="gridquickfilter\grid_custom.aspx.designer.cs">
+      <DependentUpon>grid_custom.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="gridquickfilter\grid_text.aspx.cs">
+      <DependentUpon>grid_text.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="gridquickfilter\grid_text.aspx.designer.cs">
+      <DependentUpon>grid_text.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="gridquickfilter\grid_external.aspx.cs">
+      <DependentUpon>grid_external.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="gridquickfilter\grid_external.aspx.designer.cs">
+      <DependentUpon>grid_external.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="treequickfilter\tree_basic.aspx.cs">
+      <DependentUpon>tree_basic.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="treequickfilter\tree_basic.aspx.designer.cs">
+      <DependentUpon>tree_basic.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="treequickfilter\tree_externaltrigger.aspx.cs">
+      <DependentUpon>tree_externaltrigger.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="treequickfilter\tree_externaltrigger.aspx.designer.cs">
+      <DependentUpon>tree_externaltrigger.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="treequickfilter\tree_custom.aspx.cs">
+      <DependentUpon>tree_custom.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="treequickfilter\tree_custom.aspx.designer.cs">
+      <DependentUpon>tree_custom.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="treequickfilter\tree_text.aspx.cs">
+      <DependentUpon>tree_text.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="treequickfilter\tree_text.aspx.designer.cs">
+      <DependentUpon>tree_text.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="treequickfilter\tree_externalinstant.aspx.cs">
+      <DependentUpon>tree_externalinstant.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="treequickfilter\tree_externalinstant.aspx.designer.cs">
+      <DependentUpon>tree_externalinstant.aspx</DependentUpon>
     </Compile>
     <Compile Include="tree\tree_contextmenu.aspx.cs">
       <DependentUpon>tree_contextmenu.aspx</DependentUpon>

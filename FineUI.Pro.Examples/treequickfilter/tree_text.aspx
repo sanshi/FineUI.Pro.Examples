@@ -1,18 +1,18 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="tree_filter_text.aspx.cs" Inherits="FineUI.Pro.Examples.tree.tree_filter_text" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="tree_text.aspx.cs" Inherits="FineUI.Pro.Examples.treequickfilter.tree_text" %>
 
 <!DOCTYPE html>
 <html>
 <head runat="server">
-    <title>读取和设置树过滤条件</title>
+    <title>读取和设置树快速过滤条件</title>
 </head>
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
-        <f:Tree ID="Tree1" Title="读取和设置树过滤条件" IsFluid="true" ShowHeader="true" EnableCollapse="false" runat="server" Height="390" FilterText="大学">
+        <f:Tree ID="Tree1" Title="读取和设置树快速过滤条件" IsFluid="true" ShowHeader="true" EnableCollapse="false" runat="server" Height="390" QuickFilterText="大学">
             <Toolbars>
                 <f:Toolbar runat="server">
                     <Items>
-                        <f:TreeFilterBox ID="TreeFilterBox1" runat="server" />
+                        <f:TreeQuickFilterBox ID="TreeQuickFilterBox1" runat="server" />
                     </Items>
                 </f:Toolbar>
             </Toolbars>
@@ -49,7 +49,7 @@
             <p>树在浏览器中过滤，只有点击操作按钮才回发，由后台读取或更新已生效的关键词。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>读取和更新关键词</h3>
             <ol>
-                <li>在<strong class="example-control-reference" data-example-control="<%= Tree1.ClientID %>" title="读取和设置树过滤条件">读取和设置树过滤条件</strong>中将初始的
+                <li>在<strong class="example-control-reference" data-example-control="<%= Tree1.ClientID %>" title="读取和设置树快速过滤条件">读取和设置树快速过滤条件</strong>中将初始的
                     <code>大学</code> 改为 <code>合肥</code>，等树只显示合肥市和上级路径后，点击<strong class="example-control-reference" data-example-control="<%= btnRead.ClientID %>"
                         title="读取关键词">读取关键词</strong>。<br />结果：后台读取并显示当前关键词为合肥。
                 </li>
@@ -61,8 +61,8 @@
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>FilterText</code>（<strong class="example-control-reference" data-example-control="<%= Tree1.ClientID %>"
-                        title="读取和设置树过滤条件">读取和设置树过滤条件</strong>）：初始为 <code>大学</code>，打开页面时直接显示中国科学技术大学及其上级。</li>
+                <li><code>QuickFilterText</code>（<strong class="example-control-reference" data-example-control="<%= Tree1.ClientID %>"
+                        title="读取和设置树快速过滤条件">读取和设置树快速过滤条件</strong>）：初始为 <code>大学</code>，打开页面时直接显示中国科学技术大学及其上级。</li>
             </ul>
         </section>
     </template>

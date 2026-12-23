@@ -1552,6 +1552,15 @@
 			<TreeNode Text="标题栏中的本页查找" NavigateUrl="~/gridfind/grid_titletool.aspx" IsEnterprise="true" />
 			<TreeNode Text="数据库分页中的本页查找" NavigateUrl="~/gridfind/grid_pageitems.aspx" IsEnterprise="true" />
 		</TreeNode>
+		<TreeNode Text="表格快速过滤">
+			<TreeNode Text="快速过滤表格" NavigateUrl="~/gridquickfilter/grid_basic.aspx" />
+			<TreeNode Text="快速过滤树表格" NavigateUrl="~/gridquickfilter/grid_tree.aspx" />
+			<TreeNode Text="快速过滤后在内存中分页" NavigateUrl="~/gridquickfilter/grid_memorypaging.aspx" />
+			<TreeNode Text="数据库分页的本页过滤" NavigateUrl="~/gridquickfilter/grid_databasepaging.aspx" />
+			<TreeNode Text="自定义行匹配条件" NavigateUrl="~/gridquickfilter/grid_custom.aspx" />
+			<TreeNode Text="读取和设置表格快速过滤条件" NavigateUrl="~/gridquickfilter/grid_text.aspx" />
+			<TreeNode Text="外部输入框过滤表格" NavigateUrl="~/gridquickfilter/grid_external.aspx" />
+		</TreeNode>
 		<TreeNode Text="表格过滤" IsEnterprise="true">
 			<TreeNode Text="过滤" NavigateUrl="~/gridfilter/grid_filter.aspx" IsEnterprise="true">
 			</TreeNode>
@@ -2038,12 +2047,12 @@
 				<TreeNode Text="节点绑定事件（Attributes属性）" NavigateUrl="~/tree/tree_nodedatabound_attributes.aspx">
 				</TreeNode>
 			</TreeNode>
-			<TreeNode Text="节点过滤">
-				<TreeNode Text="过滤树节点" NavigateUrl="~/tree/tree_filter.aspx" />
-				<TreeNode Text="按名称或编号过滤树节点" NavigateUrl="~/tree/tree_filter_custom.aspx" />
-				<TreeNode Text="读取和设置树过滤条件" NavigateUrl="~/tree/tree_filter_text.aspx" />
-				<TreeNode Text="外部输入框即时过滤" NavigateUrl="~/tree/tree_filter_external_instant.aspx" />
-				<TreeNode Text="外部输入框回车或失焦过滤" NavigateUrl="~/tree/tree_filter_external_trigger.aspx" />
+			<TreeNode Text="节点快速过滤">
+				<TreeNode Text="快速过滤树节点" NavigateUrl="~/treequickfilter/tree_basic.aspx" />
+				<TreeNode Text="按名称或编号快速过滤" NavigateUrl="~/treequickfilter/tree_custom.aspx" />
+				<TreeNode Text="读取和设置树快速过滤条件" NavigateUrl="~/treequickfilter/tree_text.aspx" />
+				<TreeNode Text="外部输入框即时过滤" NavigateUrl="~/treequickfilter/tree_externalinstant.aspx" />
+				<TreeNode Text="外部输入框回车或失焦过滤" NavigateUrl="~/treequickfilter/tree_externaltrigger.aspx" />
 			</TreeNode>
 			<TreeNode Text="节点查找" IsEnterprise="true">
 				<TreeNode Text="工具栏中的节点查找" NavigateUrl="~/treefind/tree_toolbar.aspx" IsEnterprise="true" />

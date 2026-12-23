@@ -1,8 +1,8 @@
 using System;
 
-namespace FineUI.Pro.Examples.tree
+namespace FineUI.Pro.Examples.treequickfilter
 {
-    public partial class tree_filter_custom : PageBase
+    public partial class tree_basic : PageBase
     {
         protected void Page_Load(object sender, EventArgs e)
         {
