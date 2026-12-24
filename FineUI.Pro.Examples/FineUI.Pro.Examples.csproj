@@ -664,6 +664,7 @@
     <Content Include="gridcellmenu\grid_builtincellmenu.aspx" />
     <Content Include="gridcellmenu\grid_copywithgroupheaders.aspx" />
     <Content Include="gridcellmenu\grid_cellcut.aspx" />
+    <Content Include="gridcellmenu\grid_editorcontextmenu.aspx" />
     <Content Include="gridcellmenu\grid_customitems.aspx" />
     <Content Include="gridclipboard\grid_cellrangeselection.aspx" />
     <Content Include="gridclipboard\grid_cellrangerowselection.aspx" />
@@ -1955,6 +1956,13 @@
     </Compile>
     <Compile Include="gridcellmenu\grid_cellcut.aspx.designer.cs">
       <DependentUpon>grid_cellcut.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="gridcellmenu\grid_editorcontextmenu.aspx.cs">
+      <DependentUpon>grid_editorcontextmenu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="gridcellmenu\grid_editorcontextmenu.aspx.designer.cs">
+      <DependentUpon>grid_editorcontextmenu.aspx</DependentUpon>
     </Compile>
     <Compile Include="gridcellmenu\grid_customitems.aspx.cs">
       <DependentUpon>grid_customitems.aspx</DependentUpon>
