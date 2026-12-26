@@ -50,7 +50,7 @@
     <script>
         function renderInput1(value, params) {
             params.grid = this;
-            return createGridTextInput(value, params, {
+            return getGridTextInputHtml(value, params, {
                 id: 'tbxGroupName',
                 cssClass: '',
                 width: '60px'

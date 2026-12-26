@@ -37,18 +37,18 @@
     <script>
         function renderInput1(value, params) {
             params.grid = this;
-            var gender = String(value) === '1' ? '男' : '女';
-            const label = document.createElement('span');
-            label.append(createGridChoiceInput(gender, params, {
+            const gender = String(value) === '1' ? '男' : '女';
+            const list = getGridChoiceInputHtml(gender, params, {
                 id: 'ddlGender',
                 cssClass: 'gender',
                 type: 'DropDownList'
-            }), createGridTextInput(gender, params, {
+            });
+            const input = getGridTextInputHtml(gender, params, {
                 id: 'tbxGender',
                 cssClass: 'gender',
                 width: '60px'
-            }));
-            return label;
+            });
+            return `<span>${list}${input}</span>`;
         }
 
     </script>

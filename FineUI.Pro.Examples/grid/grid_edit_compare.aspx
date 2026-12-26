@@ -54,7 +54,7 @@
     <script>
         function renderInput1(value, params) {
             params.grid = this;
-            return createGridTextInput(value, params, {
+            return getGridTextInputHtml(value, params, {
                 id: 'tbxGroup1',
                 cssClass: 'group1',
                 width: '60px'
@@ -63,7 +63,7 @@
 
         function renderInput2(value, params) {
             params.grid = this;
-            return createGridTextInput(value, params, {
+            return getGridTextInputHtml(value, params, {
                 id: 'tbxGroup2',
                 cssClass: 'group2',
                 width: '60px',
@@ -72,9 +72,7 @@
         }
 
         function renderComparison3(value, params) {
-            const label = document.createElement('span');
-            label.className = 'result';
-            return label;
+            return '<span class="result"></span>';
         }
 
     </script>

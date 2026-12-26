@@ -30,23 +30,13 @@
     <script>
         function renderFileDetails1(value, params) {
             const fields = params.rowData.attrs;
-            const container = document.createElement('div');
-            container.className = 'expander';
+            const name = `${fields.Name}（${fields.Type}）`;
 
-            function createLine(label, text) {
-                const line = document.createElement('p');
-                const heading = document.createElement('strong');
-                heading.textContent = label;
-                // 文件名可以包含尖括号，例如 <草稿>；追加文本可保留原名。
-                line.append(heading, text);
-                return line;
-            }
-
-            container.append(
-                createLine('名称：', fields.Name + '（' + fields.Type + '）'),
-                createLine('修改日期：', value)
-            );
-            return container;
+            // 文件名可能含有 <草稿> 等文字，按原名显示。
+            return `<div class="expander">
+                <p><strong>名称：</strong>${F.htmlEncode(name)}</p>
+                <p><strong>修改日期：</strong>${F.htmlEncode(value)}</p>
+            </div>`;
         }
 
     </script>

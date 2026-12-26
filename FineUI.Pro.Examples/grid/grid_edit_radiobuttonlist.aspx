@@ -47,7 +47,7 @@
     <script>
         function renderChoice1(value, params) {
             params.grid = this;
-            return createGridChoiceInput(value, params, {
+            return getGridChoiceInputHtml(value, params, {
                 id: 'rblGender',
                 cssClass: 'gender',
                 type: 'RadioButtonList'

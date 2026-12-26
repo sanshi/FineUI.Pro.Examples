@@ -46,7 +46,7 @@
         function renderInput1(value, params) {
             params.grid = this;
             value = Math.floor(Math.random() * 101);
-            return createGridTextInput(value, params, {
+            return getGridTextInputHtml(value, params, {
                 id: 'tbxYuwen',
                 cssClass: 'group1',
                 width: '60px',
@@ -57,7 +57,7 @@
         function renderInput2(value, params) {
             params.grid = this;
             value = Math.floor(Math.random() * 101);
-            return createGridTextInput(value, params, {
+            return getGridTextInputHtml(value, params, {
                 id: 'tbxShuxue',
                 cssClass: 'group2',
                 width: '60px',
@@ -68,7 +68,7 @@
         function renderInput3(value, params) {
             params.grid = this;
             value = Math.floor(Math.random() * 101);
-            return createGridTextInput(value, params, {
+            return getGridTextInputHtml(value, params, {
                 id: 'tbxYingyu',
                 cssClass: 'group3',
                 width: '60px',

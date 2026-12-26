@@ -14,10 +14,8 @@ function renderClientAction(value, params, command) {
 
 // 动态列仍显示普通文本，同时保留悬停时查看完整专业名称的提示。
 function renderMajorText(value, params) {
-    const label = document.createElement('span');
-    label.textContent = value;
-    label.setAttribute('data-qtip', F.htmlEncode(value));
-    return label;
+    const text = F.htmlEncode(value);
+    return `<span data-qtip="${text}">${text}</span>`;
 }
 
 // 禁用的复选框仍展示当前值，但不能通过点击或单元格编辑修改。
@@ -91,54 +89,41 @@ function getGridInputName(params, inputId) {
     return params.grid.id + '_' + params.rowData.id + '_' + inputId;
 }
 
-function createGridTextInput(value, params, options) {
-    const input = document.createElement('input');
-    input.type = 'text';
-    input.id = getGridInputName(params, options.id);
-    input.name = getGridInputName(params, options.id);
-    input.defaultValue = value == null ? '' : value;
-    input.setAttribute('tabindex', options.tabIndex == null ? params.rowIndex + 10 : options.tabIndex);
-    input.className = options.cssClass;
-    input.style.width = options.width;
-    return input;
+// 输入值和名称放在带引号的属性中分别编码。姓名 A&B 或带双引号的原文回发时保持不变。
+function getGridTextInputHtml(value, params, options) {
+    const name = F.htmlEncode(getGridInputName(params, options.id));
+    const tabIndex = options.tabIndex ?? params.rowIndex + 10;
+    const text = F.htmlEncode(value ?? '');
+
+    return `<input type="text" id="${name}" name="${name}" value="${text}"
+        tabindex="${F.htmlEncode(tabIndex)}" class="${F.htmlEncode(options.cssClass)}"
+        style="width: ${F.htmlEncode(options.width)};">`;
 }
 
-// 用浏览器输入控件展示选择项，后台直接读取表单值，无需为每行创建 ASP.NET 控件。
-// 性别值既支持原始的 0/1，也支持已经转换的“男/女”；兴趣爱好保留逗号分隔的标识符。
-function createGridChoiceInput(value, params, options) {
-    var name = getGridInputName(params, options.id);
-    var gender = String(value) === '1' || value === '男' ? '男' : '女';
+// 选择项的初始状态写入 selected 或 checked 属性，表格将字符串插入页面后即可直接提交。
+// 性别支持 0/1 和“男/女”。爱好使用逗号分隔的值，例如 reading,music 会选中两项。
+function getGridChoiceInputHtml(value, params, options) {
+    const name = F.htmlEncode(getGridInputName(params, options.id));
+    const cssClass = F.htmlEncode(options.cssClass);
+    const gender = String(value) === '1' || value === '男' ? '男' : '女';
+
     if (options.type === 'DropDownList') {
-        var select = document.createElement('select');
-        select.id = name;
-        select.name = name;
-        select.className = options.cssClass;
-        // 表格会先把渲染结果转成 HTML，第三个参数把初始选项保存在 selected 属性中。
-        for (const text of ['男', '女']) {
-            select.add(new Option(text, text, text === gender, text === gender));
-        }
-        return select;
+        return `<select id="${name}" name="${name}" class="${cssClass}">
+            <option value="男"${gender === '男' ? ' selected' : ''}>男</option>
+            <option value="女"${gender === '女' ? ' selected' : ''}>女</option>
+        </select>`;
     }
 
-    var container = document.createElement('span');
-    container.className = options.cssClass;
-    var choices = options.type === 'CheckBoxList'
+    const multiple = options.type === 'CheckBoxList';
+    const type = multiple ? 'checkbox' : 'radio';
+    const choices = multiple
         ? [['reading', '读书'], ['basketball', '篮球'], ['travel', '旅游'], ['movie', '电影'], ['music', '音乐']]
         : [['男', '男'], ['女', '女']];
-    var selected = String(value || '').split(',');
-    choices.forEach(function (choice) {
-        var checkbox = options.type === 'CheckBoxList';
-        var input = document.createElement('input');
-        input.type = checkbox ? 'checkbox' : 'radio';
-        input.name = name;
-        input.defaultValue = choice[0];
-        var isSelected = checkbox ? selected.indexOf(choice[0]) >= 0 : gender === choice[0];
-        if (isSelected) {
-            input.setAttribute('checked', 'checked');
-        }
-        const label = document.createElement('label');
-        label.append(input, document.createTextNode(choice[1]));
-        container.append(label);
+    const selected = multiple ? String(value ?? '').split(',') : [gender];
+
+    const labels = choices.map(([key, text]) => {
+        const checked = selected.includes(key) ? ' checked' : '';
+        return `<label><input type="${type}" name="${name}" value="${key}"${checked}>${text}</label>`;
     });
-    return container;
+    return `<span class="${cssClass}">${labels.join('')}</span>`;
 }

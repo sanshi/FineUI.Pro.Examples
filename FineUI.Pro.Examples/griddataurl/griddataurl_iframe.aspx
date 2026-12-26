@@ -37,17 +37,8 @@
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <script>
         function renderActions(value, params) {
-            //return '<a class="action editit" href="#">' +
-            //            '<img class="f-grid-imagefield" src="<%= PageContext.ResolveUrl("~/res/icon/pencil.png") %>">' +
-            //       '</a>';
-            const link = document.createElement('a');
-            link.className = 'action editit';
-            link.href = '#';
-            const image = document.createElement('img');
-            image.className = 'f-grid-imagefield';
-            image.src = '<%= PageContext.ResolveUrl("~/res/icon/pencil.png") %>';
-            link.append(image);
-            return link;
+            const icon = F.htmlEncode(F.resolveUrl('/res/icon/pencil.png'));
+            return `<a class="action editit" href="#"><img class="f-grid-imagefield" src="${icon}"></a>`;
         }
 
 

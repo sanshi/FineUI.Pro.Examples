@@ -125,9 +125,7 @@
     <script>
         // 为展开后的子表格提供一个空容器，避免把简介内容混入子表格。
         function renderExpanderContainer(value, params) {
-            const container = document.createElement('div');
-            container.className = 'expander-content';
-            return container;
+            return '<div class="expander-content"></div>';
         }
 
     </script>

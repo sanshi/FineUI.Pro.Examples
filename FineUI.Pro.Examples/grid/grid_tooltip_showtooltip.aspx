@@ -27,23 +27,15 @@
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <script>
         function renderTooltip2(value, params) {
-            const label = document.createElement('span');
-            label.textContent = value;
-            label.setAttribute('data-qtip', F.htmlEncode(value));
-            label.setAttribute('data-qposition', 'topstart');
-            return label;
+            const text = F.htmlEncode(value);
+            return `<span data-qtip="${text}" data-qposition="topstart">${text}</span>`;
         }
 
     </script>
     <script>
         function renderMajorLink(value) {
-            //var url = 'http://gsa.ustc.edu.cn/search?q=' + F.urlEncode(value);
-            //return F.formatString('<a href="{0}" target="_blank">{1}</a>', url, F.htmlEncode(value));
-            const link = document.createElement('a');
-            link.target = '_blank';
-            link.href = 'http://gsa.ustc.edu.cn/search?q=' + F.urlEncode(value);
-            link.textContent = value;
-            return link;
+            const url = 'http://gsa.ustc.edu.cn/search?q=' + F.urlEncode(value);
+            return `<a href="${F.htmlEncode(url)}" target="_blank">${F.htmlEncode(value)}</a>`;
         }
 
     </script>

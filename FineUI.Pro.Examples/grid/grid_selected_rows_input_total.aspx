@@ -57,24 +57,18 @@
     <script>
         function renderInput1(value, params) {
             params.grid = this;
-            var price = document.createElement('input');
-            price.type = 'hidden';
-            price.defaultValue = params.rowData.attrs.Price;
-            price.classList.add('price');
-            const label = document.createElement('span');
-            label.append(price, createGridTextInput(value, params, {
+            const price = F.htmlEncode(params.rowData.attrs.Price);
+            const input = getGridTextInputHtml(value, params, {
                 id: 'tbxNumber',
                 cssClass: 'number',
                 width: '60px'
-            }));
-            return label;
+            });
+            return `<span><input type="hidden" class="price" value="${price}">${input}</span>`;
         }
 
         function renderSubtotal2(value, params) {
-            const label = document.createElement('span');
-            label.className = 'xiaoji';
-            label.textContent = '¥' + (Number(params.rowData.attrs.Price) * Number(value)).toFixed(2);
-            return label;
+            const subtotal = Number(params.rowData.attrs.Price) * Number(value);
+            return `<span class="xiaoji">¥${subtotal.toFixed(2)}</span>`;
         }
 
         function renderPrice3(value, params) {

@@ -48,30 +48,14 @@
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <script>
         function renderActions1(value, params) {
-            const label = document.createElement('span');
-            const link = document.createElement('a');
-            link.className = 'action editit';
-            link.href = '#';
-            const image = document.createElement('img');
-            image.className = 'f-grid-imagefield';
-            image.src = F.resolveUrl(
-                '/res/icon/pencil.png');
-            link.append(image);
-            label.append(link);
-            label.append(document.createTextNode('  '));
-            const link2 = document.createElement('a');
-            link2.className = 'action deleteit';
-            link2.href = '#';
-            const image2 = document.createElement('img');
-            image2.className = 'f-grid-imagefield';
-            image2.src = F.resolveUrl(
-                '/res/icon/delete.png');
-            link2.append(image2);
-            label.append(link2);
-            const container = document.createElement('div');
-            container.className = 'action btncontainer';
-            label.append(container);
-            return label;
+            const editIcon = F.htmlEncode(F.resolveUrl('/res/icon/pencil.png'));
+            const deleteIcon = F.htmlEncode(F.resolveUrl('/res/icon/delete.png'));
+
+            return `<span>
+                <a class="action editit" href="#"><img class="f-grid-imagefield" src="${editIcon}"></a>
+                <a class="action deleteit" href="#"><img class="f-grid-imagefield" src="${deleteIcon}"></a>
+                <div class="action btncontainer"></div>
+            </span>`;
         }
 
     </script>
