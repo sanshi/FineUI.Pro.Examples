@@ -7,6 +7,7 @@ namespace FineUI.Pro.Examples.grideditor
         protected global::FineUI.Pro.PageManager PageManager1;
         protected global::FineUI.Pro.Grid Grid1;
         protected global::FineUI.Pro.Toolbar Toolbar1;
+        protected global::FineUI.Pro.NumberBox nbxRowNumber;
         protected global::FineUI.Pro.Button btnAddAtIndex;
         protected global::FineUI.Pro.TextBox tbxName;
         protected global::FineUI.Pro.NumberBox nbxQuantity;
