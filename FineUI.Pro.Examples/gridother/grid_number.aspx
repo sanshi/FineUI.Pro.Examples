@@ -26,7 +26,7 @@
             </Columns>
         </f:Grid>
     </form>
-    <script src="<%= PageContext.ResolveUrl("~/res/js/gridcard.js") %>"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <template id="example-description">
         <section aria-label="页面描述">
             <p>为金额、小数、百分比及编号分别指定数字显示格式。</p>

@@ -11,6 +11,10 @@
             vertical-align: middle;
         }
 
+        .f-grid-imagefield {
+            width: 48px;
+            height: 48px;
+        }
     </style>
 
 
@@ -27,7 +31,7 @@
                 <f:RenderField DataField="EntranceYear" HeaderText="入学年份" />
                 <f:RenderCheckField RenderAsStaticField="true" DataField="AtSchool" HeaderText="是否在校" />
                 <f:RenderField ColumnID="Major" HeaderText="所学专业" ExpandUnusedSpace="true" MinWidth="150px" DataField="Major" RendererFunction="renderMajor" />
-                <f:RenderField ColumnID="Group" Width="150px" HeaderText="分组" DataField="Group" RendererFunction="renderSizedImage1" />
+                <f:RenderField ColumnID="Group" Width="150px" HeaderText="分组" DataField="Group" RendererFunction="renderGroup" />
                 <f:RenderField DataField="LogTime" HeaderText="注册日期" FieldType="Date" Renderer="Date" RendererArgument="yyyy-MM-dd" />
             </Columns>
         </f:Grid>
@@ -35,14 +39,5 @@
         <br />
     </form>
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
-    <script>
-        function renderSizedImage1(value, params) {
-            return renderGroup(value, params).css({
-                width: '48px',
-                height: '48px'
-            });
-        }
-
-    </script>
 </body>
 </html>

@@ -29,7 +29,7 @@
             </Columns>
         </f:Grid>
     </form>
-    <script src="<%= PageContext.ResolveUrl("~/res/js/gridcard.js") %>"></script>
+    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <template id="example-description">
         <section aria-label="页面描述">
             <p>在数字格式化后省略小数末尾的零，同时保留有意义的小数位。</p>

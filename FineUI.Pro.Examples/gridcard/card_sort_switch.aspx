@@ -61,13 +61,14 @@
                 </f:RenderField>
                 <f:RenderCheckField ColumnID="AtSchool" DataField="AtSchool" SortField="AtSchool" RenderAsStaticField="true" HeaderText="是否在校">
                 </f:RenderCheckField>
-                <f:RenderField ColumnID="Major" DataField="Major" SortField="Major" ExpandUnusedSpace="true" MinWidth="150px" HeaderText="所学专业"></f:RenderField>
+                <f:RenderField ColumnID="Major" DataField="Major" RendererFunction="renderMajor" SortField="Major" ExpandUnusedSpace="true" MinWidth="150px" HeaderText="所学专业"></f:RenderField>
             </Columns>
             <Listeners>
                 <f:Listener Event="sorting" Handler="onGrid1Sorting" />
             </Listeners>
         </f:Grid>
     </form>
+    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <script src="<%= PageContext.ResolveUrl("~/res/js/gridcard.js") %>">
     </script>
     <script>
