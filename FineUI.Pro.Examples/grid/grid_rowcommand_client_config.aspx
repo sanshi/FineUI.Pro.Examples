@@ -4,12 +4,12 @@
 <!DOCTYPE html>
 <html>
 <head runat="server">
-    <title>行命令客户端操作（配置函数）</title>
+    <title>客户端行命令</title>
 </head>
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
-        <f:Grid ID="Grid1" Title="行命令客户端操作（配置函数）" ShowHeader="true" IsFluid="true" Height="230" DataIDField="Id" runat="server">
+        <f:Grid ID="Grid1" Title="客户端行命令" ShowHeader="true" IsFluid="true" Height="230" DataIDField="Id" runat="server">
             <Listeners>
                 <f:Listener Event="rowcommand" Handler="onGrid1RowCommand" />
             </Listeners>
@@ -42,13 +42,13 @@
             <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>执行本行操作</h3>
             <ul>
                 <li>将鼠标移到<strong class="example-control-reference" data-example-control="<%= Grid1.ClientID %>"
-                        title="行命令客户端操作（配置函数）">行命令客户端操作（配置函数）</strong>第一行的编辑图标上。<br />结果：提示显示编辑密封圈。</li>
+                        title="客户端行命令">客户端行命令</strong>第一行的编辑图标上。<br />结果：提示显示编辑密封圈。</li>
                 <li>点击第二行的编辑图标。<br />结果：表格下方显示编辑 M02。此操作由浏览器完成。</li>
             </ul>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
                 <li><code>ConfiguratorFunction</code>（<strong class="example-control-reference" data-example-control="<%= Grid1.ClientID %>"
-                        title="行命令客户端操作（配置函数）">行命令客户端操作（配置函数）</strong>的行命令）：只返回提示文字，在 <code>rowcommand</code> 中处理点击。推荐按行返回显示配置，保留框架生成的命令链接。</li>
+                        title="客户端行命令">客户端行命令</strong>的行命令）：只返回提示文字，在 <code>rowcommand</code> 中处理点击。推荐按行返回显示配置，保留框架生成的命令链接。</li>
             </ul>
         </section>
     </template>

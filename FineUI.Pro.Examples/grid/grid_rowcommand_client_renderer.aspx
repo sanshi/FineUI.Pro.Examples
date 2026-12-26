@@ -4,12 +4,12 @@
 <!DOCTYPE html>
 <html>
 <head runat="server">
-    <title>行命令客户端操作（渲染函数）</title>
+    <title>接管链接点击</title>
 </head>
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
-        <f:Grid ID="Grid1" Title="行命令客户端操作（渲染函数）" ShowHeader="true" IsFluid="true" Height="230" DataIDField="Id" runat="server">
+        <f:Grid ID="Grid1" Title="接管链接点击" ShowHeader="true" IsFluid="true" Height="230" DataIDField="Id" runat="server">
             <Columns>
                 <f:RenderField ColumnID="Name" DataField="Name" HeaderText="品名" Width="140" />
                 <f:RenderField ColumnID="Actions" HeaderText="操作" Width="200">
@@ -50,13 +50,13 @@
             <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>执行本行操作</h3>
             <ul>
                 <li>将鼠标移到<strong class="example-control-reference" data-example-control="<%= Grid1.ClientID %>"
-                        title="行命令客户端操作（渲染函数）">行命令客户端操作（渲染函数）</strong>第一行的编辑图标上。<br />结果：提示显示编辑密封圈。</li>
+                        title="接管链接点击">接管链接点击</strong>第一行的编辑图标上。<br />结果：提示显示编辑密封圈。</li>
                 <li>点击第二行的编辑图标。<br />结果：表格下方显示编辑 M02。此操作由浏览器完成。</li>
             </ul>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
                 <li><code>RendererFunction</code>（<strong class="example-control-reference" data-example-control="<%= Grid1.ClientID %>"
-                        title="行命令客户端操作（渲染函数）">行命令客户端操作（渲染函数）</strong>的行命令）：移除框架的命令标记，改由页面处理点击。此页演示修改默认链接，日常按行设置显示属性推荐使用同组的配置函数。</li>
+                        title="接管链接点击">接管链接点击</strong>的行命令）：移除框架的命令标记，改由页面处理点击。需要保留表格的行命令事件时，参看上一级的“客户端行命令”示例。</li>
             </ul>
         </section>
     </template>

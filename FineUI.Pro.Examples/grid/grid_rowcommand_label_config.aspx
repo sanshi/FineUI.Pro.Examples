@@ -4,12 +4,12 @@
 <!DOCTYPE html>
 <html>
 <head runat="server">
-    <title>按行设置命令文字（配置函数）</title>
+    <title>设置命令文字</title>
 </head>
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
-        <f:Grid ID="Grid1" Title="按行设置命令文字（配置函数）" ShowHeader="true" IsFluid="true" Height="230" DataIDField="Id" runat="server">
+        <f:Grid ID="Grid1" Title="设置命令文字" ShowHeader="true" IsFluid="true" Height="230" DataIDField="Id" runat="server">
             <Listeners>
                 <f:Listener Event="rowcommand" Handler="onGrid1RowCommand" />
             </Listeners>
@@ -49,7 +49,7 @@
             <p>使用配置函数将每行订单编号显示为链接，同时让查看图标的读屏名称包含当前编号。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>核对编号与操作对象</h3>
             <ul>
-                <li>点击<strong class="example-control-reference" data-example-control="<%= Grid1.ClientID %>" title="按行设置命令文字（配置函数）">按行设置命令文字（配置函数）</strong>中的
+                <li>点击<strong class="example-control-reference" data-example-control="<%= Grid1.ClientID %>" title="设置命令文字">设置命令文字</strong>中的
                     <code>00151</code>。<br />结果：表格下方显示查看订单 00151。
                 </li>
                 <li>点击第二行的查看图标。<br />结果：下方改为查看订单 00152。两个入口均由浏览器处理。</li>
@@ -57,7 +57,7 @@
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
                 <li><code>ConfiguratorFunction</code>（<strong class="example-control-reference" data-example-control="<%= Grid1.ClientID %>"
-                        title="按行设置命令文字（配置函数）">按行设置命令文字（配置函数）</strong>的行命令）：返回 <code>text</code> 设置文字，返回 <code>ariaLabel</code>
+                        title="设置命令文字">设置命令文字</strong>的行命令）：返回 <code>text</code> 设置文字，返回 <code>ariaLabel</code>
                     设置图标的读屏名称。推荐按行返回显示配置，保留框架生成的命令链接。</li>
             </ul>
         </section>
