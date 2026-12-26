@@ -26,11 +26,9 @@
         <f:Label ID="labResult" EncodeText="false" runat="server" />
     </form>
     <script>
-        function renderAction1Disabled(value, params) {
+        function renderAction1Disabled(html, params) {
             if (params.rowData.values.EntranceYear == 2008) {
-                const template = document.createElement('template');
-                template.innerHTML = value;
-                const link = template.content.firstElementChild;
+                const link = F.createElementFromHtml(html);
                 link.classList.add('f-state-disabled');
                 link.setAttribute('data-qtip', '此行命令由 RendererFunction 禁用');
                 return link;

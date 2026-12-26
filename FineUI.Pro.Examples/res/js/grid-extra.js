@@ -3,10 +3,8 @@
 
 // 保留由页面自己的点击处理器执行的编辑、删除动作。
 // 去掉框架行命令标记，避免自定义点击之外又触发一次行命令。
-function renderClientAction(value, params, command) {
-    const template = document.createElement('template');
-    template.innerHTML = value;
-    const link = template.content.firstElementChild;
+function renderClientAction(html, params, command) {
+    const link = F.createElementFromHtml(html);
     link.classList.remove('f-grid-command');
     link.querySelectorAll('img').forEach(element => element.classList.add('f-grid-imagefield'));
     return link;

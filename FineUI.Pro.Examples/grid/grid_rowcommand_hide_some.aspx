@@ -32,11 +32,9 @@
         <f:Label ID="labResult" EncodeText="false" runat="server" />
     </form>
     <script>
-        function renderAction1Hidden(value, params) {
+        function renderAction1Hidden(html, params) {
             if (params.rowData.values.EntranceYear == 2008) {
-                const template = document.createElement('template');
-                template.innerHTML = value;
-                const link = template.content.firstElementChild;
+                const link = F.createElementFromHtml(html);
                 link.classList.add('hide-command');
                 return link;
             }
