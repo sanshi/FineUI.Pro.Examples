@@ -1873,6 +1873,46 @@
     <Compile Include="Code\DataSourceUtil.cs" />
     <Compile Include="Code\MonthlyReport.cs" />
     <Compile Include="Code\DirectorySortState.cs" />
+    <Content Include="grid\grid_rowcommand_menu.aspx" />
+    <Compile Include="grid\grid_rowcommand_menu.aspx.cs">
+      <DependentUpon>grid_rowcommand_menu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="grid\grid_rowcommand_menu.aspx.designer.cs">
+      <DependentUpon>grid_rowcommand_menu.aspx</DependentUpon>
+    </Compile>
+    <Content Include="grid\grid_rowcommand_hover.aspx" />
+    <Compile Include="grid\grid_rowcommand_hover.aspx.cs">
+      <DependentUpon>grid_rowcommand_hover.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="grid\grid_rowcommand_hover.aspx.designer.cs">
+      <DependentUpon>grid_rowcommand_hover.aspx</DependentUpon>
+    </Compile>
+    <Content Include="grid\grid_rowcommand_hover_menu.aspx" />
+    <Compile Include="grid\grid_rowcommand_hover_menu.aspx.cs">
+      <DependentUpon>grid_rowcommand_hover_menu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="grid\grid_rowcommand_hover_menu.aspx.designer.cs">
+      <DependentUpon>grid_rowcommand_hover_menu.aspx</DependentUpon>
+    </Compile>
+    <Content Include="grid\grid_rowcommand_with_content.aspx" />
+    <Compile Include="grid\grid_rowcommand_with_content.aspx.cs">
+      <DependentUpon>grid_rowcommand_with_content.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="grid\grid_rowcommand_with_content.aspx.designer.cs">
+      <DependentUpon>grid_rowcommand_with_content.aspx</DependentUpon>
+    </Compile>
+    <Content Include="gridtree\gridtree_rowcommand_hover.aspx" />
+    <Compile Include="gridtree\gridtree_rowcommand_hover.aspx.cs">
+      <DependentUpon>gridtree_rowcommand_hover.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="gridtree\gridtree_rowcommand_hover.aspx.designer.cs">
+      <DependentUpon>gridtree_rowcommand_hover.aspx</DependentUpon>
+    </Compile>
     <Compile Include="gridcellmenu\CellMenuOrders.cs" />
     <Compile Include="gridrowheader\grid_fixedrowheader.aspx.cs">
       <DependentUpon>grid_fixedrowheader.aspx</DependentUpon>

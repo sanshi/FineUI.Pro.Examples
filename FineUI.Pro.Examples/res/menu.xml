@@ -888,6 +888,14 @@
 			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="行命令">
+			<TreeNode Text="行命令下拉菜单" NavigateUrl="~/grid/grid_rowcommand_menu.aspx">
+			</TreeNode>
+			<TreeNode Text="单元格悬停命令" NavigateUrl="~/grid/grid_rowcommand_hover.aspx">
+			</TreeNode>
+			<TreeNode Text="悬停命令下拉菜单" NavigateUrl="~/grid/grid_rowcommand_hover_menu.aspx">
+			</TreeNode>
+			<TreeNode Text="单元格内容与常驻行命令" NavigateUrl="~/grid/grid_rowcommand_with_content.aspx">
+			</TreeNode>
 			<TreeNode Text="行内按钮事件" NavigateUrl="~/grid/grid_rowcommand.aspx">
 			</TreeNode>
 			<TreeNode Text="行命令弹窗（网址和标题字段）" NavigateUrl="~/grid/grid_rowcommand_window.aspx">
@@ -1326,6 +1334,8 @@
 				<TreeNode Text="树表格（单元格编辑，服务器端删除）" NavigateUrl="~/gridtree/gridtree_celleditor_serverdelete.aspx">
 				</TreeNode>
 				<TreeNode Text="树表格（单元格编辑，客户端删除）" NavigateUrl="~/gridtree/gridtree_celleditor_clientdelete.aspx">
+				</TreeNode>
+				<TreeNode Text="树表格悬停命令" NavigateUrl="~/gridtree/gridtree_rowcommand_hover.aspx">
 				</TreeNode>
 			</TreeNode>
 			<TreeNode Text="复选框">
