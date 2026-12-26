@@ -49,8 +49,10 @@
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid-extra.js") %>"></script>
     <script>
+        const Grid1ClientID = '<%= Grid1.ClientID %>';
+
         function onGrid1RowCommand(event, rowId, rowIndex, columnId, commandName) {
-            var grid = F('<%= Grid1.ClientID %>');
+            var grid = F(Grid1ClientID);
             F.customEvent('GridRowCommand', {
                 rowId: rowId,
                 columnId: columnId,
@@ -87,8 +89,9 @@
             </ul>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>checkfieldchange</code>（<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>'
-                        title="表格">表格</strong>）：用户勾选或取消时，将行标识和新的勾选状态交给回发处理函数。</li>
+                <li><code>checkfieldchange</code>（<strong class="example-control-reference"
+                        data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>' title="表格">表格</strong>）：用户勾选或取消时，将行标识和新的勾选状态交给回发处理函数。
+                </li>
                 <li><code>GridCheckChanged / GridSelectionUtil</code>（<strong>正文复选框与父子级联处理</strong>，作用于<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>'
                         title="表格">表格</strong>）：按层级确定当前父行的后代范围，再更新实际复选框值；不只改变可见图标。</li>

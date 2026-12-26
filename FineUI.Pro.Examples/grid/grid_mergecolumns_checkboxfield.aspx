@@ -39,8 +39,10 @@
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid-extra.js") %>"></script>
     <script>
+        const Grid1ClientID = '<%= Grid1.ClientID %>';
+
         function onReadCheckStatesClick(event) {
-            var grid = F('<%= Grid1.ClientID %>');
+            var grid = F(Grid1ClientID);
             F.customEvent('CheckSelectedRows', {
                 rows: getGridCheckRows(grid, ["CheckBoxField1"], true)
             });
@@ -94,8 +96,9 @@
             <p>注：同一分组的复选框只能选中一个。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>checkfieldchange</code>（<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>'
-                        title="表格">表格</strong>）：勾选一行后，按被操作的列清除同一合并组其它行的勾选。</li>
+                <li><code>checkfieldchange</code>（<strong class="example-control-reference"
+                        data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>' title="表格">表格</strong>）：勾选一行后，按被操作的列清除同一合并组其它行的勾选。
+                </li>
                 <li><code>mergeColumns</code>（<strong>页面合并脚本</strong>，作用于<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>' title="表格">表格</strong>）：只合并用于识别互斥范围的 GroupB 列。</li>
                 <li><code>updateCellValue</code>（<strong>页面合并脚本</strong>，作用于<strong class="example-control-reference"

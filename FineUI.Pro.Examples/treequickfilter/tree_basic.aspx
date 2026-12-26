@@ -41,12 +41,14 @@
         </f:Tree>
     </form>
     <script>
+        const Tree1ClientID = '<%= Tree1.ClientID %>';
+
         function onExpandAll(event) {
-            F('<%= Tree1.ClientID %>').expandAll();
+            F(Tree1ClientID).expandAll();
         }
 
         function onCollapseAll(event) {
-            F('<%= Tree1.ClientID %>').collapseAll();
+            F(Tree1ClientID).collapseAll();
         }
 
     </script>

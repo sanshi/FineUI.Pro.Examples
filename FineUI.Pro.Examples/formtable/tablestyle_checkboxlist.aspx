@@ -76,8 +76,10 @@
         </f:SimpleForm>
     </form>
     <script type="text/javascript">
+        const CheckBoxList1ClientID = '<%= CheckBoxList1.ClientID %>';
+
         function onAlertSelectedValueClick(event) {
-            var list2 = F('<%= CheckBoxList1.ClientID %>');
+            var list2 = F(CheckBoxList1ClientID);
 
             var selectedValues = list2.getValue();
             if (selectedValues.length) {

@@ -42,8 +42,10 @@
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid-extra.js") %>"></script>
     <script>
+        const Grid1ClientID = '<%= Grid1.ClientID %>';
+
         F.ready(function() {
-            var grid = F('<%= Grid1.ClientID %>');
+            var grid = F(Grid1ClientID);
             grid.el.on('click', '.download-command', function(event) {
                 event.preventDefault();
                 var row = grid.getRowData(this);

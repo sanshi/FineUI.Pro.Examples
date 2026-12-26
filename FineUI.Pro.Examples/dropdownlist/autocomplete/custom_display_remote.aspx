@@ -12,8 +12,8 @@
         <f:PageManager ID="PageManager1" runat="server" />
         <f:SimpleForm ID="SimpleForm1" IsFluid="true" runat="server" BodyPadding="10px" EnableCollapse="false" Title="简单表单">
             <Items>
-                <f:DropDownList ID="ddlProject" ItemRendererFunction="renderProjectItem" runat="server" Label="标题" EnableEdit="true" ForceSelection="false" AutoSelectFirstItem="false"
-                    DataUrl="~/dropdownlist/autocomplete/projectsearch.ashx" MinQueryLength="1" EmptyText="输入项目名称或说明">
+                <f:DropDownList ID="ddlProject" ItemRendererFunction="renderProjectItem" runat="server" Label="标题" EnableEdit="true" ForceSelection="false"
+                    AutoSelectFirstItem="false" DataUrl="~/dropdownlist/autocomplete/projectsearch.ashx" MinQueryLength="1" EmptyText="输入项目名称或说明">
                     <Listeners>
                         <f:Listener Event="select" Handler="onProjectSelect" />
                         <f:Listener Event="input" Handler="onProjectInput" />
@@ -28,16 +28,19 @@
 
     </form>
     <script>
+        const TextBox2ClientID = '<%= TextBox2.ClientID %>';
+        const TextBox3ClientID = '<%= TextBox3.ClientID %>';
+
         function onProjectSelect(event, value) {
             const selected = this.data.find(item => item.value === value);
-            F('<%= TextBox2.ClientID %>').setValue(selected.value);
-            F('<%= TextBox3.ClientID %>').setValue(selected.attrs['data-description']);
+            F(TextBox2ClientID).setValue(selected.value);
+            F(TextBox3ClientID).setValue(selected.attrs['data-description']);
         }
 
         function onProjectInput(event) {
             // 改写标题后，原项目的编码和说明就不再对应当前输入。
-            F('<%= TextBox2.ClientID %>').setValue('');
-            F('<%= TextBox3.ClientID %>').setValue('');
+            F(TextBox2ClientID).setValue('');
+            F(TextBox3ClientID).setValue('');
         }
 
         function renderProjectItem(item) {

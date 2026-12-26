@@ -41,9 +41,12 @@
         </f:Tree>
     </form>
     <script>
+        const Tree1ClientID = '<%= Tree1.ClientID %>';
+        const tbxFilterClientID = '<%= tbxFilter.ClientID %>';
+
         // 回车、点击放大镜或修改后失焦时使用同一个处理函数。清空时传入空字符串，恢复原树。
         function onFilter(event) {
-            F('<%= Tree1.ClientID %>').setQuickFilterText(F('<%= tbxFilter.ClientID %>').getValue());
+            F(Tree1ClientID).setQuickFilterText(F(tbxFilterClientID).getValue());
         }
 
     </script>

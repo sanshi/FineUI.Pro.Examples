@@ -65,8 +65,11 @@
         </f:Tree>
     </form>
     <script>
+        const Tree1ClientID = '<%= Tree1.ClientID %>';
+        const btnFindClientID = '<%= btnFind.ClientID %>';
+
         function onFindClick(event) {
-            F('<%= Tree1.ClientID %>').showFindBox(F('<%= btnFind.ClientID %>'));
+            F(Tree1ClientID).showFindBox(F(btnFindClientID));
         }
 
     </script>

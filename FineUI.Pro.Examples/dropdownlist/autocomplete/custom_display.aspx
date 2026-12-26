@@ -11,8 +11,8 @@
         <f:PageManager ID="PageManager1" runat="server" />
         <f:SimpleForm ID="SimpleForm1" IsFluid="true" runat="server" BodyPadding="10px" EnableCollapse="false" Title="简单表单">
             <Items>
-                <f:DropDownList ID="ddlProject" ItemRendererFunction="renderProjectItem" runat="server" Label="标题" EnableEdit="true" ForceSelection="false" AutoSelectFirstItem="false"
-                    EmptyText="输入字母 j 试试">
+                <f:DropDownList ID="ddlProject" ItemRendererFunction="renderProjectItem" runat="server" Label="标题" EnableEdit="true" ForceSelection="false"
+                    AutoSelectFirstItem="false" EmptyText="输入字母 j 试试">
                     <Listeners>
                         <f:Listener Event="select" Handler="onProjectSelect" />
                     </Listeners>
@@ -26,6 +26,10 @@
 
     </form>
     <script>
+        const TextBox2ClientID = '<%= TextBox2.ClientID %>';
+        const TextBox3ClientID = '<%= TextBox3.ClientID %>';
+        const ddlProjectClientID = '<%= ddlProject.ClientID %>';
+
         function renderProjectItem(item) {
             const title = F.htmlEncode(item.text);
             const description = F.htmlEncode(item.attrs?.['data-description'] ?? '');
@@ -34,12 +38,12 @@
 
         function onProjectSelect(event, value) {
             const selected = this.data.find(item => item.value === value);
-            F('<%= TextBox2.ClientID %>').setValue(selected.value);
-            F('<%= TextBox3.ClientID %>').setValue(selected.attrs['data-description']);
+            F(TextBox2ClientID).setValue(selected.value);
+            F(TextBox3ClientID).setValue(selected.attrs['data-description']);
         }
 
         F.ready(function() {
-            const field = F('<%= ddlProject.ClientID %>');
+            const field = F(ddlProjectClientID);
             const projects = [{
                     value: 'jquery',
                     text: 'jQuery',

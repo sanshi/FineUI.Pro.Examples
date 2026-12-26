@@ -24,8 +24,11 @@
     </form>
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <script>
+        const Grid1ClientID = '<%= Grid1.ClientID %>';
+        const toolFindClientID = '<%= toolFind.ClientID %>';
+
         function onFindClick(event) {
-            F('<%= Grid1.ClientID %>').showFindBox(F('<%= toolFind.ClientID %>'));
+            F(Grid1ClientID).showFindBox(F(toolFindClientID));
         }
 
     </script>

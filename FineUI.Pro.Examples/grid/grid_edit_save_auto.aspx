@@ -113,6 +113,16 @@
         </f:Panel>
     </form>
     <script type="text/javascript">
+        const labChineseScoreClientID = '<%= labChineseScore.ClientID %>';
+        const labMathScoreClientID = '<%= labMathScore.ClientID %>';
+        const labTotalScoreClientID = '<%= labTotalScore.ClientID %>';
+        const labNameClientID = '<%= labName.ClientID %>';
+        const labGenderClientID = '<%= labGender.ClientID %>';
+        const labEntranceYearClientID = '<%= labEntranceYear.ClientID %>';
+        const labAtSchoolClientID = '<%= labAtSchool.ClientID %>';
+        const labMajorClientID = '<%= labMajor.ClientID %>';
+        const labDescClientID = '<%= labDesc.ClientID %>';
+
         var gridClientID = '<%= Grid1.ClientID %>';
         var formClientID = '<%= SimpleForm1.ClientID %>';
         var inputselector = '.f-grid-tpl input';
@@ -147,9 +157,9 @@
         }
 
         function updateDetailScore(row) {
-            F('<%= labChineseScore.ClientID %>').setValue(getChineseScore(row));
-            F('<%= labMathScore.ClientID %>').setValue(getMathScore(row));
-            F('<%= labTotalScore.ClientID %>').setValue(getTotalScore(row));
+            F(labChineseScoreClientID).setValue(getChineseScore(row));
+            F(labMathScoreClientID).setValue(getMathScore(row));
+            F(labTotalScoreClientID).setValue(getTotalScore(row));
         }
 
         function doUpdateDetail(inputNode) {
@@ -185,12 +195,12 @@
 
             // F.smartLayout：回调函数执行完毕后再进行布局操作
             F.smartLayout(function() {
-                F('<%= labName.ClientID %>').setValue(rowValue['Name']);
-                F('<%= labGender.ClientID %>').setValue(rowValue['Gender']);
-                F('<%= labEntranceYear.ClientID %>').setValue(rowValue['EntranceYear']);
-                F('<%= labAtSchool.ClientID %>').setValue(rowValue.AtSchool ? '是' : '否');
-                F('<%= labMajor.ClientID %>').setValue(rowValue['Major']);
-                F('<%= labDesc.ClientID %>').setValue(rowValue['Desc']);
+                F(labNameClientID).setValue(rowValue['Name']);
+                F(labGenderClientID).setValue(rowValue['Gender']);
+                F(labEntranceYearClientID).setValue(rowValue['EntranceYear']);
+                F(labAtSchoolClientID).setValue(rowValue.AtSchool ? '是' : '否');
+                F(labMajorClientID).setValue(rowValue['Major']);
+                F(labDescClientID).setValue(rowValue['Desc']);
 
                 updateDetailScore(rowId);
             });

@@ -71,8 +71,10 @@
         </f:SimpleForm>
     </form>
     <script type="text/javascript">
+        const RadioButtonList1ClientID = '<%= RadioButtonList1.ClientID %>';
+
         function onAlertSelectedValueClick(event) {
-            var list2 = F('<%= RadioButtonList1.ClientID %>');
+            var list2 = F(RadioButtonList1ClientID);
             var checkedValue = list2.getValue();
             if (checkedValue) {
                 top.F.alert("列表一的选中项：" + checkedValue);

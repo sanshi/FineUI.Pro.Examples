@@ -9,8 +9,9 @@
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
-        <f:Grid ID="Grid1" IsFluid="true" ShowBorder="true" ShowHeader="true" Title="文件目录" runat="server" EnableCollapse="false" EnableTree="true" OnRowDataBound="Grid1_RowDataBound" RowDataBoundFunction="prepareDirectoryRow" EnableRowMove="true" AllowRowReparent="true"
-            TreeColumn="Name" DataIDField="Id" DataTextField="Name" DataParentIDField="ParentId">
+        <f:Grid ID="Grid1" IsFluid="true" ShowBorder="true" ShowHeader="true" Title="文件目录" runat="server" EnableCollapse="false" EnableTree="true"
+            OnRowDataBound="Grid1_RowDataBound" RowDataBoundFunction="prepareDirectoryRow" EnableRowMove="true" AllowRowReparent="true" TreeColumn="Name"
+            DataIDField="Id" DataTextField="Name" DataParentIDField="ParentId">
             <Columns>
                 <f:RowNumberField />
                 <f:RenderField ColumnID="Name" ExpandUnusedSpace="true" MinWidth="150px" DataField="Name" HeaderText="名称" />
@@ -30,6 +31,8 @@
 
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid-directory-sort.js") %>"></script>
     <script>
+        const Grid1ClientID = '<%= Grid1.ClientID %>';
+
         function onTreeRowMoved(event, sourceId, targetId, position, oldParentId, newParentId) {
             const source = this.getCellValue(sourceId, 'Name');
             const oldParent = oldParentId === null ? '根目录' : this.getCellValue(oldParentId, 'Name');
@@ -43,27 +46,40 @@
         }
 
         function onSaveDirectoryClick(event) {
-            F.customEvent('SaveDirectory', { rows: readDirectoryOrder(F('<%= Grid1.ClientID %>')) });
+            F.customEvent('SaveDirectory', {
+                rows: readDirectoryOrder(F(Grid1ClientID))
+            });
         }
 
         function onRefreshDirectoryClick(event) {
             window.location.reload();
         }
+
     </script>
     <template id="example-description">
         <section aria-label="页面描述">
             <p>通过拖动改变文件或目录的归属，在移动目录时保留它的整棵子树。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>把文件或目录移入另一目录</h3>
             <ol>
-                <li>在<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="文件目录">文件目录</strong>里把 <code>basic</code> 下的 <code>Captcha</code> 拖到折叠的 <code>common</code> 行中央，直接松手。<br />结果：<code>common</code> 展开并接收整个目录，<code>Captcha</code> 保持折叠，表格下方显示原目录和新目录。</li>
-                <li>接着拖动 <code>common</code> 下的 <code>menu.xml</code>，在折叠的 <code>res</code> 行中央停留。<br />结果：<code>res</code> 自动展开。保持按住鼠标，将文件拖到刚出现的 <code>css</code> 行中央再松手，文件移入 <code>css</code>。</li>
+                <li>在<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="文件目录">文件目录</strong>里把 <code>basic</code> 下的
+                    <code>Captcha</code> 拖到折叠的 <code>common</code> 行中央，直接松手。<br />结果：<code>common</code> 展开并接收整个目录，<code>Captcha</code> 保持折叠，表格下方显示原目录和新目录。
+                </li>
+                <li>接着拖动 <code>common</code> 下的 <code>menu.xml</code>，在折叠的 <code>res</code> 行中央停留。<br />结果：<code>res</code> 自动展开。保持按住鼠标，将文件拖到刚出现的
+                    <code>css</code> 行中央再松手，文件移入 <code>css</code>。
+                </li>
                 <li>尝试把 <code>common</code> 移入它刚接收的 <code>Captcha</code>。<br />结果：目录不能成为自己的后代，原有层级保持不变。</li>
-                <li>点击<strong class="example-control-reference" data-example-control='<%= btnSaveDirectory.ClientID %>' title="保存目录">保存目录</strong>。看到“目录已保存”后，点击<strong class="example-control-reference" data-example-control='<%= btnRefresh.ClientID %>' title="刷新目录">刷新目录</strong>。<br />结果：后台从当前会话读回目录顺序和新归属。展开 <code>common</code> 可以找到移入的 <code>Captcha</code>，展开 <code>res</code> 下的 <code>css</code> 可以找到 <code>menu.xml</code>。</li>
+                <li>点击<strong class="example-control-reference" data-example-control='<%= btnSaveDirectory.ClientID %>'
+                        title="保存目录">保存目录</strong>。看到“目录已保存”后，点击<strong class="example-control-reference" data-example-control='<%= btnRefresh.ClientID %>'
+                        title="刷新目录">刷新目录</strong>。<br />结果：后台从当前会话读回目录顺序和新归属。展开 <code>common</code> 可以找到移入的 <code>Captcha</code>，展开 <code>res</code> 下的
+                    <code>css</code> 可以找到 <code>menu.xml</code>。
+                </li>
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>AllowRowReparent</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="文件目录">文件目录</strong>）：初始为 <code>true</code>，在已启用行拖拽的树表格中开放跨父节点移动。</li>
-                <li><code>rowmove</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="文件目录">文件目录</strong>）：移动结束后提供原、新父节点 ID；本页据此显示目录归属。</li>
+                <li><code>AllowRowReparent</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>'
+                        title="文件目录">文件目录</strong>）：初始为 <code>true</code>，在已启用行拖拽的树表格中开放跨父节点移动。</li>
+                <li><code>rowmove</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>'
+                        title="文件目录">文件目录</strong>）：移动结束后提供原、新父节点 ID；本页据此显示目录归属。</li>
             </ul>
         </section>
     </template>

@@ -24,9 +24,11 @@
         </f:Grid>
     </form>
     <script>
+        const Grid1ClientID = '<%= Grid1.ClientID %>';
+
         // 过滤框只负责决定何时应用条件，空字符串会恢复全部行。
         function onFilterChange(event) {
-            F('<%= Grid1.ClientID %>').setQuickFilterText(this.getValue());
+            F(Grid1ClientID).setQuickFilterText(this.getValue());
         }
 
     </script>

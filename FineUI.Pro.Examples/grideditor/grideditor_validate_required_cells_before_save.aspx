@@ -138,7 +138,7 @@
         }
 
         function isValid() {
-            var grid1 = F('<%= Grid1.ClientID %>');
+            var grid1 = F(Grid1ClientID);
             var valid = true,
                 modifiedData = grid1.getModifiedData();
 

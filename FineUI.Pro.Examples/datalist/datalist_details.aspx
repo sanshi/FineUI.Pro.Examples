@@ -1,4 +1,5 @@
 <%@ Page Language="C#" AutoEventWireup="true" CodeBehind="datalist_details.aspx.cs" Inherits="FineUI.Pro.Examples.datalist.datalist_details" %>
+
 <!DOCTYPE html>
 <html>
 <head runat="server">
@@ -27,26 +28,33 @@
         </f:Panel>
     </form>
     <script>
+        const labDetailsClientID = '<%= labDetails.ClientID %>';
+
         function onCountryClick(event, value) {
             const item = this.getItemData(value);
             const flag = F.htmlEncode(item.attrs.imageUrl);
             const name = F.htmlEncode(item.text);
             const description = F.htmlEncode(item.attrs.description);
-            F('<%= labDetails.ClientID %>').setValue('<img src="' + flag + '" alt=""> <strong>' + name + '</strong><p>' + description + '</p>');
+            F(labDetailsClientID).setValue('<img src="' + flag + '" alt=""> <strong>' + name + '</strong><p>' + description + '</p>');
         }
+
     </script>
     <template id="example-description">
         <section aria-label="页面描述">
             <p>点击列表中的国家，旁边的详情面板立即显示该国的国旗、名称和介绍。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-list" aria-hidden="true"></i>切换国家详情</h3>
             <ol>
-                <li>点击<strong class="example-control-reference" data-example-control="<%= DataListCountries.ClientID %>" title="国家列表">国家列表</strong>中的法国。<br />结果：<strong class="example-control-reference" data-example-control="<%= labDetails.ClientID %>" title="国家详情">国家详情</strong>显示法国国旗、名称和法国介绍。</li>
+                <li>点击<strong class="example-control-reference" data-example-control="<%= DataListCountries.ClientID %>"
+                        title="国家列表">国家列表</strong>中的法国。<br />结果：<strong class="example-control-reference" data-example-control="<%= labDetails.ClientID %>"
+                        title="国家详情">国家详情</strong>显示法国国旗、名称和法国介绍。</li>
                 <li>再点击中国。<br />结果：浏览器用中国的资料替换法国详情，页面地址保持不变。</li>
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>Attributes</code>（<strong class="example-control-reference" data-example-control="<%= DataListCountries.ClientID %>" title="国家列表">国家列表</strong>的列表项）：保存图片地址和完整介绍，点击时通过 <code>getItemData</code> 从当前项读取。</li>
-                <li><code>itemclick</code>（<strong class="example-control-reference" data-example-control="<%= DataListCountries.ClientID %>" title="国家列表">国家列表</strong>）：单击国家时，用事件提供的国家编码读取记录并更新详情。列表使用默认配置，点击后不产生选中项。</li>
+                <li><code>Attributes</code>（<strong class="example-control-reference" data-example-control="<%= DataListCountries.ClientID %>"
+                        title="国家列表">国家列表</strong>的列表项）：保存图片地址和完整介绍，点击时通过 <code>getItemData</code> 从当前项读取。</li>
+                <li><code>itemclick</code>（<strong class="example-control-reference" data-example-control="<%= DataListCountries.ClientID %>"
+                        title="国家列表">国家列表</strong>）：单击国家时，用事件提供的国家编码读取记录并更新详情。列表使用默认配置，点击后不产生选中项。</li>
             </ul>
         </section>
     </template>

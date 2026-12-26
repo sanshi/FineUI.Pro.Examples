@@ -37,9 +37,11 @@
     </form>
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid-extra.js") %>"></script>
     <script>
+        const Grid1ClientID = '<%= Grid1.ClientID %>';
+
         function onReadFollowFoldersClick(event) {
             F.customEvent('ReadFollowFolders', {
-                rows: getGridCheckRows(F('<%= Grid1.ClientID %>'), ['FollowFolder'], false)
+                rows: getGridCheckRows(F(Grid1ClientID), ['FollowFolder'], false)
             });
             return false;
         }

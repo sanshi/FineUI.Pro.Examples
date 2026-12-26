@@ -27,9 +27,11 @@
         <p>分组、右侧箭头和列表项 HTML 模板均属于 DataList 自身能力。点击城市更新下方结果，不使用移动布局或切页动画。</p>
     </form>
     <script>
+        const labResultClientID = '<%= labResult.ClientID %>';
+
         function onDataListItemClick(event, itemValue) {
             event.preventDefault();
-            F('labResult').setValue('当前项：' + itemValue);
+            F(labResultClientID).setValue('当前项：' + itemValue);
         }
 
     </script>

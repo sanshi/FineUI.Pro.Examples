@@ -9,8 +9,8 @@
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
-        <f:Grid ID="Grid1" runat="server" Title="订单明细" DataIDField="Id" IsFluid="true" ShowHeader="true" ShowBorder="true" EnableCellSelection="true" CellSelectionMode="Range" EnableRowSelection="false"
- ShowSelectionMessage="true">
+        <f:Grid ID="Grid1" runat="server" Title="订单明细" DataIDField="Id" IsFluid="true" ShowHeader="true" ShowBorder="true" EnableCellSelection="true"
+            CellSelectionMode="Range" EnableRowSelection="false" ShowSelectionMessage="true">
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
                 <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="85px" />
@@ -28,8 +28,10 @@
         </div>
     </form>
     <script>
+        const labResultClientID = '<%= labResult.ClientID %>';
+
         function onCellRangeChange(event) {
-            const result = F('<%= labResult.ClientID %>');
+            const result = F(labResultClientID);
             const titles = {
                 Code: '编号',
                 Quantity: '数量',

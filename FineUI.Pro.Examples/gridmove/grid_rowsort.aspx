@@ -31,6 +31,8 @@
     </form>
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <script>
+        const Grid1ClientID = '<%= Grid1.ClientID %>';
+
         function onRowOrderChanged(event) {
             const rowIds = this.data.map(row => row.id);
             document.getElementById('rowSortResult').textContent = '当前顺序：' + rowIds.join('、');
@@ -38,7 +40,7 @@
 
         function onSaveToDBClick(event) {
             // 提交行 ID 的排列，刷新时按这组 ID 重新读取学生数据。
-            const rowIds = F('<%= Grid1.ClientID %>').data.map(row => row.id);
+            const rowIds = F(Grid1ClientID).data.map(row => row.id);
             F.customEvent('Grid1_RowSort', {
                 rowIds: rowIds
             });

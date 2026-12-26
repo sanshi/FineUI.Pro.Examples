@@ -26,16 +26,19 @@
 
     </form>
     <script>
+        const Form1ClientID = '<%= Form1.ClientID %>';
+        const tbxEmailClientID = '<%= tbxEmail.ClientID %>';
+
         function onValidateFields(event) {
-            F('<%= Form1.ClientID %>').isValid();
+            F(Form1ClientID).isValid();
         }
 
         function onClearErrors(event) {
-            F('<%= tbxEmail.ClientID %>').clearInvalid();
+            F(tbxEmailClientID).clearInvalid();
         }
 
         function getHelperText() {
-            return F('<%= tbxEmail.ClientID %>').getHelperText();
+            return F(tbxEmailClientID).getHelperText();
         }
 
     </script>

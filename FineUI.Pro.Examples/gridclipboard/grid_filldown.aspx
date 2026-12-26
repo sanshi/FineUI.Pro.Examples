@@ -9,9 +9,8 @@
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
-        <f:Grid ID="Grid1" runat="server" Title="发运仓库调整" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            EnableCellSelection="true" CellSelectionMode="Range" EnableRowSelection="false" AllowCellEditing="true" ClicksToEdit="2" EnableCellFillDown="true"
- ShowSelectionMessage="true">
+        <f:Grid ID="Grid1" runat="server" Title="发运仓库调整" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableCellSelection="true"
+            CellSelectionMode="Range" EnableRowSelection="false" AllowCellEditing="true" ClicksToEdit="2" EnableCellFillDown="true" ShowSelectionMessage="true">
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" EnableColumnEdit="false" />
                 <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="85px" FieldType="Int" EnableColumnEdit="false" />
@@ -31,10 +30,16 @@
         <f:Label ID="labResult" Text="填充记录：等待操作。" runat="server" />
     </form>
     <script>
+        const labResultClientID = '<%= labResult.ClientID %>';
+
         let notifications = 0;
 
         function onFillAfterEdit(event, value, params) {
-            const actions = { fill: '向下填充', undoFill: '撤销填充', redoFill: '重做填充' };
+            const actions = {
+                fill: '向下填充',
+                undoFill: '撤销填充',
+                redoFill: '重做填充'
+            };
             const action = actions[params.source];
             if (!action) {
                 return;
@@ -43,8 +48,9 @@
             // 一次仓库调整可能写入多格。按批次计数，再从 changes 读取实际变动格数。
             notifications++;
             const message = '填充记录：第 ' + notifications + ' 次通知，' + action + '更新 ' + params.changes.length + ' 个单元格。';
-            F('<%= labResult.ClientID %>').setText(message);
+            F(labResultClientID).setText(message);
         }
+
     </script>
 
     <template id="example-description">
@@ -52,8 +58,11 @@
             <p>将选区首行的发运仓库写入下方订单，用一次编辑通知核对整批变更，也可一次撤销。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>用首行仓库填充下方订单</h3>
             <ol>
-                <li>在<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="发运仓库调整">发运仓库调整</strong>中按住第一笔订单的仓库<strong>上海仓</strong>，沿仓库列往下拖到第三笔的<strong>杭州仓</strong>后松开鼠标。<br />结果：选中一列三行的仓库，苏州仓和杭州仓仍保留原值。</li>
-                <li>在选中的仓库格上右击并选择<strong>向下填充</strong>。<br />结果：三个仓库都显示上海仓，<strong class="example-control-reference" data-example-control='<%= labResult.ClientID %>' title="填充记录">填充记录</strong>显示一次通知、两个格发生修改。</li>
+                <li>在<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>'
+                        title="发运仓库调整">发运仓库调整</strong>中按住第一笔订单的仓库<strong>上海仓</strong>，沿仓库列往下拖到第三笔的<strong>杭州仓</strong>后松开鼠标。<br />结果：选中一列三行的仓库，苏州仓和杭州仓仍保留原值。
+                </li>
+                <li>在选中的仓库格上右击并选择<strong>向下填充</strong>。<br />结果：三个仓库都显示上海仓，<strong class="example-control-reference"
+                        data-example-control='<%= labResult.ClientID %>' title="填充记录">填充记录</strong>显示一次通知、两个格发生修改。</li>
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>整批撤销发运调整</h3>
             <ol>
@@ -61,9 +70,12 @@
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>EnableCellFillDown</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="发运仓库调整">发运仓库调整</strong>）：初始为 <code>true</code>，单个选区至少跨两行并有可写目标格时，可从正文菜单向下填充。</li>
-                <li><code>AllowCellEditing</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="发运仓库调整">发运仓库调整</strong>）：初始为 <code>true</code>，本页仓库列可编辑，编号、数量和备注用于核对。</li>
-                <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="发运仓库调整">发运仓库调整</strong>）：初始为 <code>Range</code>，使用当前选区的首行作为来源。</li>
+                <li><code>EnableCellFillDown</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>'
+                        title="发运仓库调整">发运仓库调整</strong>）：初始为 <code>true</code>，单个选区至少跨两行并有可写目标格时，可从正文菜单向下填充。</li>
+                <li><code>AllowCellEditing</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>'
+                        title="发运仓库调整">发运仓库调整</strong>）：初始为 <code>true</code>，本页仓库列可编辑，编号、数量和备注用于核对。</li>
+                <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>'
+                        title="发运仓库调整">发运仓库调整</strong>）：初始为 <code>Range</code>，使用当前选区的首行作为来源。</li>
             </ul>
         </section>
     </template>

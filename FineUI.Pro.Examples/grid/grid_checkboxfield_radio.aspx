@@ -43,8 +43,10 @@
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid-extra.js") %>"></script>
     <script>
+        const Grid1ClientID = '<%= Grid1.ClientID %>';
+
         function onReadCheckStatesClick(event) {
-            var grid = F('<%= Grid1.ClientID %>');
+            var grid = F(Grid1ClientID);
             F.customEvent('CheckSelectedRows', {
                 rows: getGridCheckRows(grid, ["CheckBoxField1", "CheckBoxField2", "CheckBoxField3"], true)
             });

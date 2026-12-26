@@ -38,9 +38,11 @@
         </f:Tree>
     </form>
     <script>
+        const Tree1ClientID = '<%= Tree1.ClientID %>';
+
         // 过滤框只负责决定何时应用条件，空字符串会恢复原树。
         function onFilterChange(event) {
-            F('<%= Tree1.ClientID %>').setQuickFilterText(this.getValue());
+            F(Tree1ClientID).setQuickFilterText(this.getValue());
         }
 
     </script>

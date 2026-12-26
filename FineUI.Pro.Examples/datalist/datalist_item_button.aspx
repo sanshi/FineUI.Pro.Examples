@@ -1,4 +1,5 @@
 <%@ Page Language="C#" AutoEventWireup="true" CodeBehind="datalist_item_button.aspx.cs" Inherits="FineUI.Pro.Examples.datalist.datalist_item_button" %>
+
 <!DOCTYPE html>
 <html>
 <head runat="server">
@@ -10,10 +11,12 @@
             justify-content: space-between;
             gap: 12px;
         }
+
         .country-details {
             font: inherit;
             cursor: pointer;
         }
+
     </style>
 </head>
 <body>
@@ -26,14 +29,16 @@
         </f:Panel>
     </form>
     <script>
+        const DataListCountriesClientID = '<%= DataListCountries.ClientID %>';
+
         function renderCountryAction(item) {
-            return '<span class="country-action"><span>' + F.htmlEncode(item.text) + '</span>'
-                + '<button type="button" class="country-details">详情</button></span>';
+            return '<span class="country-action"><span>' + F.htmlEncode(item.text) + '</span>' +
+                '<button type="button" class="country-details">详情</button></span>';
         }
 
-        F.ready(function () {
-            const list = F('<%= DataListCountries.ClientID %>');
-            list.el.on('click', 'button.country-details', function () {
+        F.ready(function() {
+            const list = F(DataListCountriesClientID);
+            list.el.on('click', 'button.country-details', function() {
                 const item = list.getItemData(this.closest('li[data-value]'));
                 F.alert({
                     title: F.htmlEncode(item.text),
@@ -41,19 +46,23 @@
                 });
             });
         });
+
     </script>
     <template id="example-description">
         <section aria-label="页面描述">
             <p>在每个国家右侧放置详情按钮，点击按钮查看该条记录的介绍。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-list" aria-hidden="true"></i>从按钮找到所属记录</h3>
             <ol>
-                <li>点击<strong class="example-control-reference" data-example-control="<%= DataListCountries.ClientID %>" title="国家列表">国家列表</strong>中的法国名称。<br />结果：列表继续显示，弹窗保持关闭。</li>
+                <li>点击<strong class="example-control-reference" data-example-control="<%= DataListCountries.ClientID %>"
+                        title="国家列表">国家列表</strong>中的法国名称。<br />结果：列表继续显示，弹窗保持关闭。</li>
                 <li>点击法国右侧的<strong>详情</strong>。<br />结果：浏览器弹出法国介绍。关闭弹窗，再点击中国右侧的<strong>详情</strong>，弹窗显示中国介绍。</li>
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>ItemRendererFunction</code>（<strong class="example-control-reference" data-example-control="<%= DataListCountries.ClientID %>" title="国家列表">国家列表</strong>）：使用 <code>renderCountryAction</code> 为每项显示国家名称和详情按钮。</li>
-                <li><code>Attributes</code>（<strong class="example-control-reference" data-example-control="<%= DataListCountries.ClientID %>" title="国家列表">国家列表</strong>的列表项）：保存该国的介绍，按钮从自己所在的列表项读取。</li>
+                <li><code>ItemRendererFunction</code>（<strong class="example-control-reference" data-example-control="<%= DataListCountries.ClientID %>"
+                        title="国家列表">国家列表</strong>）：使用 <code>renderCountryAction</code> 为每项显示国家名称和详情按钮。</li>
+                <li><code>Attributes</code>（<strong class="example-control-reference" data-example-control="<%= DataListCountries.ClientID %>"
+                        title="国家列表">国家列表</strong>的列表项）：保存该国的介绍，按钮从自己所在的列表项读取。</li>
             </ul>
         </section>
     </template>

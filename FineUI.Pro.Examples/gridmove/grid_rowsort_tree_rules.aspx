@@ -9,8 +9,9 @@
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
-        <f:Grid ID="Grid1" IsFluid="true" ShowBorder="true" ShowHeader="true" Title="文件目录" runat="server" EnableCollapse="false" EnableTree="true" OnRowDataBound="Grid1_RowDataBound" RowDataBoundFunction="prepareDirectoryRow" EnableRowMove="true" AllowRowReparent="true"
-            TreeColumn="Name" DataIDField="Id" DataTextField="Name" DataParentIDField="ParentId">
+        <f:Grid ID="Grid1" IsFluid="true" ShowBorder="true" ShowHeader="true" Title="文件目录" runat="server" EnableCollapse="false" EnableTree="true"
+            OnRowDataBound="Grid1_RowDataBound" RowDataBoundFunction="prepareDirectoryRow" EnableRowMove="true" AllowRowReparent="true" TreeColumn="Name"
+            DataIDField="Id" DataTextField="Name" DataParentIDField="ParentId">
             <Columns>
                 <f:RowNumberField />
                 <f:RenderField ColumnID="Name" ExpandUnusedSpace="true" MinWidth="150px" DataField="Name" HeaderText="名称" />
@@ -31,6 +32,8 @@
 
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid-directory-sort.js") %>"></script>
     <script>
+        const Grid1ClientID = '<%= Grid1.ClientID %>';
+
         function isAllowedTreeDrop(event, sourceId, targetId, position, oldParentId, newParentId) {
             // 放在目录中央或放在它现有子项旁边，都要以最终接收该记录的父节点判断。
             const protectedFolderId = '200';
@@ -50,27 +53,37 @@
         }
 
         function onSaveDirectoryClick(event) {
-            F.customEvent('SaveDirectory', { rows: readDirectoryOrder(F('<%= Grid1.ClientID %>')) });
+            F.customEvent('SaveDirectory', {
+                rows: readDirectoryOrder(F(Grid1ClientID))
+            });
         }
 
         function onRefreshDirectoryClick(event) {
             window.location.reload();
         }
+
     </script>
     <template id="example-description">
         <section aria-label="页面描述">
             <p>用移动前事件保护 common 目录，允许其他目录接收文件或子目录。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>比较受保护目录与普通目录的落点</h3>
             <ol>
-                <li>在<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="文件目录">文件目录</strong>里把 <code>basic</code> 下的 <code>Captcha</code> 拖到 <code>common</code> 中央，再试放在 <code>menu.xml</code> 上边缘。<br />结果：两种落点都会让 <code>common</code> 接收新子项，均不会出现有效落点，松手后保持原位。</li>
+                <li>在<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="文件目录">文件目录</strong>里把 <code>basic</code> 下的
+                    <code>Captcha</code> 拖到 <code>common</code> 中央，再试放在 <code>menu.xml</code> 上边缘。<br />结果：两种落点都会让 <code>common</code> 接收新子项，均不会出现有效落点，松手后保持原位。
+                </li>
                 <li>把同一个 <code>Captcha</code> 拖到折叠的 <code>res</code> 行中央并松手。<br />结果：<code>res</code> 展开并接收整个目录，下方显示本次移动结果。</li>
                 <li>在 <code>common</code> 内，把 <code>menu.xml</code> 拖至相邻文件下方。<br />结果：父目录没有改变，同级顺序可以调整。</li>
-                <li>点击<strong class="example-control-reference" data-example-control='<%= btnSaveDirectory.ClientID %>' title="保存目录">保存目录</strong>。看到“目录已保存”后，点击<strong class="example-control-reference" data-example-control='<%= btnRefresh.ClientID %>' title="刷新目录">刷新目录</strong>。<br />结果：后台按上一次已保存的目录再次校验。刷新后展开 <code>res</code> 可以找到 <code>Captcha</code>，<code>common</code> 内保留调整后的顺序。</li>
+                <li>点击<strong class="example-control-reference" data-example-control='<%= btnSaveDirectory.ClientID %>'
+                        title="保存目录">保存目录</strong>。看到“目录已保存”后，点击<strong class="example-control-reference" data-example-control='<%= btnRefresh.ClientID %>'
+                        title="刷新目录">刷新目录</strong>。<br />结果：后台按上一次已保存的目录再次校验。刷新后展开 <code>res</code> 可以找到 <code>Captcha</code>，<code>common</code> 内保留调整后的顺序。
+                </li>
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>AllowRowReparent</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="文件目录">文件目录</strong>）：初始为 <code>true</code>，允许业务事件进一步筛选可移入的目录。</li>
-                <li><code>beforerowmove</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="文件目录">文件目录</strong>）：预览和松手时比较原、新父节点 ID，返回 <code>false</code> 拒绝移入受保护目录。</li>
+                <li><code>AllowRowReparent</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>'
+                        title="文件目录">文件目录</strong>）：初始为 <code>true</code>，允许业务事件进一步筛选可移入的目录。</li>
+                <li><code>beforerowmove</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>'
+                        title="文件目录">文件目录</strong>）：预览和松手时比较原、新父节点 ID，返回 <code>false</code> 拒绝移入受保护目录。</li>
             </ul>
         </section>
     </template>

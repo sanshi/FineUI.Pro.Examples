@@ -43,12 +43,14 @@
         <br />
     </form>
     <script>
+        const Grid1ClientID = '<%= Grid1.ClientID %>';
+
         function renderGender(value) {
             return value == 1 ? '男' : '女';
         }
 
         function onGrid1AfterEdit(event, value, params) {
-            var grid1 = F('<%= Grid1.ClientID %>');
+            var grid1 = F(Grid1ClientID);
 
             // 如果取消复选框选中，则不做处理
             if (value && params.columnId === 'TestColumn1') {

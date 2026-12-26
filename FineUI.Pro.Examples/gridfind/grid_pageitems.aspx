@@ -35,13 +35,18 @@
         </f:Grid>
     </form>
     <script>
+        const Grid1ClientID = '<%= Grid1.ClientID %>';
+        const btnFindClientID = '<%= btnFind.ClientID %>';
+        const tbxYearClientID = '<%= tbxYear.ClientID %>';
+        const hfYearClientID = '<%= hfYear.ClientID %>';
+
         function onFindClick(event) {
-            F('<%= Grid1.ClientID %>').showFindBox(F('<%= btnFind.ClientID %>'));
+            F(Grid1ClientID).showFindBox(F(btnFindClientID));
         }
 
         // 例如 2004 已经生效时，再次按回车或点击放大镜无需重新查询。
         function onYearSearch(event) {
-            return F('<%= tbxYear.ClientID %>').getValue().trim() !== F('<%= hfYear.ClientID %>').getValue();
+            return F(tbxYearClientID).getValue().trim() !== F(hfYearClientID).getValue();
         }
 
     </script>
