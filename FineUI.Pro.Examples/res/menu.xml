@@ -826,6 +826,8 @@
 			</TreeNode>
 			<TreeNode Text="行选择（多选）" NavigateUrl="~/grid/grid_checkall.aspx">
 			</TreeNode>
+			<TreeNode Text="刷新后选中第一行" NavigateUrl="~/grid/grid_selectfirstrowafterrefresh.aspx">
+			</TreeNode>
 			<TreeNode Text="行选择（多选，隐藏表头多选框）" NavigateUrl="~/grid/grid_checkall_hideheader.aspx">
 			</TreeNode>
 			<TreeNode Text="行选择（单选）" NavigateUrl="~/grid/grid_checkall_singleselect.aspx">

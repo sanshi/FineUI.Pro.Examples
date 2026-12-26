@@ -1314,6 +1314,7 @@
     <Content Include="grid\grid_simulate_tree.aspx" />
     <Content Include="grid\grid_sorting.aspx" />
     <Content Include="grid\grid_checkall.aspx" />
+    <Content Include="grid\grid_selectfirstrowafterrefresh.aspx" />
     <Content Include="grid\grid_rowcommand.aspx" />
     <Content Include="grid\grid_centercolumn.aspx" />
     <Content Include="grid\grid_rowexpander.aspx" />
@@ -9300,6 +9301,13 @@
     </Compile>
     <Compile Include="grid\grid_sorting.aspx.designer.cs">
       <DependentUpon>grid_sorting.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="grid\grid_selectfirstrowafterrefresh.aspx.cs">
+      <DependentUpon>grid_selectfirstrowafterrefresh.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="grid\grid_selectfirstrowafterrefresh.aspx.designer.cs">
+      <DependentUpon>grid_selectfirstrowafterrefresh.aspx</DependentUpon>
     </Compile>
     <Compile Include="grid\grid_checkall.aspx.cs">
       <DependentUpon>grid_checkall.aspx</DependentUpon>
