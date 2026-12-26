@@ -1881,6 +1881,14 @@
     <Compile Include="grid\grid_rowcommand_menu.aspx.designer.cs">
       <DependentUpon>grid_rowcommand_menu.aspx</DependentUpon>
     </Compile>
+    <Content Include="grid\grid_rowcommand_hover_multiple.aspx" />
+    <Compile Include="grid\grid_rowcommand_hover_multiple.aspx.cs">
+      <DependentUpon>grid_rowcommand_hover_multiple.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="grid\grid_rowcommand_hover_multiple.aspx.designer.cs">
+      <DependentUpon>grid_rowcommand_hover_multiple.aspx</DependentUpon>
+    </Compile>
     <Content Include="grid\grid_rowcommand_hover_config.aspx" />
     <Compile Include="grid\grid_rowcommand_hover_config.aspx.cs">
       <DependentUpon>grid_rowcommand_hover_config.aspx</DependentUpon>
