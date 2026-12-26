@@ -887,10 +887,20 @@
 			<TreeNode Text="序号列（靠左显示）" NavigateUrl="~/grid/grid_rownumber_align.aspx">
 			</TreeNode>
 		</TreeNode>
+		<TreeNode Text="行命令配置与渲染">
+			<TreeNode Text="按行禁用命令（配置函数）" NavigateUrl="~/grid/grid_rowcommand_disable_config.aspx" />
+			<TreeNode Text="按行禁用命令（渲染函数）" NavigateUrl="~/grid/grid_rowcommand_disable_some.aspx" />
+			<TreeNode Text="按行隐藏命令（配置函数）" NavigateUrl="~/grid/grid_rowcommand_hide_config.aspx" />
+			<TreeNode Text="按行隐藏命令（渲染函数）" NavigateUrl="~/grid/grid_rowcommand_hide_some.aspx" />
+			<TreeNode Text="单元格悬停命令（配置函数）" NavigateUrl="~/grid/grid_rowcommand_hover_config.aspx" />
+			<TreeNode Text="单元格悬停命令（渲染函数）" NavigateUrl="~/grid/grid_rowcommand_hover.aspx" />
+			<TreeNode Text="按行设置命令文字（配置函数）" NavigateUrl="~/grid/grid_rowcommand_label_config.aspx" />
+			<TreeNode Text="按行设置命令文字（渲染函数）" NavigateUrl="~/grid/grid_rowcommand_label_renderer.aspx" />
+			<TreeNode Text="行命令客户端操作（配置函数）" NavigateUrl="~/grid/grid_rowcommand_client_config.aspx" />
+			<TreeNode Text="行命令客户端操作（渲染函数）" NavigateUrl="~/grid/grid_rowcommand_client_renderer.aspx" />
+		</TreeNode>
 		<TreeNode Text="行命令">
 			<TreeNode Text="行命令下拉菜单" NavigateUrl="~/grid/grid_rowcommand_menu.aspx">
-			</TreeNode>
-			<TreeNode Text="单元格悬停命令" NavigateUrl="~/grid/grid_rowcommand_hover.aspx">
 			</TreeNode>
 			<TreeNode Text="悬停命令下拉菜单" NavigateUrl="~/grid/grid_rowcommand_hover_menu.aspx">
 			</TreeNode>
@@ -903,10 +913,6 @@
 			<TreeNode Text="行内按钮事件（客户端与服务端命令）" NavigateUrl="~/grid/grid_rowcommand_customcommand.aspx">
 			</TreeNode>
 			<TreeNode Text="行内按钮事件（禁用命令）" NavigateUrl="~/grid/grid_rowcommand_disabled.aspx">
-			</TreeNode>
-			<TreeNode Text="行内按钮事件（按行禁用）" NavigateUrl="~/grid/grid_rowcommand_disable_some.aspx">
-			</TreeNode>
-			<TreeNode Text="行内按钮事件（按行隐藏）" NavigateUrl="~/grid/grid_rowcommand_hide_some.aspx">
 			</TreeNode>
 			<TreeNode Text="行内按钮事件（同列多命令）" NavigateUrl="~/grid/grid_rowcommand_multi_commands.aspx">
 			</TreeNode>

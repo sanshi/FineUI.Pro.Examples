@@ -1,0 +1,62 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="grid_rowcommand_hide_config.aspx.cs" Inherits="FineUI.Pro.Examples.grid.grid_rowcommand_hide_config" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>按行隐藏命令（配置函数）</title>
+    <style>
+        .f-grid-command.hide-command {
+            visibility: hidden;
+        }
+
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <f:PageManager ID="PageManager1" runat="server" />
+        <f:Grid ID="Grid1" runat="server" IsFluid="true" Title="按行隐藏命令（配置函数）" ShowBorder="true" ShowHeader="true" DataIDField="Id" DataKeyNames="Id,Name"
+            OnRowCommand="Grid1_RowCommand">
+            <Columns>
+                <f:RowNumberField />
+                <f:RenderField ColumnID="Name" DataField="Name" HeaderText="姓名" ExpandUnusedSpace="true" />
+                <f:RenderField ColumnID="EntranceYear" DataField="EntranceYear" HeaderText="入学年份" />
+                <f:RenderField ColumnID="Actions" Width="80px" TextAlign="Center" HeaderText="操作">
+                    <Commands>
+                        <f:Command CommandName="Action1" Icon="Pencil" ConfiguratorFunction="configureEdit" />
+                        <f:Command CommandName="Action3" Icon="Delete" ConfirmText="你确定要这么做吗？" ConfirmTarget="Top" />
+                    </Commands>
+                </f:RenderField>
+            </Columns>
+        </f:Grid>
+        <br /><br />
+        <f:Label ID="labResult" EncodeText="false" runat="server" />
+    </form>
+    <script>
+        function configureEdit(params) {
+            if (Number(params.rowData.values.EntranceYear) === 2008) {
+                return {
+                    cls: 'hide-command'
+                };
+            }
+        }
+
+    </script>
+    <template id="example-description">
+        <section aria-label="页面描述">
+            <p>使用配置函数按入学年份隐藏编辑命令，保留同一行的删除入口。</p>
+            <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>对照不同行的编辑命令</h3>
+            <ul>
+                <li>在<strong class="example-control-reference" data-example-control="<%= Grid1.ClientID %>" title="按行隐藏命令（配置函数）">按行隐藏命令（配置函数）</strong>中找到入学年份为
+                    <code>2008</code> 的记录。<br />结果：编辑图标隐藏，删除图标仍在原位。
+                </li>
+                <li>点击其他年份记录的编辑图标。<br />结果：后台收到该行的 <code>Action1</code> 命令，页面显示操作结果。</li>
+            </ul>
+            <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+            <ul class="example-description-properties">
+                <li><code>ConfiguratorFunction</code>（<strong class="example-control-reference" data-example-control="<%= Grid1.ClientID %>"
+                        title="按行隐藏命令（配置函数）">按行隐藏命令（配置函数）</strong>的行命令）：通过 <code>visibility: hidden</code> 隐藏指定行的编辑命令并保留占位。推荐按行返回显示配置，保留框架生成的命令链接。</li>
+            </ul>
+        </section>
+    </template>
+</body>
+</html>

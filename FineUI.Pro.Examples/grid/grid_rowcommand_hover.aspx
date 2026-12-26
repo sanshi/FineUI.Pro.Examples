@@ -4,13 +4,13 @@
 <!DOCTYPE html>
 <html>
 <head runat="server">
-    <title>单元格悬停命令</title>
+    <title>单元格悬停命令（渲染函数）</title>
 </head>
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
-        <f:Grid ID="Grid1" Title="单元格悬停命令" ShowHeader="true" IsFluid="true" Height="280" DataIDField="Id" EnableMultiSelect="false" AllowCellEditing="true"
-            ClicksToEdit="1" runat="server">
+        <f:Grid ID="Grid1" Title="单元格悬停命令（渲染函数）" ShowHeader="true" IsFluid="true" Height="280" DataIDField="Id" EnableMultiSelect="false"
+            AllowCellEditing="true" ClicksToEdit="1" runat="server">
             <Listeners>
                 <f:Listener Event="rowcommand" Handler="onGrid1RowCommand" />
             </Listeners>
@@ -85,8 +85,10 @@
             </ul>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
+                <li><code>RendererFunction</code>（<strong class="example-control-reference" data-example-control="<%= Grid1.ClientID %>"
+                        title="单元格悬停命令（渲染函数）">单元格悬停命令（渲染函数）</strong>的行命令）：已归档时返回空字符串，已复核时在默认链接上设置禁用样式和读屏属性。此页演示修改默认链接，日常按行设置显示属性推荐使用同组的配置函数。</li>
                 <li><code>CommandDisplayType</code>（<strong class="example-control-reference" data-example-control="<%= Grid1.ClientID %>"
-                        title="单元格悬停命令">单元格悬停命令</strong>的列）：品名列初始为 <code>Hover</code>，只有悬停本格或聚焦命令时显示图标。</li>
+                        title="单元格悬停命令（渲染函数）">单元格悬停命令（渲染函数）</strong>的列）：品名列初始为 <code>Hover</code>，只有悬停本格或聚焦命令时显示图标。</li>
             </ul>
         </section>
     </template>
