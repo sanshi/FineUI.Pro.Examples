@@ -1038,6 +1038,8 @@
 				</TreeNode>
 				<TreeNode Text="新增行" NavigateUrl="~/grideditor/grideditor_new.aspx">
 				</TreeNode>
+				<TreeNode Text="指定位置新增行" NavigateUrl="~/grideditor/grideditor_add_at_index.aspx" />
+				<TreeNode Text="批量新增行" NavigateUrl="~/grideditor/grideditor_add_rows.aspx" />
 				<TreeNode Text="新增行（定位到某一列）" NavigateUrl="~/grideditor/grideditor_new_editcolumnid.aspx">
 				</TreeNode>
 				<TreeNode Text="新增行（选中新增的行）" NavigateUrl="~/grideditor/grideditor_new_selectrow.aspx">

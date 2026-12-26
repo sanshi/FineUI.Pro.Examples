@@ -1873,6 +1873,22 @@
     <Compile Include="Code\DataSourceUtil.cs" />
     <Compile Include="Code\MonthlyReport.cs" />
     <Compile Include="Code\DirectorySortState.cs" />
+    <Content Include="grideditor\grideditor_add_at_index.aspx" />
+    <Compile Include="grideditor\grideditor_add_at_index.aspx.cs">
+      <DependentUpon>grideditor_add_at_index.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="grideditor\grideditor_add_at_index.aspx.designer.cs">
+      <DependentUpon>grideditor_add_at_index.aspx</DependentUpon>
+    </Compile>
+    <Content Include="grideditor\grideditor_add_rows.aspx" />
+    <Compile Include="grideditor\grideditor_add_rows.aspx.cs">
+      <DependentUpon>grideditor_add_rows.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="grideditor\grideditor_add_rows.aspx.designer.cs">
+      <DependentUpon>grideditor_add_rows.aspx</DependentUpon>
+    </Compile>
     <Content Include="grid\grid_rowcommand_menu.aspx" />
     <Compile Include="grid\grid_rowcommand_menu.aspx.cs">
       <DependentUpon>grid_rowcommand_menu.aspx</DependentUpon>
