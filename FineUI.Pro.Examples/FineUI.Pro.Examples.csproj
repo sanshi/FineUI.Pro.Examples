@@ -1101,7 +1101,6 @@
     <Content Include="res\js\source-code-filter.js" />
     <Content Include="res\css\source-code-viewer.css" />
     <Content Include="res\js\grid.js" />
-    <Content Include="res\js\grid-directory-sort.js" />
     <Content Include="res\js\global-properties.js" />
     <Content Include="res\js\grid-extra.js" />
     <Content Include="res\js\gridcard.js" />

@@ -4,6 +4,7 @@
 <html>
 <head runat="server">
     <title>数据库分页中的本页查找</title>
+    <meta name="sourcefiles" content="~/gridfind/FindStudents.cs" />
 </head>
 <body>
     <form id="form1" runat="server">

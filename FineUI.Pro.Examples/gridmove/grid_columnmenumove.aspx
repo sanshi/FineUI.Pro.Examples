@@ -4,13 +4,13 @@
 <html>
 <head runat="server">
     <title>列排序（表头菜单）</title>
-    <meta name="sourcefiles" content="~/res/js/grid.js" />
+    <meta name="sourcefiles" content="~/res/js/grid.js;~/Code/DataSourceUtil.cs" />
 </head>
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
-        <f:Grid ID="Grid1" runat="server" Title="学生资料" IsFluid="true" DataIDField="Id" EnableColumnMove="true"
-            EnableHeaderMenuMove="true" AllowColumnLocking="true">
+        <f:Grid ID="Grid1" runat="server" Title="学生资料" IsFluid="true" DataIDField="Id" EnableColumnMove="true" EnableHeaderMenuMove="true"
+            AllowColumnLocking="true">
             <Columns>
                 <f:RenderField ColumnID="Name" HeaderText="姓名" DataField="Name" Locked="true" />
                 <f:RenderField ColumnID="Gender" HeaderText="性别" DataField="Gender" RendererFunction="renderGender" />
@@ -28,7 +28,8 @@
             <p>点按学生资料的表头菜单，将一列向左或向右移动一格。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>移动一列</h3>
             <ol>
-                <li>点击<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="学生资料">学生资料</strong>中的入学年份表头，选择向左移动一列。<br />结果：入学年份与左邻的性别交换位置，正文列一起移动。</li>
+                <li>点击<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>'
+                        title="学生资料">学生资料</strong>中的入学年份表头，选择向左移动一列。<br />结果：入学年份与左邻的性别交换位置，正文列一起移动。</li>
                 <li>再次点击入学年份，选择向右移动一列。<br />结果：两列恢复原顺序。</li>
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>查看边界</h3>
@@ -38,8 +39,10 @@
             </ul>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>EnableHeaderMenuMove</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="学生资料">学生资料</strong>）：初始为 <code>true</code>，在表头菜单显示左右移动操作。</li>
-                <li><code>EnableColumnMove</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="学生资料">学生资料</strong>）：初始为 <code>true</code>，启用列换序，供表头菜单和拖动使用。</li>
+                <li><code>EnableHeaderMenuMove</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>'
+                        title="学生资料">学生资料</strong>）：初始为 <code>true</code>，在表头菜单显示左右移动操作。</li>
+                <li><code>EnableColumnMove</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>'
+                        title="学生资料">学生资料</strong>）：初始为 <code>true</code>，启用列换序，供表头菜单和拖动使用。</li>
             </ul>
         </section>
     </template>

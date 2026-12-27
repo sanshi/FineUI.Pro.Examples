@@ -4,6 +4,7 @@
 <html>
 <head runat="server">
     <title>行拖拽（单元格编辑）</title>
+    <meta name="sourcefiles" content="~/res/js/grid.js;~/Code/DataSourceUtil.cs" />
 </head>
 <body>
     <form id="form1" runat="server">
@@ -33,11 +34,13 @@
         <f:Button ID="btnSaveToDB" runat="server" Text="保存数据" CssClass="marginr" ClickHandler="onSaveToDBClick" />
         <f:Button ID="btnRefresh" runat="server" Text="刷新本页面（请先点击保存按钮）" ClickHandler="onRefreshClick" />
 
-        <p id="rowSortResult" aria-live="polite"></p>
+        <br />
+        <f:Label ID="labResult" runat="server" />
     </form>
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <script>
         const Grid1ClientID = '<%= Grid1.ClientID %>';
+        const labResultClientID = '<%= labResult.ClientID %>';
 
         function readStudentRows(grid) {
             // 按业务主键合并已修改的姓名和原始姓名，再按当前行顺序提交，单独拖动也能保存。
@@ -51,7 +54,7 @@
         function onRowOrderChanged(event) {
             const rowIds = this.data.map(row => row.id);
             const modifiedCount = this.getModifiedData().length;
-            document.getElementById('rowSortResult').textContent = '当前顺序：' + rowIds.join('、') + '，已修改 ' + modifiedCount + ' 行。';
+            F(labResultClientID).setText('当前顺序：' + rowIds.join('、') + '，已修改 ' + modifiedCount + ' 行。');
         }
 
         function onSaveToDBClick(event) {

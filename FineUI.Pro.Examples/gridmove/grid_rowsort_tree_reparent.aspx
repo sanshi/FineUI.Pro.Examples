@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html>
 <head runat="server">
-    <meta name="sourcefiles" content="~/res/js/grid-directory-sort.js;~/Code/DirectorySortState.cs" />
+    <meta name="sourcefiles" content="~/Code/DirectorySortState.cs;~/Code/DataSourceUtil.cs" />
     <title>行拖拽（树表格，跨父节点）</title>
 </head>
 <body>
@@ -26,28 +26,45 @@
         <br />
         <f:Button ID="btnSaveDirectory" runat="server" Text="保存目录" CssClass="marginr" ClickHandler="onSaveDirectoryClick" />
         <f:Button ID="btnRefresh" runat="server" Text="刷新目录" ClickHandler="onRefreshDirectoryClick" />
-        <p id="rowSortResult" aria-live="polite">等待调整目录顺序。</p>
+        <br />
+        <f:Label ID="labResult" runat="server" Text="等待调整目录顺序。" />
     </form>
 
-    <script src="<%= PageContext.ResolveUrl("~/res/js/grid-directory-sort.js") %>"></script>
     <script>
         const Grid1ClientID = '<%= Grid1.ClientID %>';
+        const labResultClientID = '<%= labResult.ClientID %>';
+
+        function prepareDirectoryRow(row) {
+            // 目录一次加载完成，空数组表示没有子项。让空文件夹也按目录显示。
+            if (row.values.Type === '文件夹') {
+                row.leaf = false;
+                row.children = [];
+            }
+        }
 
         function onTreeRowMoved(event, sourceId, targetId, position, oldParentId, newParentId) {
             const source = this.getCellValue(sourceId, 'Name');
             const oldParent = oldParentId === null ? '根目录' : this.getCellValue(oldParentId, 'Name');
             const newParent = newParentId === null ? '根目录' : this.getCellValue(newParentId, 'Name');
-            const result = document.getElementById('rowSortResult');
+            const result = F(labResultClientID);
             if (oldParentId === newParentId) {
-                result.textContent = source + ' 已在 ' + newParent + ' 内调整顺序。';
+                result.setText(source + ' 已在 ' + newParent + ' 内调整顺序。');
             } else {
-                result.textContent = source + ' 已从 ' + oldParent + ' 移到 ' + newParent + '。';
+                result.setText(source + ' 已从 ' + oldParent + ' 移到 ' + newParent + '。');
             }
         }
 
         function onSaveDirectoryClick(event) {
+            // 按移动后的顺序遍历整棵树，包括已折叠目录的子项。保存行 ID 和父 ID，刷新时即可恢复层级和顺序。
+            const rows = [];
+            F(Grid1ClientID).forEachRow(function(row, path, index, siblings, parent) {
+                rows.push({
+                    id: String(row.id),
+                    parentId: parent ? String(parent.id) : null
+                });
+            });
             F.customEvent('SaveDirectory', {
-                rows: readDirectoryOrder(F(Grid1ClientID))
+                rows
             });
         }
 

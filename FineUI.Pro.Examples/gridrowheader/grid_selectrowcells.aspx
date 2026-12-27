@@ -9,9 +9,9 @@
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
-        <f:Grid ID="Grid1" runat="server" Title="订单交接" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            EnableRowHeader="true" EnableRowSelection="false" RowHeaderWidth="64" EnableColumnLines="true" EnableCellSelection="true" CellSelectionMode="Range" EnableCellCopy="true" AllowPaging="true" PageSize="8"
- ShowSelectionMessage="true">
+        <f:Grid ID="Grid1" runat="server" Title="订单交接" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableRowHeader="true"
+            EnableRowSelection="false" RowHeaderWidth="64" EnableColumnLines="true" EnableCellSelection="true" CellSelectionMode="Range" EnableCellCopy="true"
+            AllowPaging="true" PageSize="8" ShowSelectionMessage="true">
 
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
@@ -24,29 +24,39 @@
         <br />
         <f:TextArea ID="txaCopyResult" runat="server" Label="粘贴结果" LabelAlign="Top" Width="530px" Height="145px" />
     </form>
-    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <template id="example-description">
         <section aria-label="页面描述">
             <p>通过表格行头选中一笔订单的全部业务字段，也可以从左上角选中本页订单。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>复制一整笔订单</h3>
             <ol>
-                <li>单击<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单交接">订单交接</strong>的行号 <code>2</code>。<br />结果：选区从编号延伸到状态，一共五格；编号列保留前导零。</li>
-                <li>在第二行的业务格上右击，选择<strong>复制选区</strong>，再到<strong class="example-control-reference" data-example-control='<%= txaCopyResult.ClientID %>' title="粘贴结果">粘贴结果</strong>按 Ctrl+V（macOS 使用 ⌘V）。<br />结果：文本框依次得到 <code>00118</code>、<code>3</code>、<code>苏州仓</code>、<code>等待复核</code>、<code>待复核</code>。五个字段以制表符分隔，行号不进入交接资料。</li>
+                <li>单击<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单交接">订单交接</strong>的行号
+                    <code>2</code>。<br />结果：选区从编号延伸到状态，一共五格；编号列保留前导零。
+                </li>
+                <li>在第二行的业务格上右击，选择<strong>复制选区</strong>，再到<strong class="example-control-reference" data-example-control='<%= txaCopyResult.ClientID %>'
+                        title="粘贴结果">粘贴结果</strong>按 Ctrl+V（macOS 使用 ⌘V）。<br />结果：文本框依次得到
+                    <code>00118</code>、<code>3</code>、<code>苏州仓</code>、<code>等待复核</code>、<code>待复核</code>。五个字段以制表符分隔，行号不进入交接资料。
+                </li>
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-check" aria-hidden="true"></i>选中本页订单</h3>
             <ol>
-                <li>单击<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单交接">订单交接</strong>左上角的空白表头格。<br />结果：底部显示已选择 40 个单元格，覆盖本页 8 笔订单的 5 个业务字段。</li>
+                <li>单击<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>'
+                        title="订单交接">订单交接</strong>左上角的空白表头格。<br />结果：底部显示已选择 40 个单元格，覆盖本页 8 笔订单的 5 个业务字段。</li>
                 <li>单击分页栏的下一页，再右击左上角并选择<strong>复制（含表头）</strong>。<br />结果：剪贴板包含表头与第二页 00209 至 00216 的八笔订单，可以粘贴到本页文本框核对。</li>
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>EnableRowHeader</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单交接">订单交接</strong>）：初始为 <code>true</code>，在表格最左侧固定显示行号。</li>
-                <li><code>RowHeaderWidth</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单交接">订单交接</strong>）：初始为 <code>64</code>，将行头设为 64 像素。</li>
-                <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单交接">订单交接</strong>）：初始为 <code>Range</code>，点行号选中这笔订单的全部可见业务列。</li>
-                <li><code>EnableRowSelection</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单交接">订单交接</strong>）：初始为 <code>false</code>，
+                <li><code>EnableRowHeader</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>'
+                        title="订单交接">订单交接</strong>）：初始为 <code>true</code>，在表格最左侧固定显示行号。</li>
+                <li><code>RowHeaderWidth</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>'
+                        title="订单交接">订单交接</strong>）：初始为 <code>64</code>，将行头设为 64 像素。</li>
+                <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>'
+                        title="订单交接">订单交接</strong>）：初始为 <code>Range</code>，点行号选中这笔订单的全部可见业务列。</li>
+                <li><code>EnableRowSelection</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>'
+                        title="订单交接">订单交接</strong>）：初始为 <code>false</code>，
                     关闭记录选择，单击正文只选中单元格。
                 </li>
-                <li><code>EnableCellCopy</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单交接">订单交接</strong>）：初始为 <code>true</code>，允许从正文菜单复制整行业务数据。</li>
+                <li><code>EnableCellCopy</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>'
+                        title="订单交接">订单交接</strong>）：初始为 <code>true</code>，允许从正文菜单复制整行业务数据。</li>
             </ul>
         </section>
     </template>

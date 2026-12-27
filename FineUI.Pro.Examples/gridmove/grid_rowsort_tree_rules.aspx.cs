@@ -28,7 +28,7 @@ namespace FineUI.Pro.Examples.grid
             {
                 var rows = e.EventArgumentsAsJObject?["rows"] as Newtonsoft.Json.Linq.JArray;
                 bool saved = DirectorySortState.TrySave(Session, DirectorySortMode.ProtectCommon, rows);
-                PageContext.RegisterStartupScript(saved ? "completeDirectorySave(true);" : "completeDirectorySave(false);");
+                labResult.Text = saved ? "目录已保存。" : "保存失败，请刷新目录后重试。";
             }
         }
     }

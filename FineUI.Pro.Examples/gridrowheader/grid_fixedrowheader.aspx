@@ -9,9 +9,8 @@
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
-        <f:Grid ID="Grid1" runat="server" Title="订单浏览" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            EnableRowHeader="true" EnableRowSelection="false" EnableColumnLines="true"
-            EnableCellSelection="true" CellSelectionMode="Range">
+        <f:Grid ID="Grid1" runat="server" Title="订单浏览" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableRowHeader="true"
+            EnableRowSelection="false" EnableColumnLines="true" EnableCellSelection="true" CellSelectionMode="Range">
 
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="195px" />
@@ -26,19 +25,22 @@
             </Columns>
         </f:Grid>
     </form>
-    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <template id="example-description">
         <section aria-label="页面描述">
             <p>浏览宽订单表时，用固定在左侧的行号对照交接备注。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>横向查看订单备注</h3>
             <ol>
-                <li>在<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单浏览">订单浏览</strong>中找到左侧行号 <code>2</code>，将表格底部的横向滚动条拖到最右端。若当前已能显示所有列，先缩窄浏览器窗口。<br />结果：编号列移出左侧，行号仍固定在原处，可与本行的备注“等待复核”对照。</li>
+                <li>在<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单浏览">订单浏览</strong>中找到左侧行号
+                    <code>2</code>，将表格底部的横向滚动条拖到最右端。若当前已能显示所有列，先缩窄浏览器窗口。<br />结果：编号列移出左侧，行号仍固定在原处，可与本行的备注“等待复核”对照。
+                </li>
                 <li>点击第二行的备注<strong>等待复核</strong>。<br />结果：仅当前单元格进入选区，固定在左侧的行号 2 和备注列头同时高亮。当前使用连续选区，默认显示这两处高亮。</li>
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>EnableRowHeader</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单浏览">订单浏览</strong>）：初始为 <code>true</code>，表格自动生成固定在左侧的行号。</li>
-                <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="订单浏览">订单浏览</strong>）：初始为 <code>Range</code>，可以在横向滚动后选择单元格。</li>
+                <li><code>EnableRowHeader</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>'
+                        title="订单浏览">订单浏览</strong>）：初始为 <code>true</code>，表格自动生成固定在左侧的行号。</li>
+                <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>'
+                        title="订单浏览">订单浏览</strong>）：初始为 <code>Range</code>，可以在横向滚动后选择单元格。</li>
             </ul>
         </section>
     </template>

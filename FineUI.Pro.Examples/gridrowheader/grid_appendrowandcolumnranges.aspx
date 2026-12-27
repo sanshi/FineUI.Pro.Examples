@@ -9,9 +9,8 @@
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
-        <f:Grid ID="Grid1" runat="server" Title="待复核订单" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-            EnableCellSelection="true" CellSelectionMode="Multiple"
-            EnableRowHeader="true" EnableRowSelection="false" EnableColumnLines="true" ShowSelectionMessage="true">
+        <f:Grid ID="Grid1" runat="server" Title="待复核订单" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableCellSelection="true"
+            CellSelectionMode="Multiple" EnableRowHeader="true" EnableRowSelection="false" EnableColumnLines="true" ShowSelectionMessage="true">
 
             <Columns>
                 <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105px" />
@@ -23,13 +22,13 @@
             </Columns>
         </f:Grid>
     </form>
-    <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <template id="example-description">
         <section aria-label="页面描述">
             <p>核对订单时，可按行号和列头空白处追加或移除整行、整列的单元格。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-list" aria-hidden="true"></i>追加或移除不相邻的行</h3>
             <ol>
-                <li>在<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="待复核订单">待复核订单</strong>中点击行号 <code>2</code>，再按住 Ctrl（macOS 使用 ⌘）点击行号 <code>4</code>。<br />结果：第 2 行和第 4 行各选中六格，第 3 行保持原样。</li>
+                <li>在<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="待复核订单">待复核订单</strong>中点击行号 <code>2</code>，再按住
+                    Ctrl（macOS 使用 ⌘）点击行号 <code>4</code>。<br />结果：第 2 行和第 4 行各选中六格，第 3 行保持原样。</li>
                 <li>按住相同按键再次点击行号 <code>2</code>。<br />结果：第 2 行的六格移除，第 4 行保持选中。</li>
                 <li>再次按住 Ctrl（macOS 使用 ⌘）点击行号 <code>2</code>。<br />结果：第 2 行再次加入选区。</li>
             </ol>
@@ -51,8 +50,10 @@
             </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="待复核订单">待复核订单</strong>）：初始为 <code>Multiple</code>，按 Ctrl 或 ⌘ 点击行号或业务列头的空白处可追加整行或整列，再次点击完整入选的行号或列头空白可移除相应单元格。</li>
-                <li><code>EnableRowHeader</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>' title="待复核订单">待复核订单</strong>）：初始为 <code>true</code>，通过固定行号选择本行的单元格。</li>
+                <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>'
+                        title="待复核订单">待复核订单</strong>）：初始为 <code>Multiple</code>，按 Ctrl 或 ⌘ 点击行号或业务列头的空白处可追加整行或整列，再次点击完整入选的行号或列头空白可移除相应单元格。</li>
+                <li><code>EnableRowHeader</code>（<strong class="example-control-reference" data-example-control='<%= Grid1.ClientID %>'
+                        title="待复核订单">待复核订单</strong>）：初始为 <code>true</code>，通过固定行号选择本行的单元格。</li>
             </ul>
         </section>
     </template>

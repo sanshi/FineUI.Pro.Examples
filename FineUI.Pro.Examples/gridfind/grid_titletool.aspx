@@ -4,7 +4,7 @@
 <html>
 <head runat="server">
     <title>标题栏中的本页查找</title>
-    <meta name="sourcefiles" content="~/res/js/grid.js" />
+    <meta name="sourcefiles" content="~/res/js/grid.js;~/Code/DataSourceUtil.cs" />
 </head>
 <body>
     <form id="form1" runat="server">

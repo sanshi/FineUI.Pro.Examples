@@ -4,13 +4,12 @@
 <html>
 <head runat="server">
     <title>工具栏中的本页查找</title>
-    <meta name="sourcefiles" content="~/res/js/grid.js" />
+    <meta name="sourcefiles" content="~/res/js/grid.js;~/Code/DataSourceUtil.cs" />
 </head>
 <body>
     <form id="form1" runat="server">
         <f:PageManager ID="PageManager1" runat="server" />
-        <f:Grid ID="Grid1" runat="server" Title="学生资料" IsFluid="true" DataIDField="Id" EnableCheckBoxSelect="true"
-            EnableColumnMove="true">
+        <f:Grid ID="Grid1" runat="server" Title="学生资料" IsFluid="true" DataIDField="Id" EnableCheckBoxSelect="true" EnableColumnMove="true">
             <Columns>
                 <f:RenderField ColumnID="Name" HeaderText="姓名" DataField="Name" />
                 <f:RenderField ColumnID="Gender" HeaderText="性别" DataField="Gender" RendererFunction="renderGender" />
@@ -32,18 +31,22 @@
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <template id="example-description">
         <section aria-label="页面描述">
-        <p>在学生资料表顶部查找专业名称，并在保留勾选的同时定位相邻匹配。</p>
-        <h3><i class="f-icon f-iconfont f-iconfont-text-search" aria-hidden="true"></i>查找并逐处核对</h3>
-        <ol>
-            <li>勾选陈飞，在<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("GridFindBox1").ClientID %>' title="在本页查找">在本页查找</strong>中输入 <code>化学</code>。<br />结果：三处匹配依次属于陈飞、董婷婷、刘国。</li>
-            <li>点击下一处，计数变为 <code>2 / 3</code>，董婷婷的专业中突出显示化学，陈飞仍被勾选。 焦点返回查找输入框，按 Shift+Enter 返回上一处。</li>
-            <li>在查找框按 Esc 清空查找，计数和高亮随之消失。</li>
-        </ol>
-        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
-        <ul class="example-description-properties">
-            <li><code>EnableCheckBoxSelect</code>（<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>' title="学生资料">学生资料</strong>）：初始为 <code>true</code>，显示行复选框，切换查找结果时保留已勾选的行。</li>
-        </ul>
-    </section>
+            <p>在学生资料表顶部查找专业名称，并在保留勾选的同时定位相邻匹配。</p>
+            <h3><i class="f-icon f-iconfont f-iconfont-text-search" aria-hidden="true"></i>查找并逐处核对</h3>
+            <ol>
+                <li>勾选陈飞，在<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("GridFindBox1").ClientID %>'
+                        title="在本页查找">在本页查找</strong>中输入 <code>化学</code>。<br />结果：三处匹配依次属于陈飞、董婷婷、刘国。</li>
+                <li>点击下一处，计数变为 <code>2 / 3</code>，董婷婷的专业中突出显示化学，陈飞仍被勾选。 焦点返回查找输入框，按 Shift+Enter 返回上一处。</li>
+                <li>在查找框按 Esc 清空查找，计数和高亮随之消失。</li>
+            </ol>
+            <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+            <ul class="example-description-properties">
+                <li><code>EnableCheckBoxSelect</code>（<strong class="example-control-reference"
+                        data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>' title="学生资料">学生资料</strong>）：初始为
+                    <code>true</code>，显示行复选框，切换查找结果时保留已勾选的行。
+                </li>
+            </ul>
+        </section>
     </template>
 </body>
 </html>

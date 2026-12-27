@@ -9,5 +9,6 @@ namespace FineUI.Pro.Examples.grid
         protected global::FineUI.Pro.TextBox tbxName;
         protected global::FineUI.Pro.Button btnSaveToDB;
         protected global::FineUI.Pro.Button btnRefresh;
+        protected global::FineUI.Pro.Label labResult;
     }
 }
