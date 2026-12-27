@@ -508,6 +508,7 @@
     <Content Include="grid\grid_summary_client_argument.aspx" />
     <Content Include="grid\grid_summary_currentpage_renderer.aspx" />
     <Content Include="grid\grid_summary_renderer.aspx" />
+    <Content Include="grid\grid_summary_empty_values.aspx" />
     <Content Include="grid\grid_summary_multiline_client.aspx" />
     <Content Include="grid\grid_summary_client.aspx" />
     <Content Include="grid\grid_tooltip_cellattrs.aspx" />
@@ -5133,9 +5134,16 @@
     <Compile Include="grid\grid_summary_renderer.aspx.designer.cs">
       <DependentUpon>grid_summary_renderer.aspx</DependentUpon>
     </Compile>
+    <Compile Include="grid\grid_summary_empty_values.aspx.cs">
+      <DependentUpon>grid_summary_empty_values.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="grid\grid_summary_multiline_client.aspx.cs">
       <DependentUpon>grid_summary_multiline_client.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="grid\grid_summary_empty_values.aspx.designer.cs">
+      <DependentUpon>grid_summary_empty_values.aspx</DependentUpon>
     </Compile>
     <Compile Include="grid\grid_summary_multiline_client.aspx.designer.cs">
       <DependentUpon>grid_summary_multiline_client.aspx</DependentUpon>
