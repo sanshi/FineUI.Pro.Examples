@@ -24,9 +24,14 @@
                 </f:RenderField>
             </Columns>
         </f:Grid>
-        <p id="result" aria-live="polite"></p>
+        <br />
+        <div role="status" aria-live="polite">
+            <f:Label ID="labResult" EncodeText="true" runat="server" />
+        </div>
     </form>
     <script>
+        const labResultClientID = '<%= labResult.ClientID %>';
+
         function renderOrder(html, params, command) {
             const link = F.createElementFromHtml(html);
             const code = params.rowData.values.Code;
@@ -39,7 +44,7 @@
         }
 
         function onGrid1RowCommand(event, rowId) {
-            document.getElementById('result').textContent = '查看订单 ' + rowId;
+            F(labResultClientID).setText('查看订单 ' + rowId);
         }
 
     </script>

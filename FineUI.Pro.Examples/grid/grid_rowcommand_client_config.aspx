@@ -22,9 +22,14 @@
                 </f:RenderField>
             </Columns>
         </f:Grid>
-        <p id="result" aria-live="polite"></p>
+        <br />
+        <div role="status" aria-live="polite">
+            <f:Label ID="labResult" EncodeText="true" runat="server" />
+        </div>
     </form>
     <script>
+        const labResultClientID = '<%= labResult.ClientID %>';
+
         function configureEditAction(params) {
             return {
                 tooltip: '编辑' + params.rowData.values.Name
@@ -32,7 +37,7 @@
         }
 
         function onGrid1RowCommand(event, rowId) {
-            document.getElementById('result').textContent = '编辑 ' + rowId;
+            F(labResultClientID).setText('编辑 ' + rowId);
         }
 
     </script>

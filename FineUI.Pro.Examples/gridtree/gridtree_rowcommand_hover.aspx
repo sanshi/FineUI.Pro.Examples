@@ -31,15 +31,20 @@
                 <f:RenderField ColumnID="Remark" DataField="Remark" HeaderText="备注" Width="620" />
             </Columns>
         </f:Grid>
-        <p id="result" aria-live="polite"></p>
+        <br />
+        <div role="status" aria-live="polite">
+            <f:Label ID="labResult" EncodeText="true" runat="server" />
+        </div>
     </form>
     <script>
+        const labResultClientID = '<%= labResult.ClientID %>';
+
         function onGrid1RowCommand(event, rowId, rowIndex, columnId, commandName) {
             const grid = this;
             const row = grid.getRowData(rowId).values;
-            const result = document.getElementById('result');
+            const result = F(labResultClientID);
             if (commandName === 'details') {
-                result.textContent = rowId + ' · ' + row.Name;
+                result.setText(rowId + ' · ' + row.Name);
             }
             if (commandName === 'addRemark') {
                 F.prompt({
@@ -50,7 +55,7 @@
                         grid.updateCellValue(rowId, {
                             Remark: value
                         });
-                        result.textContent = rowId + ' · ' + value;
+                        result.setText(rowId + ' · ' + value);
                     }
                 });
             }

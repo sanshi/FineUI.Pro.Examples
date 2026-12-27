@@ -40,9 +40,14 @@
                 </f:RenderField>
             </Columns>
         </f:Grid>
-        <p id="result" aria-live="polite"></p>
+        <br />
+        <div role="status" aria-live="polite">
+            <f:Label ID="labResult" EncodeText="true" runat="server" />
+        </div>
     </form>
     <script>
+        const labResultClientID = '<%= labResult.ClientID %>';
+
         // 按本行的复核状态调整链接，保留框架生成的命令名称和键盘入口。
         function configureDelete(params) {
             const review = params.rowData.values.Review;
@@ -61,15 +66,15 @@
         function onGrid1RowCommand(event, rowId, rowIndex, columnId, commandName) {
             const grid = this;
             const row = grid.getRowData(rowId).values;
-            const result = document.getElementById('result');
+            const result = F(labResultClientID);
             if (commandName === 'edit') {
                 grid.startEdit(rowId, 'Name');
-                result.textContent = '编辑 ' + rowId + ' · ' + row.Name;
+                result.setText('编辑 ' + rowId + ' · ' + row.Name);
             }
             if (commandName === 'delete') {
                 // 确认通过后才会进入这里，本页仅移除浏览器中的演示记录。
                 grid.deleteRow(rowId, true);
-                result.textContent = '已删除 ' + rowId + ' · ' + row.Name;
+                result.setText('已删除 ' + rowId + ' · ' + row.Name);
             }
         }
 

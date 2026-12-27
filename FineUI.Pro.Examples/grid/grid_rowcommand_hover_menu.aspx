@@ -33,23 +33,28 @@
                 <f:RenderField ColumnID="Remark" DataField="Remark" HeaderText="备注" Width="180" />
             </Columns>
         </f:Grid>
-        <p id="result" aria-live="polite"></p>
+        <br />
+        <div role="status" aria-live="polite">
+            <f:Label ID="labResult" EncodeText="true" runat="server" />
+        </div>
     </form>
     <script>
+        const labResultClientID = '<%= labResult.ClientID %>';
+
         function onGrid1RowCommand(event, rowId, rowIndex, columnId, commandName) {
             const grid = this;
             const row = grid.getRowData(rowId).values;
-            const result = document.getElementById('result');
+            const result = F(labResultClientID);
             if (commandName === 'delete') {
                 // 确认通过后才会进入这里，本页仅移除浏览器中的演示记录。
                 grid.deleteRow(rowId, true);
-                result.textContent = '已删除 ' + rowId + ' · ' + row.Name;
+                result.setText('已删除 ' + rowId + ' · ' + row.Name);
             }
             if (commandName === 'markReview') {
                 grid.updateCellValue(rowId, {
                     Review: '已复核'
                 });
-                result.textContent = rowId + ' · 已复核';
+                result.setText(rowId + ' · 已复核');
             }
             if (commandName === 'addRemark') {
                 F.prompt({
@@ -60,7 +65,7 @@
                         grid.updateCellValue(rowId, {
                             Remark: value
                         });
-                        result.textContent = rowId + ' · ' + value;
+                        result.setText(rowId + ' · ' + value);
                     }
                 });
             }

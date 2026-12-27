@@ -40,9 +40,14 @@
                 </f:RenderField>
             </Columns>
         </f:Grid>
-        <p id="result" aria-live="polite"></p>
+        <br />
+        <div role="status" aria-live="polite">
+            <f:Label ID="labResult" EncodeText="true" runat="server" />
+        </div>
     </form>
     <script>
+        const labResultClientID = '<%= labResult.ClientID %>';
+
         function renderSummary(value, params) {
             const row = params.rowData.values;
             return row.Spec ? F.htmlEncode(row.Spec + ' / ' + row.Unit) : '';
@@ -55,12 +60,12 @@
         function onGrid1RowCommand(event, rowId, rowIndex, columnId, commandName) {
             const grid = this;
             const row = grid.getRowData(rowId).values;
-            const result = document.getElementById('result');
+            const result = F(labResultClientID);
             if (commandName === 'details') {
-                result.textContent = rowId + ' · ' + row.Name;
+                result.setText(rowId + ' · ' + row.Name);
             }
             if (commandName === 'stock') {
-                result.textContent = rowId + ' · 库存 ' + row.Quantity;
+                result.setText(rowId + ' · 库存 ' + row.Quantity);
             }
             if (commandName === 'addRemark') {
                 F.prompt({
@@ -71,7 +76,7 @@
                         grid.updateCellValue(rowId, {
                             Remark: value
                         });
-                        result.textContent = rowId + ' · ' + value;
+                        result.setText(rowId + ' · ' + value);
                     }
                 });
             }

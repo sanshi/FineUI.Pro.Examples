@@ -19,9 +19,14 @@
                 </f:RenderField>
             </Columns>
         </f:Grid>
-        <p id="result" aria-live="polite"></p>
+        <br />
+        <div role="status" aria-live="polite">
+            <f:Label ID="labResult" EncodeText="true" runat="server" />
+        </div>
     </form>
     <script>
+        const labResultClientID = '<%= labResult.ClientID %>';
+
         function renderEditAction(html, params) {
             const link = F.createElementFromHtml(html);
             // 页面单独处理这个链接的点击，移除框架的命令标记，避免同时触发行命令。
@@ -38,7 +43,7 @@
                 const link = event.target.closest('a.edit-product');
                 if (link) {
                     event.preventDefault();
-                    document.getElementById('result').textContent = '编辑 ' + link.dataset.rowId;
+                    F(labResultClientID).setText('编辑 ' + link.dataset.rowId);
                 }
             });
         });

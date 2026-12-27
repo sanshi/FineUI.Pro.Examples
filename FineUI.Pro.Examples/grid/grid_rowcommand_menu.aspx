@@ -33,23 +33,28 @@
                 </f:RenderField>
             </Columns>
         </f:Grid>
-        <p id="result" aria-live="polite"></p>
+        <br />
+        <div role="status" aria-live="polite">
+            <f:Label ID="labResult" EncodeText="true" runat="server" />
+        </div>
     </form>
     <script>
+        const labResultClientID = '<%= labResult.ClientID %>';
+
         function onGrid1RowCommand(event, rowId, rowIndex, columnId, commandName, commandArgument) {
             const grid = this;
             const row = grid.getRowData(rowId).values;
-            const result = document.getElementById('result');
+            const result = F(labResultClientID);
             // 只有末级命令触发事件，单击“标记”展开菜单时不会改动数据。
             if (commandName === 'details') {
-                result.textContent = rowId + ' · ' + row.Name;
+                result.setText(rowId + ' · ' + row.Name);
                 return;
             }
             const flag = commandArgument === 'high' ? '重点' : '';
             grid.updateCellValue(rowId, {
                 Flag: flag
             });
-            result.textContent = rowId + ' · ' + (commandArgument || '取消重点');
+            result.setText(rowId + ' · ' + (commandArgument || '取消重点'));
         }
 
     </script>

@@ -8,5 +8,6 @@ namespace FineUI.Pro.Examples.grid
         protected global::FineUI.Pro.Grid Grid1;
         protected global::FineUI.Pro.TextBox tbxName;
         protected global::FineUI.Pro.TextBox tbxQuantity;
+        protected global::FineUI.Pro.Label labResult;
     }
 }
