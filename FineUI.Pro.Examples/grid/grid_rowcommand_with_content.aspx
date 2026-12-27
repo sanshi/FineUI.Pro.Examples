@@ -41,9 +41,7 @@
             </Columns>
         </f:Grid>
         <br />
-        <div role="status" aria-live="polite">
-            <f:Label ID="labResult" EncodeText="true" runat="server" />
-        </div>
+        <f:Label ID="labResult" runat="server" />
     </form>
     <script>
         const labResultClientID = '<%= labResult.ClientID %>';
