@@ -8,5 +8,6 @@ namespace FineUI.Pro.Examples.grid
         protected global::FineUI.Pro.Grid Grid1;
         protected global::FineUI.Pro.Button btnSaveToDB;
         protected global::FineUI.Pro.Button btnRefresh;
+        protected global::FineUI.Pro.Label labRowOrder;
     }
 }

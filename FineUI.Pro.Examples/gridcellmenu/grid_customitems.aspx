@@ -31,7 +31,7 @@
             </Columns>
         </f:Grid>
         <br />
-        <f:Label ID="labDetails" runat="server" EncodeText="true" Text="订单详情：请从订单的右键菜单查看详情。" />
+        <f:Label ID="labDetails" runat="server" Text="订单详情：请从订单的右键菜单查看详情。" />
     </form>
     <script>
         const labDetailsClientID = '<%= labDetails.ClientID %>';
@@ -44,7 +44,7 @@
                     // 复制仍按整块选区处理，订单详情取实际右击的行，例如框两行后在第二行右击。
                     const code = grid.getCellValue(context.rowId, 'Code');
                     const warehouse = grid.getCellValue(context.rowId, 'Warehouse');
-                    F(labDetailsClientID).setValue('订单详情：' + code + '，仓库：' + warehouse + '。');
+                    F(labDetailsClientID).setText('订单详情：' + code + '，仓库：' + warehouse + '。');
                 }
             };
 

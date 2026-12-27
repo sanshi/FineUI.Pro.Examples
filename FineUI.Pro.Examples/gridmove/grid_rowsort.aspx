@@ -26,16 +26,17 @@
         <br />
         <f:Button ID="btnSaveToDB" runat="server" Text="保存数据" CssClass="marginr" ClickHandler="onSaveToDBClick" />
         <f:Button ID="btnRefresh" runat="server" Text="刷新本页面（请先点击保存按钮）" ClickHandler="onRefreshClick" />
-
-        <p id="rowSortResult" aria-live="polite"></p>
+        <br />
+        <f:Label ID="labRowOrder" runat="server" />
     </form>
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <script>
         const Grid1ClientID = '<%= Grid1.ClientID %>';
+        const labRowOrderClientID = '<%= labRowOrder.ClientID %>';
 
         function onRowOrderChanged(event) {
             const rowIds = this.data.map(row => row.id);
-            document.getElementById('rowSortResult').textContent = '当前顺序：' + rowIds.join('、');
+            F(labRowOrderClientID).setText('当前顺序：' + rowIds.join('、'));
         }
 
         function onSaveToDBClick(event) {

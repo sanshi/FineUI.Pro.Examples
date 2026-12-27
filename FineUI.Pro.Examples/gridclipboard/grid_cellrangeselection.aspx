@@ -23,9 +23,7 @@
             </Listeners>
         </f:Grid>
         <br />
-        <div role="status">
-            <f:Label ID="labResult" Text="尚未选择单元格。" EncodeText="true" runat="server" />
-        </div>
+        <f:Label ID="labResult" Text="尚未选择单元格。" runat="server" />
     </form>
     <script>
         const labResultClientID = '<%= labResult.ClientID %>';
