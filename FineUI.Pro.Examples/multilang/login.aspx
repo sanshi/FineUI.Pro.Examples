@@ -7,7 +7,7 @@
 </head>
 <body>
     <form id="form1" runat="server">
-        <f:PageManager ID="PageManager1" runat="server" EncodeText="true" />
+        <f:PageManager ID="PageManager1" runat="server" />
         <div>
             <%= GetLocalResourceObject("Notice") %>
         </div>

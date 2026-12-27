@@ -15,8 +15,7 @@
             EnableCheckBoxSelect="true" DataKeyNames="Id,Name,TreeLevel" OnRowDataBound="Grid1_RowDataBound">
             <Columns>
                 <f:RowNumberField />
-                <f:RenderField DataField="Name" DataSimulateTreeLevelField="TreeLevel" EncodeText="true" HeaderText="地区" ExpandUnusedSpace="true"
-                    MinWidth="150px" />
+                <f:RenderField DataField="Name" DataSimulateTreeLevelField="TreeLevel" HeaderText="地区" ExpandUnusedSpace="true" MinWidth="150px" />
                 <f:GroupField HeaderTextAlign="Center" HeaderText="这是多表头">
                     <Columns>
                         <f:RenderField ColumnID="Group" HeaderText="分组" DataField="Group" RendererFunction="renderGroup" />
