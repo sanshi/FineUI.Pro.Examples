@@ -17,20 +17,16 @@
                         <f:Trigger Name="Add" IconFont="_Plus" ToolTip="新增" ClickHandler="onTriggerClick" />
                         <f:Trigger Name="Details" IconFont="_Info" ToolTip="详情" ClickHandler="onTriggerClick" />
                     </Triggers>
+                    <Listeners>
+                        <f:Listener Event="input" Handler="updateLength" />
+                        <f:Listener Event="cleariconclick" Handler="updateLength" />
+                    </Listeners>
                 </f:TextBox>
             </Items>
         </f:SimpleForm>
     </form>
     <script>
-        const tbxCustomerClientID = '<%= tbxCustomer.ClientID %>';
-
-        F.ready(function() {
-            const field = F(tbxCustomerClientID);
-            field.on('input', updateLength);
-            field.on('cleariconclick', updateLength);
-        });
-
-        function updateLength() {
+        function updateLength(event) {
             this.getTrigger('Count').setText(Array.from(this.getValue() || '').length + ' 字');
         }
 
