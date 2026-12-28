@@ -48,12 +48,9 @@
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <script>
         function renderActions1(value, params) {
-            const editIcon = F.htmlEncode(F.resolveUrl('/res/icon/pencil.png'));
-            const deleteIcon = F.htmlEncode(F.resolveUrl('/res/icon/delete.png'));
-
             return `<span>
-                <a class="action editit" href="#"><img class="f-grid-imagefield" src="${editIcon}"></a>
-                <a class="action deleteit" href="#"><img class="f-grid-imagefield" src="${deleteIcon}"></a>
+                <a class="action editit" href="#"><img class="f-grid-imagefield" src="<%= PageContext.ResolveUrl("~/res/icon/pencil.png") %>"></a>
+                <a class="action deleteit" href="#"><img class="f-grid-imagefield" src="<%= PageContext.ResolveUrl("~/res/icon/delete.png") %>"></a>
                 <div class="action btncontainer"></div>
             </span>`;
         }

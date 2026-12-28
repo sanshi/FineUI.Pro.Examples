@@ -37,8 +37,7 @@
     <script src="<%= PageContext.ResolveUrl("~/res/js/grid.js") %>"></script>
     <script>
         function renderActions(value, params) {
-            const icon = F.htmlEncode(F.resolveUrl('/res/icon/pencil.png'));
-            return `<a class="action editit" href="#"><img class="f-grid-imagefield" src="${icon}"></a>`;
+            return `<a class="action editit" href="#"><img class="f-grid-imagefield" src="<%= PageContext.ResolveUrl("~/res/icon/pencil.png") %>"></a>`;
         }
 
 
