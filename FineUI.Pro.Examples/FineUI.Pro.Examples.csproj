@@ -11714,6 +11714,7 @@
     <Compile Include="autocolumn\grid_responsive.aspx.cs"><DependentUpon>grid_responsive.aspx</DependentUpon></Compile>
     <Compile Include="autocolumn\grid_responsive.aspx.designer.cs"><DependentUpon>grid_responsive.aspx</DependentUpon></Compile>
     <Content Include="res\css\layout-preview.css" />
+    <Content Include="res\css\theme-preview-states.css" />
     <Content Include="res\js\layout-preview.js" />
     <Compile Include="Code\DataUrlCustomers.cs" />
     <Compile Include="DropDownList\DataUrlData.ashx.cs" />
