@@ -46,17 +46,21 @@
         <section aria-label="页面描述">
             <p>对分组表头使用左侧列锁定，锁定分组中的列时保持分组结构完整，同时保留行扩展。</p>
             <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>按分组整体锁定</h3>
-            <ul>
+            <ol>
                 <li>在<strong class="example-control-reference" data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>'
-                        title="表格">表格</strong><strong>考试成绩</strong>等<strong>分组</strong>的叶子列表头菜单选择锁定，再横向滚动。<br />结果：同组子列一起进入锁定区域，<strong>分组</strong>标题覆盖对应子列；其余非锁定列继续滚动。
+                        title="表格">表格</strong>的<strong>语文成绩</strong>表头菜单选择<strong>解锁</strong>。<br />
+                    结果：语文成绩、数学成绩和总成绩一起离开左侧锁定区域。</li>
+                <li>在<strong>数学成绩</strong>表头菜单选择<strong>锁定</strong>，再横向滚动。<br />
+                    结果：三列一起固定在左侧，<strong>考试成绩</strong>组标题仍覆盖这三列，其余未锁定列随滚动移动。
                 </li>
                 <li>点击一行的展开图标。<br />结果：扩展内容在该行下方显示，表头<strong>分组</strong>与锁定关系继续保留。</li>
-            </ul>
+            </ol>
             <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
             <ul class="example-description-properties">
-                <li><code>GroupField.Columns / Locked</code>（<strong>列锁定配置</strong>，位于<strong class="example-control-reference"
+                <li><code>Columns</code>（<strong>考试成绩</strong>分组表头）：将语文成绩、数学成绩和总成绩归入同一组，锁定或解锁其中一列时整组一起移动。</li>
+                <li><code>Locked</code>（<strong>考试成绩</strong>分组表头，位于<strong class="example-control-reference"
                         data-example-control='<%= FineUI.Pro.ControlUtil.FindControl("Grid1").ClientID %>'
-                        title="表格">表格</strong>）：子列归属于<strong>分组</strong>表头；锁定处理保留<strong>分组</strong>边界，不把一个组头拆成无关标题。</li>
+                        title="表格">表格</strong>）：初始为 <code>true</code>，整组固定在表格左侧。</li>
             </ul>
         </section>
     </template>
